@@ -8,7 +8,7 @@ Output arguments are counterintuitive. Readers expect arguments to be inputs, no
 
 Выходные аргументы противоестественны. Читатель кода ожидает, что аргументы используются для передачи входной, а не выходной информации. Если ваша функция должна изменять чье-либо состояние, пусть она изменяет состояние объекта, для которого она вызывалась (см. «Выходные аргументы», с. 70).
 
-# [F3] Flag Arguments / Флаги в аргументах
+## [F3] Flag Arguments / Флаги в аргументах
 Boolean arguments loudly declare that the function does more than one thing. They are confusing and should be eliminated. (See “Flag Arguments” on page 41.)
 
 Логические аргументы явно указывают на то, что функция выполняет более одной операции. Они сильно запутывают код. Исключите их из своих программ (см. «Аргументы-флаги», с. 66).
