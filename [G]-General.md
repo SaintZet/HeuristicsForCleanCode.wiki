@@ -48,7 +48,7 @@ It is risky to override safeties. Exerting manual control over serialVersionUID 
 
 ## [G5]: Duplication
 
-This is one of the most important rules in this book, and you should take it very seriously. Virtually every author who writes about software design mentions this rule. Dave Thomas and Andy Hunt called it the DRY3 principle (Don’t Repeat Yourself). Kent Beck made it one of the core principles of Extreme Programming and called it: “Once, and only once.” Ron Jeffries ranks this rule second, just below getting all the tests to pass.
+This is one of the most important rules, and you should take it very seriously. Virtually every author who writes about software design mentions this rule. Dave Thomas and Andy Hunt called it the DRY3 principle (Don’t Repeat Yourself). Kent Beck made it one of the core principles of Extreme Programming and called it: “Once, and only once.” Ron Jeffries ranks this rule second, just below getting all the tests to pass.
 
 Every time you see duplication in the code, it represents a missed opportunity for abstraction. That duplication could probably become a subroutine or perhaps another class outright. By folding the duplication into such an abstraction, you increase the vocabulary of the language of your design. Other programmers can use the abstract facilities you create. Coding becomes faster and less error prone because you have raised the abstraction level.
 
@@ -63,7 +63,8 @@ Indeed, most of the design patterns that have appeared in the last fifteen years
 I think the point has been made. Find and eliminate duplication wherever you can.
 
 **[G5]: Дублирование**
-Это одно из самых важных правил в книге и к нему следует относиться очень серьезно. Практически каждый автор, пишущий о проектировании программного
+
+Это одно из самых важных правил и к нему следует относиться очень серьезно. Практически каждый автор, пишущий о проектировании программного
 обеспечения, упоминает это правило. Дэйв Томас (Dave Thomas) и Энди Хант (Andy Hunt) назвали его принципом DRY («Don’t Repeat Yourself», то есть «не
 повторяйтесь») [PRAG]. Кент Бек сделал его одним из основных принципов экстремального программирования в формулировке «Один, и только один раз». Рон
 Джеффрис (Ron Jeffries) ставит это правило на второе место, после требования о прохождении всех тестов.
