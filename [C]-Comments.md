@@ -46,4 +46,7 @@ public SellResponse beginSellItem(SellRequest sellRequest)
 ```
 Комментарии должны говорить то, что не может сказать сам код.
 
+## [C4] Poorly Written Comment / Плохо написанный комментарий
+A comment worth writing is worth writing well. If you are going to write a comment, take the time to make sure it is the best comment you can write. Choose your words carefully. Use correct grammar and punctuation. Don’t ramble. Don’t state the obvious. Be brief.
 
+Если уж вы беретесь за написание комментария, напишите его хорошо. Не жалейте времени и позаботьтесь о том, чтобы это был лучший комментарий, который вы способны создать. Тщательно выбирайте слова. Следите за правильностью орфографии и пунктуации. Не пишите сумбурно. Не объясняйте очевидное. Будьте лаконичны.
