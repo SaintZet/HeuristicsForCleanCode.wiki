@@ -12,3 +12,38 @@ It is inappropriate for a comment to hold information better held in a different
 A comment that has gotten old, irrelevant, and incorrect is obsolete. Comments get old quickly. It is best not to write a comment that will become obsolete. If you find an obsolete comment, it is best to update it or get rid of it as quickly as possible. Obsolete comments tend to migrate away from the code they once described. They become floating islands of irrelevance and misdirection in the code.
 
 Комментарий, содержимое которого потеряло актуальность, считается устаревшим. Комментарии стареют довольно быстро. Не пишите комментарии, которые с течением времени устареют. Обнаружив устаревший комментарий, обновите его или избавьтесь от него как можно быстрее. Устаревшие комментарии часто «отрываются» от кода, который они когда-то описывали. Так в вашем коде появляются плавучие островки недостоверности и бесполезности.
+
+## [C3] Redundant Comment
+A comment is redundant if it describes something that adequately describes itself. For example:
+```
+ i++; // increment i
+```
+Another example is a Javadoc that says nothing more than (or even less than) the function signature:
+```
+ /**
+ * @param sellRequest
+ * @return
+ * @throws ManagedComponentException
+ */
+ public SellResponse beginSellItem(SellRequest sellRequest)
+ throws ManagedComponentException
+```
+Comments should say things that the code cannot say for itself.
+
+Избыточным считается комментарий, описывающий то, что и так очевидно. Например:
+```
+i++; // Увеличение переменной i
+```
+Или другой пример — комментарий Javadoc, который содержит не больше (а вернее, меньше) полезной информации, чем простая сигнатура функции:
+```
+/**
+ * @param sellRequest
+ * @return
+ * @throws ManagedComponentException
+ */
+public SellResponse beginSellItem(SellRequest sellRequest)
+ throws ManagedComponentException
+```
+Комментарии должны говорить то, что не может сказать сам код.
+
+
