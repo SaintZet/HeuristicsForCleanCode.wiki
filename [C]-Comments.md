@@ -13,7 +13,7 @@ A comment that has gotten old, irrelevant, and incorrect is obsolete. Comments g
 
 Комментарий, содержимое которого потеряло актуальность, считается устаревшим. Комментарии стареют довольно быстро. Не пишите комментарии, которые с течением времени устареют. Обнаружив устаревший комментарий, обновите его или избавьтесь от него как можно быстрее. Устаревшие комментарии часто «отрываются» от кода, который они когда-то описывали. Так в вашем коде появляются плавучие островки недостоверности и бесполезности.
 
-## [C3] Redundant Comment
+## [C3] Redundant Comment / Избыточный комментарий
 A comment is redundant if it describes something that adequately describes itself. For example:
 ```
  i++; // increment i
