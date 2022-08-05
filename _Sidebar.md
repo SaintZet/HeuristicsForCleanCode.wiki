@@ -1,2 +1,2 @@
 # [subpage](subpage)
-# Head 2
+## Head 2
