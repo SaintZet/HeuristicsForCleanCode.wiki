@@ -37,6 +37,7 @@ Consider the code below. What does it do? If I show you the code with well-chose
  }
 ```
 Here is the code the way it should be written. This snippet is actually less complete than the one above. Yet you can infer immediately what it is trying to do, and you could very likely write the missing functions based on that inferred meaning. The magic numbers are no longer magic, and the structure of the algorithm is compellingly descriptive.
+
 ```java
  public int score() {
  int score = 0;
@@ -64,7 +65,7 @@ private boolean isStrike(int frame) {
  return rolls[frame] == 10;
  }
 ```
-<details> 
+</details> 
 
 <br>
 <details> 
