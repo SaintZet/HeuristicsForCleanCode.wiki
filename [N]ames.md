@@ -64,6 +64,7 @@ private boolean isStrike(int frame) {
  return rolls[frame] == 10;
  }
 ```
+<details> 
 
 <br>
 <details> 
