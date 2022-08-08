@@ -12,7 +12,7 @@ Today’s modern programming environments make it possible to put many different
 ## [G2]: Obvious Behavior Is Unimplemented
 
 Following "The Principle of Least Surprise", any function or class should implement the behaviors that another programmer could reasonably expect. For example, consider a function that translates the name of a day to an **enum** that represents the day. 
-```
+```java
 Day day = DayDate.StringToDay(String dayName);
 ```
 We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We would also expect the common abbreviations to be translated, and we would expect the function to ignore case. When an obvious behavior is not implemented, readers and users of the code can no longer depend on their intuition about function names. They lose their trust in the original author and must fall back on reading the details of the code.
@@ -21,7 +21,7 @@ We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We w
   <summary><b>[G2]: Очевидное поведение не реализовано<b></summary>
    Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. Допустим, имеется функция, которая преобразует название дня недели в элемент **перечисления**, представляющий этот день. 
 
-```
+```java
 Day day = DayDate.StringToDay(String dayName);
 ```
 Логично ожидать, что строка **"Monday"** будет преобразована в **Day.MONDAY**. Также можно ожидать, что будут поддерживаться стандартные сокращения дней недели,
@@ -100,7 +100,7 @@ This rule also pertains to source files, components, and modules. Good software 
 <details> 
   <summary><b>Consider the following code:<b></summary>
 
-```
+```java
 public interface Stack {
  Object pop() throws EmptyException;
  void push(Object o) throws FullException;
@@ -114,7 +114,7 @@ public interface Stack {
 The **percentFull** function is at the wrong level of abstraction. Although there are many implementations of **Stack** where the concept of _fullness_ is reasonable, there are other implementations that simply _could not know_ how full they are. So the function would be better placed in a derivative interface such as **BoundedStack**.
 
 Perhaps you are thinking that the implementation could just return zero if the stack were boundless. The problem with that is that no stack is truly boundless. You cannot really prevent an **OutOfMemoryException** by checking for 
-```
+```java
 stack.percentFull() < 50.0.
 ```
 Implementing the function to return 0 would be telling a lie.
@@ -132,7 +132,7 @@ The point is that you cannot lie or fake your way out of a misplaced abstraction
 <details> 
   <summary><b>Рассмотрим следующий фрагмент:<b></summary>
 
-```
+```java
 public interface Stack {
  Object pop() throws EmptyException;
  void push(Object o) throws FullException;
@@ -147,7 +147,7 @@ public interface Stack {
 
 
 Возможно, вы думаете, что для неограниченного стека реализация может просто вернуть 0? Проблема в том, что абсолютно неограниченного стека не существует. Вам не удастся предотвратить исключение **OutOfMemoryException**, проверив условие
-```
+```java
 stack.percentFull() < 50.0.
 ```
 Если ваша реализация функции возвращает 0, то она попросту врет.
@@ -158,9 +158,9 @@ stack.percentFull() < 50.0.
 ## [G7]: Base Classes Depending on Their Derivatives
 The most common reason for partitioning concepts into base and derivative classes is so that the higher level base class concepts can be independent of the lower level derivative class concepts. Therefore, when we see base classes mentioning the names of their derivatives, we suspect a problem. In general, base classes should know nothing about their derivatives.
 
-There are exceptions to this rule, of course. Sometimes the number of derivatives is strictly fixed, and the base class has code that selects between the derivatives. We see this a lot in finite state machine implementations. However, in that case the derivatives and base class are strongly coupled and always deploy together in the same jar file. In the general case we want to be able to deploy derivatives and bases in different jar files.
+There are exceptions to this rule, of course. Sometimes the number of derivatives is strictly fixed, and the base class has code that selects between the derivatives. We see this a lot in finite state machine implementations. However, in that case the derivatives and base class are strongly coupled and always deploy together in the same _jar_ file. In the general case we want to be able to deploy derivatives and bases in different _jar_ files.
 
-Deploying derivatives and bases in different jar files and making sure the base jar files know nothing about the contents of the derivative jar files allow us to deploy our systems in discrete and independent components. When such components are modified, they can be redeployed without having to redeploy the base components. This means that the impact of a change is greatly lessened, and maintaining systems in the field is made much simpler.
+Deploying derivatives and bases in different _jar_ files and making sure the base _jar_ files know nothing about the contents of the derivative _jar_ files allow us to deploy our systems in discrete and independent components. When such components are modified, they can be redeployed without having to redeploy the base components. This means that the impact of a change is greatly lessened, and maintaining systems in the field is made much simpler.
 
 <details> 
   <summary><b>[G7]: Базовые классы, зависящие от производных<b></summary>
@@ -168,10 +168,10 @@ Deploying derivatives and bases in different jar files and making sure the base 
 к более высокому уровню, были независимы от низкоуровневых концепций производных классов. Следовательно, когда в базовом классе встречаются упоминания имен производных классов, значит, в проектировании что-то сделано не так. В общем случае базовые классы не должны ничего знать о своих производных классах.
 
 Конечно, у этого правила имеются свои исключения. Иногда количество производных классов жестко фиксировано, а в базовом классе присутствует код для
-выбора между производными классами. Подобная ситуация часто встречается в реализациях конечных автоматов. Однако в этом случае между базовым и производными классами существует жесткая привязка, и они всегда размещаются вместе в одном файле jar. В общем случае нам хотелось бы иметь возможность
-размещения производных и базовых классов в разных файлах jar.
+выбора между производными классами. Подобная ситуация часто встречается в реализациях конечных автоматов. Однако в этом случае между базовым и производными классами существует жесткая привязка, и они всегда размещаются вместе в одном файле _jar_. В общем случае нам хотелось бы иметь возможность
+размещения производных и базовых классов в разных файлах _jar_.
 
-Размещение производных и базовых классов в разных файлах jar, при котором базовые файлы jar ничего не знают о содержимом производных файлов jar, позволяет организовать развертывание систем в формате дискретных, независимых компонентов. Если в такие компоненты будут внесены изменения, то они развертываются заново без необходимости повторного развертывания базовых компонентов. Такая архитектура значительно сокращает последствия от вносимых
+Размещение производных и базовых классов в разных файлах _jar_, при котором базовые файлы _jar_ ничего не знают о содержимом производных файлов _jar_, позволяет организовать развертывание систем в формате дискретных, независимых компонентов. Если в такие компоненты будут внесены изменения, то они развертываются заново без необходимости повторного развертывания базовых компонентов. Такая архитектура значительно сокращает последствия от вносимых
 изменений и упрощает сопровождение систем в условиях реальной эксплуатации.
 </details>
 
@@ -192,16 +192,15 @@ Hide your data. Hide your utility functions. Hide your constants and your tempor
 </details>
 
 ## [G9]: Dead Code
-Dead code is code that isn’t executed. You find it in the body of an if statement that checks for a condition that can’t happen. You find it in the catch block of a try that never throws. You find it in little utility methods that are never called or switch/case conditions that never occur.
+Dead code is code that isn’t executed. You find it in the body of an **if** statement that checks for a condition that can’t happen. You find it in the **catch** block of a **try** that never **throws**. You find it in little utility methods that are never called or **switch/case** conditions that never occur.
 
-The problem with dead code is that after awhile it starts to smell. The older it is, the stronger and sourer the odor becomes. This is because dead code is not completely updated when designs change. It still compiles, but it does not follow newer conventions or rules. It was written at a time when the system was different. When you find dead code, do the right thing. Give it a decent burial. Delete it from the system.
+The problem with dead code is that after awhile it starts to smell. The older it is, the stronger and sourer the odor becomes. This is because dead code is not completely updated when designs change. It still _compiles_, but it does not follow newer conventions or rules. It was written at a time when the system was _different_. When you find dead code, do the right thing. Give it a decent burial. Delete it from the system.
 
 <details> 
   <summary><b>[G9]: Мертвый код<b></summary>
-   Мертвым кодом называется код, не выполняемый в ходе работы программы. Он содержится в теле команды if, проверяющей невозможное условие. Он содержится в секции catch для блока try, никогда не инициирующего исключения. Он содержится в маленьких вспомогательных методах, которые никогда не вызываются, или в никогда не встречающихся условиях switch/case.
+   Мертвым кодом называется код, не выполняемый в ходе работы программы. Он содержится в теле команды **if**, проверяющей невозможное условие. Он содержится в секции **catch** для блока **try**, никогда не инициирующего **исключения**. Он содержится в маленьких вспомогательных методах, которые никогда не вызываются, или в никогда не встречающихся условиях **switch/case**.
 
-Мертвый код плох тем, что спустя некоторое время он начинает «плохо пахнуть». Чем древнее код, тем сильнее и резче запах. Дело в том, что мертвый код не обновляется при изменении архитектуры. Он компилируется, но не соответствует более новым конвенциям и правилам. Он был написан в то время, когда система
-была другой. Обнаружив мертвый код, сделайте то, что положено делать в таких случаях: достойно похороните его. Удалите его из системы.
+Мертвый код плох тем, что спустя некоторое время он начинает «плохо пахнуть». Чем древнее код, тем сильнее и резче запах. Дело в том, что мертвый код не обновляется при изменении архитектуры. Он _компилируется_, но не соответствует более новым конвенциям и правилам. Он был написан в то время, когда система была _другой_. Обнаружив мертвый код, сделайте то, что положено делать в таких случаях: достойно похороните его. Удалите его из системы.
 </details>
 
 ## [G10]: Vertical Separation
@@ -220,8 +219,8 @@ Private functions should be defined just below their first usage. Private functi
 ## [G11]: Inconsistency
 If you do something a certain way, do all similar things in the same way. This goes back to the principle of least surprise. Be careful with the conventions you choose, and once chosen, be careful to continue to follow them.
 
-If within a particular function you use a variable named response to hold an HttpServletResponse, then use the same variable name consistently in the other functions that use HttpServletResponse objects. If you name a method processVerificationRequest, then use a similar name, such as 
-processDeletionRequest, for the methods that process other kinds of requests.
+If within a particular function you use a variable named **response** to hold an **HttpServletResponse**, then use the same variable name consistently in the other functions that use **HttpServletResponse** objects. If you name a method **processVerificationRequest**, then use a similar name, such as 
+**processDeletionRequest**, for the methods that process other kinds of requests.
 
 Simple consistency like this, when reliably applied, can make code much easier to read and modify. 
 
@@ -229,7 +228,7 @@ Simple consistency like this, when reliably applied, can make code much easier t
   <summary><b>[G11]: Непоследовательность<b></summary>
    Если некая операция выполняется определенным образом, то и все похожие операции должны выполняться так же. Это правило возвращает нас к «принципу наименьшего удивления». Ответственно подходите к выбору новых схем и обозначений, а если уж выбрали — продолжайте следовать им.
 
-Если в функцию включена переменная response для хранения данных HttpServletResponse, будьте последовательны и используйте такое же имя переменной в других функциях, работающих с объектами HttpServletResponse. Если метод называется processVerificationRequest, присваивайте похожие имена (например, processDeletionRequest) методам, обрабатывающим другие запросы. 
+Если в функцию включена переменная response для хранения данных **HttpServletResponse**, будьте последовательны и используйте такое же имя переменной в других функциях, работающих с объектами **HttpServletResponse**. Если метод называется **processVerificationRequest**, присваивайте похожие имена (например, **processDeletionRequest**) методам, обрабатывающим другие запросы. 
 
 Последовательное соблюдение подобных схем и правил существенно упрощает чтение и модификацию кода.
 </details>
@@ -246,7 +245,7 @@ Of what use is a default constructor with no implementation? All it serves to do
 </details>
 
 ## G13: Artificial Coupling
-Things that don’t depend upon each other should not be artificially coupled. For example, general enums should not be contained within more specific classes because this forces the whole application to know about these more specific classes. The same goes for general purpose static functions being declared in specific classes. 
+Things that don’t depend upon each other should not be artificially coupled. For example, general **enums** should not be contained within more specific classes because this forces the whole application to know about these more specific classes. The same goes for general purpose **static** functions being declared in specific classes. 
 
 In general an artificial coupling is a coupling between two modules that serves no direct purpose. It is a result of putting a variable, constant, or function in a temporarily convenient, though inappropriate, location. This is lazy and careless.
 
@@ -254,7 +253,7 @@ Take the time to figure out where functions, constants, and variables ought to b
 
 <details> 
   <summary><b>[G13]: Искусственные привязки<b></summary>
-   То, что не зависит друг от друга, не должно объединяться искусственными привязками. Например, обобщенные перечисления не должны содержаться в более конкретных классах, потому что в этом случае информация о конкретном классе должна быть доступна в любой точке приложения, в которой используется перечисление. То же относится и к статическим функциям общего назначения, объявляемым в конкретных классах.
+   То, что не зависит друг от друга, не должно объединяться искусственными привязками. Например, обобщенные перечисления не должны содержаться в более конкретных классах, потому что в этом случае информация о конкретном классе должна быть доступна в любой точке приложения, в которой используется **перечисление**. То же относится и к **статическим** функциям общего назначения, объявляемым в конкретных классах.
 
 В общем случае искусственной считается привязка между двумя модулями, не имеющая явной, непосредственной цели. Искусственная привязка возникает в результате размещения переменной, константы или функции во временно удобном, но неподходящем месте. Главные причины для появления искусственных привязок — лень и небрежность.
 
@@ -262,8 +261,12 @@ Take the time to figure out where functions, constants, and variables ought to b
 </details>
 
 ## G14: Feature Envy
-This is one of Martin Fowler’s code smells.6 The methods of a class should be interested in the variables and functions of the class they belong to, and not the variables and functions of other classes. When a method uses accessors and mutators of some other object to manipulate the data within that object, then it envies the scope of the class of that other object. It wishes that it were inside that other class so that it could have direct access to the variables it is manipulating. For example:
-```
+This is one of Martin Fowler’s code smells.6 The methods of a class should be interested in the variables and functions of the class they belong to, and not the variables and functions of other classes. When a method uses accessors and mutators of some other object to manipulate the data within that object, then it _envies_ the scope of the class of that other object. It wishes that it were inside that other class so that it could have direct access to the variables it is manipulating. 
+
+<details> 
+  <summary><b>For example:<b></summary>
+
+```java
 public class HourlyPayCalculator {
         public Money calculateWeeklyPay(HourlyEmployee e) {
                 int tenthRate = e.getTenthRate().getPennies();
@@ -276,10 +279,14 @@ public class HourlyPayCalculator {
         }
 }
 ```
-The calculateWeeklyPay method reaches into the HourlyEmployee object to get the data on which it operates. The calculateWeeklyPay method envies the scope of HourlyEmployee. It “wishes” that it could be inside HourlyEmployee.
+</details>
+The **calculateWeeklyPay** method reaches into the **HourlyEmployee** object to get the data on which it operates. The **calculateWeeklyPay** method _envies_ the scope of **HourlyEmployee**. It “wishes” that it could be inside **HourlyEmployee**.
 
-All else being equal, we want to eliminate Feature Envy because it exposes the internals of one class to another. Sometimes, however, Feature Envy is a necessary evil. Consider the following:
-```
+All else being equal, we want to eliminate Feature Envy because it exposes the internals of one class to another. Sometimes, however, Feature Envy is a necessary evil.
+<details> 
+  <summary><b>Consider the following:<b></summary>
+
+```java
 public class HourlyEmployeeReport {
         private HourlyEmployee employee ;
         public HourlyEmployeeReport(HourlyEmployee e) {
@@ -294,14 +301,17 @@ public class HourlyEmployeeReport {
          }
 }
 ```
-Clearly, the reportHours method envies the HourlyEmployee class. On the other hand, we don’t want HourlyEmployee to have to know about the format of the report. Moving that format string into the HourlyEmployee class would violate several principles of object oriented design. It would couple HourlyEmployee to the format of the report, exposing it to changes in that format.
+</details>
+Clearly, the **reportHours** method envies the **HourlyEmployee** class. On the other hand, we don’t want **HourlyEmployee** to have to know about the format of the report. Moving that format string into the **HourlyEmployee** class would violate several principles of object oriented design. It would couple **HourlyEmployee** to the format of the report, exposing it to changes in that format.
 
 <details> 
   <summary><b>[G14]: Функциональная зависть<b></summary>
-   Это один из «запахов кода», описанных у Мартина Фаулера [Refactoring]. Для методов класса должны быть важны переменные и функции того класса, которому они принадлежат, а не переменные и функции других классов. Когда метод использует методы доступа другого объекта для манипуляций с его данными, то он завидует области видимости класса этого объекта. Он словно мечтает находиться в другом классе, чтобы иметь прямой доступ к переменным, с которыми он работает.
+   Это один из «запахов кода», описанных у Мартина Фаулера [Refactoring]. Для методов класса должны быть важны переменные и функции того класса, которому они принадлежат, а не переменные и функции других классов. Когда метод использует методы доступа другого объекта для манипуляций с его данными, то он _завидует_ области видимости класса этого объекта. Он словно мечтает находиться в другом классе, чтобы иметь прямой доступ к переменным, с которыми он работает.
 
-Пример:
-```
+<details> 
+  <summary><b>Пример:<b></summary>
+
+```java
 public class HourlyPayCalculator {
  public Money calculateWeeklyPay(HourlyEmployee e) {
  int tenthRate = e.getTenthRate().getPennies();
@@ -314,8 +324,14 @@ public class HourlyPayCalculator {
  }
 }
 ```
-Метод calculateWeeklyPay обращается к объекту HourlyEmployee за данными для обработки. Метод calculateWeeklyPay завидует области видимости HourlyEmployee. Он «желает» получить доступ к внутренней реализации HourlyEmployee. В общем случае от функциональной зависти следует избавиться, потому что она предоставляет доступ к «внутренностям» класса другому классу. Впрочем, иногда функциональная зависть оказывается неизбежным злом. Рассмотрим следующий пример: 
-```
+</details>
+
+Метод **calculateWeeklyPay** обращается к объекту **HourlyEmployee** за данными для обработки. Метод **calculateWeeklyPay** _завидует_ области видимости HourlyEmployee. Он «желает» получить доступ к внутренней реализации **HourlyEmployee**. В общем случае от функциональной зависти следует избавиться, потому что она предоставляет доступ к «внутренностям» класса другому классу. Впрочем, иногда функциональная зависть оказывается неизбежным злом. 
+
+<details> 
+  <summary><b>Рассмотрим следующий пример: <b></summary>
+
+```java
 public class HourlyEmployeeReport {
  private HourlyEmployee employee ;
  public HourlyEmployeeReport(HourlyEmployee e) {
@@ -330,12 +346,17 @@ public class HourlyEmployeeReport {
  }
 }
 ```
-Очевидно, метод reportHours завидует классу HourlyEmployee. С другой стороны, мы не хотим, чтобы класс HourlyEmployee знал о формате отчета. Перемещение форматной строки в класс HourlyEmployee нарушает некоторые принципы объектно-ориентированного проектирования. Такое размещение привязывает HourlyEmployee к формату отчета и делает его уязвимым для изменений в этом формате.
+</details>
+
+Очевидно, метод **reportHours** _завидует_ классу **HourlyEmployee**. С другой стороны, мы не хотим, чтобы класс **HourlyEmployee** знал о формате отчета. Перемещение форматной строки в класс **HourlyEmployee** нарушает некоторые принципы объектно-ориентированного проектирования. Такое размещение привязывает **HourlyEmployee** к формату отчета и делает его уязвимым для изменений в этом формате.
 </details>
 
 ## [G15]: Selector Arguments
-There is hardly anything more abominable than a dangling false argument at the end of a function call. What does it mean? What would it change if it were true? Not only is the purpose of a selector argument difficult to remember, each selector argument combines many functions into one. Selector arguments are just a lazy way to avoid splitting a large function into several smaller functions. Consider:
-```
+There is hardly anything more abominable than a dangling **false** argument at the end of a function call. What does it mean? What would it change if it were **true**? Not only is the purpose of a selector argument difficult to remember, each selector argument combines many functions into one. Selector arguments are just a lazy way to avoid splitting a large function into several smaller functions. 
+<details> 
+  <summary><b>Consider:<b></summary>
+
+```java
  public int calculateWeeklyPay(boolean overtime) {
  int tenthRate = getTenthRate();
  int tenthsWorked = getTenthsWorked();
@@ -347,8 +368,14 @@ There is hardly anything more abominable than a dangling false argument at the e
  return straightPay + overtimePay;
  }
 ```
-You call this function with a true if overtime is paid as time and a half, and with a false if overtime is paid as straight time. It’s bad enough that you must remember what calculateWeeklyPay(false) means whenever you happen to stumble across it. But the real shame of a function like this is that the author missed the opportunity to write the following:
-```
+</details>
+
+You call this function with a **true** if overtime is paid as time and a half, and with a **false** if overtime is paid as straight time. It’s bad enough that you must remember what **calculateWeeklyPay(false)** means whenever you happen to stumble across it. But the real shame of a function like this is that the author missed the opportunity to write 
+
+<details> 
+  <summary><b>the following:<b></summary>
+
+```java
  public int straightPay() {
  return getTenthsWorked() * getTenthRate();
  }
@@ -362,14 +389,18 @@ You call this function with a true if overtime is paid as time and a half, and w
  return (int) Math.round(bonus);
  }
 ```
-Of course, selectors need not be boolean. They can be enums, integers, or any other type of argument that is used to select the behavior of the function. In general it is better to have many functions than to pass some code into a function to select the behavior.
+</details>
+
+Of course, selectors need not be **boolean**. They can be enums, integers, or any other type of argument that is used to select the behavior of the function. In general it is better to have many functions than to pass some code into a function to select the behavior.
 
 <details> 
   <summary><b>[G15]: Аргументы-селекторы<b></summary>
-   Ничто так не раздражает, как висящий в конце вызова функции аргумент false. Зачем он здесь? Что изменится, если этот аргумент будет равен true? Смысл селектора трудно запомнить, но дело не только в этом — селектор указывает на объединение нескольких функций в одну. Аргументы-селекторы помогают ленивому программисту избежать разбиения большой функции на несколько меньших. 
+   Ничто так не раздражает, как висящий в конце вызова функции аргумент **false**. Зачем он здесь? Что изменится, если этот аргумент будет равен **true**? Смысл селектора трудно запомнить, но дело не только в этом — селектор указывает на объединение нескольких функций в одну. Аргументы-селекторы помогают ленивому программисту избежать разбиения большой функции на несколько меньших. 
 
-Пример:
-```
+<details> 
+  <summary><b>Пример:<b></summary>
+
+```java
 public int calculateWeeklyPay(boolean overtime) {
  int tenthRate = getTenthRate();
  int tenthsWorked = getTenthsWorked();
@@ -381,8 +412,13 @@ public int calculateWeeklyPay(boolean overtime) {
  return straightPay + overtimePay;
 }
 ```
-Функция вызывается с аргументом true при оплате сверхурочной работы по полуторному тарифу или с аргументом false при оплате по стандартному тарифу. Каждый раз, когда вы встречаете вызов calculateWeeklyPay(false), вам приходится вспоминать, что он означает, и это само по себе неприятно. Но по-настоящему плохо то, что автор поленился использовать решение следующего вида:
-```
+</details>
+
+Функция вызывается с аргументом **true** при оплате сверхурочной работы по полуторному тарифу или с аргументом **false** при оплате по стандартному тарифу. Каждый раз, когда вы встречаете вызов **calculateWeeklyPay(false)**, вам приходится вспоминать, что он означает, и это само по себе неприятно. Но по-настоящему плохо то, что автор поленился использовать решение 
+<details> 
+  <summary><b>следующего вида:<b></summary>
+
+```java
 public int straightPay() {
  return getTenthsWorked() * getTenthRate();
 }
@@ -396,6 +432,8 @@ private int overTimeBonus(int overTimeTenths) {
  return (int) Math.round(bonus);
 }
 ```
+</details>
+
 Конечно, селекторы не обязаны быть логическими величинами. Это могут быть элементы перечислений, целые числа или любые другие типы аргументов, в зависимости от которых выбирается поведение функции. В общем случае лучше иметь несколько функций, чем передавать функции признак для выбора поведения.
 </details>
 
