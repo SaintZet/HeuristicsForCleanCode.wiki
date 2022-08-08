@@ -1,4 +1,4 @@
-## N1: Choose Descriptive Names
+## [N1]: Choose Descriptive Names
 
 Don’t be too quick to choose a name. Make sure the name is descriptive. Remember that meanings tend to drift as software evolves, so frequently reevaluate the appropriateness of the names you choose.
 
@@ -63,7 +63,51 @@ Patterns are just one kind of standard. In Java, for example, functions that con
 
 Teams will often invent their own standard system of names for a particular project. Eric Evans refers to this as a ubiquitous language for the project. Your code should use the terms from this language extensively. In short, the more you can use names that are overloaded with special meanings that are relevant to your project, the easier it will be for readers to know what your code is talking about.
 
+## [N4]: Unambiguous Names
+Choose names that make the workings of a function or variable unambiguous. Consider this example from FitNesse:
+```
+private String doRename() throws Exception
+{
+ if(refactorReferences)
+ renameReferences();
+ renamePage();
+ pathToRename.removeNameFromEnd();
+ pathToRename.addNameToEnd(newName);
+ return PathParser.render(pathToRename);
+}
+```
+The name of this function does not say what the function does except in broad and vague terms. This is emphasized by the fact that there is a function named renamePage inside the function named doRename! What do the names tell you about the difference between the two functions? Nothing.
 
+A better name for that function is renamePageAndOptionallyAllReferences. This may seem long, and it is, but it’s only called from one place in the module, so it’s explanatory value outweighs the length. 
+
+## [N5]: Use Long Names for Long Scopes
+
+The length of a name should be related to the length of the scope. You can use very short variable names for tiny scopes, but for big scopes you should use longer names. 
+Variable names like i and j are just fine if their scope is five lines long. Consider this snippet from the old standard “Bowling Game”:
+```
+private void rollMany(int n, int pins)
+{
+ for (int i=0; i<n; i++)
+ g.roll(pins);
+}
+```
+This is perfectly clear and would be obfuscated if the variable i were replaced with something annoying like rollCount. On the other hand, variables and functions with short names lose their meaning over long distances. So the longer the scope of the name, the longer and more precise the name should be.
+
+## [N6]: Avoid Encodings
+Names should not be encoded with type or scope information. Prefixes such as m_ or f are useless in today’s environments. Also project and/or subsystem encodings such as vis_ (for visual imaging system) are distracting and redundant. Again, today’s environments provide all that information without having to mangle the names. Keep your names free of Hungarian pollution.
+
+## [N7]: Names Should Describe Side-Effects
+
+Names should describe everything that a function, variable, or class is or does. Don’t hide side effects with a name. Don’t use a simple verb to describe a function that does more than just that simple action. For example, consider this code from TestNG:
+```
+public ObjectOutputStream getOos() throws IOException {
+if (m_oos == null) {
+m_oos = new ObjectOutputStream(m_socket.getOutputStream());
+}
+return m_oos;
+}
+```
+This function does a bit more than get an “oos”; it creates the “oos” if it hasn’t been created already. Thus, a better name might be createOrReturnOos.
 
 
 
