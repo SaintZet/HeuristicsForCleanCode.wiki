@@ -37,7 +37,7 @@ A comment that has gotten old, irrelevant, and incorrect is obsolete. Comments g
 A comment is redundant if it describes something that adequately describes itself. Comments should say things that the code cannot say for itself.
 
 <details> 
-  <summary>Example .java</summary>
+  <summary><b>Example .java</b></summary>
 
 ```
  i++; // increment i
