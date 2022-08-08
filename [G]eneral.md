@@ -4,20 +4,27 @@ Today’s modern programming environments make it possible to put many different
 
 <details> 
   <summary><b>[G1]: Несколько языков в одном исходном файле<b></summary>
-   Современные среды программирования позволяют объединять в одном исходном файле код, написанный на разных языках. Например, исходный файл на языке Java может содержать вставки XML, HTML, YAML, JavaDoc, English, JavaScript и т. д. Или, скажем, наряду с кодом HTML в файле JSP может присутствовать код Java, синтаксис библиотеки тегов, комментарии на английском языке, комментарии Javadoc, XML, JavaScript и т. д. В лучшем случае результат получается запутанным, а в худшем — неаккуратным и ненадежным. В идеале исходный файл должен содержать код на одном — и только одном! — языке. На практике без смешения языков обойтись, скорее всего, не удастся. Но по крайней мере следует свести к минимуму как количество, так и объем кода на дополнительных языках в исходных файлах.
+   Современные среды программирования позволяют объединять в одном исходном файле код, написанный на разных языках. Например, исходный файл на языке Java может содержать вставки XML, HTML, YAML, JavaDoc, English, JavaScript и т. д. Или, скажем, наряду с кодом HTML в файле JSP может присутствовать код Java, синтаксис библиотеки тегов, комментарии на английском языке, комментарии Javadoc, XML, JavaScript и т. д. В лучшем случае результат получается запутанным, а в худшем — неаккуратным и ненадежным.
+
+В идеале исходный файл должен содержать код на одном — и только одном! — языке. На практике без смешения языков обойтись, скорее всего, не удастся. Но по крайней мере следует свести к минимуму как количество, так и объем кода на дополнительных языках в исходных файлах.
 </details>
 
 ## [G2]: Obvious Behavior Is Unimplemented
 
-Following "The Principle of Least Surprise", any function or class should implement the behaviors that another programmer could reasonably expect. For example, consider a function that translates the name of a day to an enum that represents the day. We would expect the string "Monday" to be translated to Day.MONDAY. We would also expect the common abbreviations to be translated, and we would expect the function to ignore case. When an obvious behavior is not implemented, readers and users of the code can no longer depend on their intuition about function names. They lose their trust in the original author and must fall back on reading the details of the code.
-
-<details> 
-  <summary><b>[G2]: Очевидное поведение не реализовано<b></summary>
-   Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. Допустим, имеется функция, которая преобразует название дня недели в элемент перечисления, представляющий этот день. 
+Following "The Principle of Least Surprise", any function or class should implement the behaviors that another programmer could reasonably expect. For example, consider a function that translates the name of a day to an **enum** that represents the day. 
 ```
 Day day = DayDate.StringToDay(String dayName);
 ```
-Логично ожидать, что строка "Monday" будет преобразована в Day.MONDAY. Также можно ожидать, что будут поддерживаться стандартные сокращения дней недели,
+We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We would also expect the common abbreviations to be translated, and we would expect the function to ignore case. When an obvious behavior is not implemented, readers and users of the code can no longer depend on their intuition about function names. They lose their trust in the original author and must fall back on reading the details of the code.
+
+<details> 
+  <summary><b>[G2]: Очевидное поведение не реализовано<b></summary>
+   Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. Допустим, имеется функция, которая преобразует название дня недели в элемент **перечисления**, представляющий этот день. 
+
+```
+Day day = DayDate.StringToDay(String dayName);
+```
+Логично ожидать, что строка **"Monday"** будет преобразована в **Day.MONDAY**. Также можно ожидать, что будут поддерживаться стандартные сокращения дней недели,
 а регистр символов будет игнорироваться. Если очевидное поведение не реализовано, читатели и пользователи кода перестают полагаться на свою интуицию в отношении имен функций. Они теряют доверие к автору кода и им приходится разбираться во всех подробностях реализации.
 </details>
 
@@ -25,26 +32,23 @@ Day day = DayDate.StringToDay(String dayName);
 
 It seems obvious to say that code should behave correctly. The problem is that we seldom realize just how complicated correct behavior is. Developers often write functions that they think will work, and then trust their intuition rather than going to the effort to prove that their code works in all the corner and boundary cases.
 
-There is no replacement for due diligence. Every boundary condition, every corner case, every quirk and exception represents something that can confound an elegant and intuitive algorithm. Don’t rely on your intuition. Look for every boundary condition and write a test for it.
+There is no replacement for due diligence. Every boundary condition, every corner case, every quirk and exception represents something that can confound an elegant and intuitive algorithm. *Don’t rely on your intuition*. Look for every boundary condition and write a test for it.
 
 <details> 
   <summary><b>[G3]: Некорректное граничное поведение<b></summary>
    Код должен работать правильно — вроде бы очевидное утверждение. Беда в том, что мы редко понимаем, насколько сложным бывает правильное поведение. Разработчики часто пишут функции, которые в их представлении работают, а затем доверяются своей интуиции вместо того, чтобы тщательно проверить работоспособность своего кода во всех граничных и особых ситуациях.
 
-Усердие и терпение ничем не заменить. Каждая граничная ситуация, каждый необычный и особый случай способны нарушить работу элегантного и интуитивного алгоритма. Не полагайтесь на свою интуицию. Найдите каждое граничное условие и напишите для него тест.
+Усердие и терпение ничем не заменить. Каждая граничная ситуация, каждый необычный и особый случай способны нарушить работу элегантного и интуитивного алгоритма. *Не полагайтесь на свою интуицию*. Найдите каждое граничное условие и напишите для него тест.
+
 </details>
 
 ## [G4]: Overridden Safeties
 
-Chernobyl melted down because the plant manager overrode each of the safety mechanisms one by one. The safeties were making it inconvenient to run an experiment. The result was that the experiment did not get run, and the world saw it’s first major civilian nuclear catastrophe.
-
-It is risky to override safeties. Exerting manual control over serialVersionUID may be necessary, but it is always risky. Turning off certain compiler warnings (or all warnings!) may help you get the build to succeed, but at the risk of endless debugging sessions. Turning off failing tests and telling yourself you’ll get them to pass later is as bad as pretending your credit cards are free money.
+It is risky to override safeties. Exerting manual control over **serialVersionUID** may be necessary, but it is always risky. Turning off certain compiler warnings (or all warnings!) may help you get the build to succeed, but at the risk of endless debugging sessions. Turning off failing tests and telling yourself you’ll get them to pass later is as bad as pretending your credit cards are free money.
 
 <details> 
   <summary><b>[G4]: Отключенные средства безопасности<b></summary>
-   Авария на Чернобыльской станции произошла из-за того, что директор завода отключил все механизмы безопасности, один за другим. Они усложняли проведение эксперимента. Результат — эксперимент так и не состоялся, а мир столкнулся с первой серьезной катастрофой в гражданской атомной энергетике.
-
-Отключать средства безопасности рискованно. Ручное управление serialVersionUID бывает необходимо, но оно всегда сопряжено с риском. Иногда отключение
+Отключать средства безопасности рискованно. Ручное управление **serialVersionUID** бывает необходимо, но оно всегда сопряжено с риском. Иногда отключение
 некоторых (или всех!) предупреждений компилятора позволяет успешно построить программу, но при этом вы рискуете бесконечными отладочными сеансами. Не отключайте сбойные тесты, обещая себе, что вы заставите их проходить позднее, — это так же неразумно, как считать кредитную карту источником бесплатных денег.
 </details>
 
@@ -56,7 +60,7 @@ Every time you see duplication in the code, it represents a missed opportunity f
 
 The most obvious form of duplication is when you have clumps of identical code that look like some programmers went wild with the mouse, pasting the same code over and over again. These should be replaced with simple methods. 
 
-A more subtle form is the switch/case or if/else chain that appears again and again in various modules, always testing for the same set of conditions. These should be replaced with polymorphism.
+A more subtle form is the **switch/case** or **if/else** chain that appears again and again in various modules, always testing for the same set of conditions. These should be replaced with polymorphism.
 
 Still more subtle are the modules that have similar algorithms, but that don’t share similar lines of code. This is still duplication and should be addressed by using the TEMPLATE METHOD, or STRATEGY  pattern.
 
@@ -77,8 +81,7 @@ I think the point has been made. Find and eliminate duplication wherever you can
 Простейшая форма дублирования — куски одинакового кода. Программа выглядит так, словно у программиста дрожат руки, и он снова и снова вставляет один
 и тот же фрагмент. Такие дубликаты заменяются простыми методами. 
 
-Менее тривиальная форма дублирования — цепочки switch/case или if/else, снова и снова встречающиеся в разных модулях и всегда проверяющие одинаковые
-наборы условий. Вместо них надлежит применять полиморфизм.
+Менее тривиальная форма дублирования — цепочки **switch/case** или **if/else**, снова и снова встречающиеся в разных модулях и всегда проверяющие одинаковые наборы условий. Вместо них надлежит применять полиморфизм.
 
 Еще сложнее модули со сходными алгоритмами, но содержащие похожих строк кода. Однако дублирование присутствует и в этом случае. Проблема решается применением паттернов ШАБЛОННЫЙ МЕТОД или СТРАТЕГИЯ [GOF].
 
@@ -88,13 +91,15 @@ I think the point has been made. Find and eliminate duplication wherever you can
 </details>
 
 ## [G6]: Code at Wrong Level of Abstraction
-It is important to create abstractions that separate higher level general concepts from lower level detailed concepts. Sometimes we do this by creating abstract classes to hold the higher level concepts and derivatives to hold the lower level concepts. When we do this, we need to make sure that the separation is complete. We want all the lower level concepts to be in the derivatives and all the higher level concepts to be in the base class.
+It is important to create abstractions that separate higher level general concepts from lower level detailed concepts. Sometimes we do this by creating abstract classes to hold the higher level concepts and derivatives to hold the lower level concepts. When we do this, we need to make sure that the separation is complete. We want *all* the lower level concepts to be in the derivatives and *all* the higher level concepts to be in the base class.
 
 For example, constants, variables, or utility functions that pertain only to the detailed implementation should not be present in the base class. The base class should know nothing about them.
 
 This rule also pertains to source files, components, and modules. Good software design requires that we separate concepts at different levels and place them in different containers. Sometimes these containers are base classes or derivatives and sometimes they are source files, modules, or components. Whatever the case may be, the separation needs to be complete. We don’t want lower and higher level concepts mixed together. 
 
-Consider the following code:
+<details> 
+  <summary><b>Consider the following code:<b></summary>
+
 ```
 public interface Stack {
  Object pop() throws EmptyException;
@@ -104,9 +109,11 @@ public interface Stack {
  class FullException extends Exception {}
 }
 ```
-The percentFull function is at the wrong level of abstraction. Although there are many implementations of Stack where the concept of fullness is reasonable, there are other implementations that simply could not know how full they are. So the function would be better placed in a derivative interface such as BoundedStack.
+</details>
 
-Perhaps you are thinking that the implementation could just return zero if the stack were boundless. The problem with that is that no stack is truly boundless. You cannot really prevent an OutOfMemoryException by checking for 
+The **percentFull** function is at the wrong level of abstraction. Although there are many implementations of **Stack** where the concept of _fullness_ is reasonable, there are other implementations that simply _could not know_ how full they are. So the function would be better placed in a derivative interface such as **BoundedStack**.
+
+Perhaps you are thinking that the implementation could just return zero if the stack were boundless. The problem with that is that no stack is truly boundless. You cannot really prevent an **OutOfMemoryException** by checking for 
 ```
 stack.percentFull() < 50.0.
 ```
@@ -122,7 +129,9 @@ The point is that you cannot lie or fake your way out of a misplaced abstraction
 
 Правило также относится к исходным файлам, компонентам и модулям. Качественное проектирование требует, чтобы концепции разделялись на разных уровнях и размещались в разных контейнерах. Иногда такими контейнерами являются базовые и производные классы; в других случаях это могут быть исходные файлы, модули или компоненты. Но какое бы решение ни было выбрано в конкретном случае, разделение должно быть полным. Высокоуровневые и низкоуровневые концепции не должны смешиваться.
 
-Рассмотрим следующий фрагмент:
+<details> 
+  <summary><b>Рассмотрим следующий фрагмент:<b></summary>
+
 ```
 public interface Stack {
  Object pop() throws EmptyException;
@@ -132,9 +141,12 @@ public interface Stack {
  class FullException extends Exception {}
 }
 ```
-Функция percentFull находится на неверном уровне абстракции. Существует много реализаций стека, в которых концепция заполнения выглядит разумно, однако другие реализации могут не знать, до какой степени заполнен стек. Следовательно, эта функция должна располагаться в производном интерфейсе — например, BoundedStack.
+</details>
 
-Возможно, вы думаете, что для неограниченного стека реализация может просто вернуть 0? Проблема в том, что абсолютно неограниченного стека не существует. Вам не удастся предотвратить исключение OutOfMemoryException, проверив условие
+Функция **percentFull** находится на неверном уровне абстракции. Существует много реализаций стека, в которых концепция заполнения выглядит разумно, однако другие реализации могут _не знать_, до какой степени заполнен стек. Следовательно, эта функция должна располагаться в производном интерфейсе — например, **BoundedStack**.
+
+
+Возможно, вы думаете, что для неограниченного стека реализация может просто вернуть 0? Проблема в том, что абсолютно неограниченного стека не существует. Вам не удастся предотвратить исключение **OutOfMemoryException**, проверив условие
 ```
 stack.percentFull() < 50.0.
 ```
