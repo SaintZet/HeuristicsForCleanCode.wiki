@@ -1,3 +1,7 @@
+> “Most programs today are like Egyptian pyramids with a million bricks stacked on top of each other and without structural integrity—they are simply built by brute force and thousands of slaves.”
+
+― Alan Kay
+
 ---
 
 ## [G1]: Multiple Languages in One Source File
