@@ -464,8 +464,9 @@ private int overTimeBonus(int overTimeTenths) {
 </details>
 
 ## [G16]: Obscured Intent
-We want code to be as expressive as possible. Run-on expressions, Hungarian notation, and magic numbers all obscure the author’s intent. For example, here is the overTimePay function as it might have appeared:
-```
+We want code to be as expressive as possible. Run-on expressions, Hungarian notation, and magic numbers all obscure the author’s intent. For example, here is the **overTimePay** function as it might have appeared:
+
+```java
  public int m_otCalc() {
  return iThsWkd * iThsRte +
  (int) Math.round(0.5 * iThsRte *
@@ -477,8 +478,10 @@ Small and dense as this might appear, it’s also virtually impenetrable. It is 
 
 <details> 
   <summary><b>[G16]: Непонятные намерения<b></summary>
-   Код должен быть как можно более выразительным. Слишком длинные выражения, венгерская запись, «волшебные числа» — все это скрывает намерения автора. Например, приводившаяся ранее функция overTimePay могла бы выглядеть и так:
-```
+
+   Код должен быть как можно более выразительным. Слишком длинные выражения, венгерская запись, «волшебные числа» — все это скрывает намерения автора. Например, приводившаяся ранее функция **overTimePay** могла бы выглядеть и так:
+
+```java
 public int m_otCalc() {
  return iThsWkd * iThsRte +
  (int) Math.round(0.5 * iThsRte *
@@ -491,62 +494,66 @@ public int m_otCalc() {
 </details>
 
 ## [G17]: Misplaced Responsibility
-One of the most important decisions a software developer can make is where to put code. For example, where should the PI constant go? Should it be in the Math class? Perhaps it belongs in the Trigonometry class? Or maybe in the Circle class?
+One of the most important decisions a software developer can make is where to put code. For example, where should the **PI** constant go? Should it be in the **Math** class? Perhaps it belongs in the **Trigonometry** class? Or maybe in the **Circle** class?
 
-The principle of least surprise comes into play here. Code should be placed where a reader would naturally expect it to be. The PI constant should go where the trig functions are declared. The OVERTIME_RATE constant should be declared in the HourlyPayCalculator class. 
+The principle of least surprise comes into play here. Code should be placed where a reader would naturally expect it to be. The **PI** constant should go where the trig functions are declared. The OVERTIME_RATE constant should be declared in the **HourlyPayCalculator** class. 
 
 Sometimes we get “clever” about where to put certain functionality. We’ll put it in a function that’s convenient for us, but not necessarily intuitive to the reader. For example, perhaps we need to print a report with the total of hours that an employee worked. We could sum up those hours in the code that prints the report, or we could try to keep a running total in the code that accepts time cards. 
 
-One way to make this decision is to look at the names of the functions. Let’s say that our report module has a function named getTotalHours. Let’s also say that the module that accepts time cards has a saveTimeCard function. Which of these two functions, by it’s name, implies that it calculates the total? The answer should be obvious.
+One way to make this decision is to look at the names of the functions. Let’s say that our report module has a function named **getTotalHours**. Let’s also say that the module that accepts time cards has a **saveTimeCard** function. Which of these two functions, by it’s name, implies that it calculates the total? The answer should be obvious.
 
-Clearly, there are sometimes performance reasons why the total should be calculated as time cards are accepted rather than when the report is printed. That’s fine, but the names of the functions ought to reflect this. For example, there should be a computeRunningTotalOfHours function in the timecard module. 
+Clearly, there are sometimes performance reasons why the total should be calculated as time cards are accepted rather than when the report is printed. That’s fine, but the names of the functions ought to reflect this. For example, there should be a **computeRunningTotalOfHours** function in the timecard module. 
 
 <details> 
   <summary><b>[G17]: Неверное размещение<b></summary>
-Одно из самых важных решений, принимаемых разработчиком, — выбор места для размещения кода. Например, где следует объявить константу PI? В классе Math? А может, ей место в классе Trigonometry? Или в классе Circle?
+
+Одно из самых важных решений, принимаемых разработчиком, — выбор места для размещения кода. Например, где следует объявить константу **PI**? В классе **Math**? А может, ей место в классе **Trigonometry**? Или в классе **Circle**?
 
 В игру вступает принцип наименьшего удивления. Код следует размещать там, где читатель ожидает его увидеть. Константа PI должна находиться там, где 
-бъявляются тригонометрические функции. Константа OVERTIME_RATE объявляется в классе HourlyPayCalculator.
+бъявляются тригонометрические функции. Константа OVERTIME_RATE объявляется в классе **HourlyPayCalculator**.
 
 Иногда мы пытаемся «творчески» подойти к размещению функциональности. Мы размещаем ее в месте, удобном для нас, но это не всегда выглядит естественно для читателя кода. Предположим, потребовалось напечатать отчет с общим количеством отработанных часов. Мы можем просуммировать часы в коде, печатающем отчет, или же накапливать сумму в коде обработки учетных карточек рабочего времени.
 
-Чтобы принять решение, можно посмотреть на имена функций. Допустим, в модуле отчетов присутствует функция с именем getTotalHours, а в модуле обработки учетных карточек присутствует функция saveTimeCard. Какая из этих двух функций, если судить по имени, наводит на мысль о вычислении суммы? Ответ очевиден.
+Чтобы принять решение, можно посмотреть на имена функций. Допустим, в модуле отчетов присутствует функция с именем **getTotalHours**, а в модуле обработки учетных карточек присутствует функция **saveTimeCard**. Какая из этих двух функций, если судить по имени, наводит на мысль о вычислении суммы? Ответ очевиден.
 
-Очевидно, по соображениям производительности сумму правильнее вычислять при обработке карточек, а не при печати отчета. Все верно, но этот факт должен быть отражен в именах функций. Например, в модуле обработки учетных карточек должна присутствовать функция computeRunningTotalOfHours.
+Очевидно, по соображениям производительности сумму правильнее вычислять при обработке карточек, а не при печати отчета. Все верно, но этот факт должен быть отражен в именах функций. Например, в модуле обработки учетных карточек должна присутствовать функция **computeRunningTotalOfHours**.
 </details>
 
 ## [G18]: Inappropriate Static
-Math.max(double a, double b) is a good static method. It does not operate on a single instance; indeed, it would be silly to have to say new Math().max(a,b) or even a.max(b). All the data that max uses comes from its two arguments, and not from any “owning” object. More to the point, there is almost no chance that we’d want Math.max to be polymorphic.
+**Math.max(double a, double b)** is a good static method. It does not operate on a single instance; indeed, it would be silly to have to say **new Math().max(a,b)** or even **a.max(b)**. All the data that **max** uses comes from its two arguments, and not from any “owning” object. More to the point, there is almost _no chance_ that we’d want **Math.max** to be polymorphic.
 
 Sometimes, however, we write static functions that should not be static. For example, consider:
 
-```
+```java
 HourlyPayCalculator.calculatePay(employee, overtimeRate)
 ```
-Again, this seems like a reasonable static function. It doesn’t operate on any particular object and gets all it’s data from it’s arguments. However, there is a reasonable chance that we’ll want this function to be polymorphic. We may wish to implement several different algorithms for calculating hourly pay, for example, OvertimeHourlyPayCalculator and StraightTimeHourlyPayCalculator. So in this case the function should not be static. It
-should be a nonstatic member function of Employee.
+Again, this seems like a reasonable static function. It doesn’t operate on any particular object and gets all it’s data from it’s arguments. However, there is a reasonable chance that we’ll want this function to be polymorphic. We may wish to implement several different algorithms for calculating hourly pay, for example, **OvertimeHourlyPayCalculator** and **StraightTimeHourlyPayCalculator**. So in this case the function should not be static. It
+should be a nonstatic member function of **Employee**.
 
 In general you should prefer nonstatic methods to static methods. When in doubt, make the function nonstatic. If you really want a function to be static, make sure that there is no chance that you’ll want it to behave polymorphically.
 
 <details> 
   <summary><b>[G18]: Неуместные статические методы<b></summary>
-   Math.max(double a, double b) — хороший статический метод. Он работает не с одним экземпляром; в самом деле, запись вида new Math().max(a,b) или даже a.max(b) выглядела бы довольно глупо. Все данные, используемые max, берутся из двух аргументов, а не из некоего объекта-«владельца». А главное, что метод Math.max почти наверняка не потребуется делать полиморфным.
+
+   **Math.max(double a, double b)** — хороший статический метод. Он работает не с одним экземпляром; в самом деле, запись вида **new Math().max(a,b)** или **даже a.max(b)** выглядела бы довольно глупо. Все данные, используемые **max**, берутся из двух аргументов, а не из некоего объекта-«владельца». А главное, что метод **Math.max** почти наверняка не потребуется делать полиморфным.
 
 Но иногда мы пишем статические функции, которые статическими быть не должны. Пример:
-```
+```java
 HourlyPayCalculator.calculatePay(employee, overtimeRate)
 ```
-Эта статическая функция тоже выглядит вполне разумно. Она не работает ни с каким конкретным объектом и получает все данные из своих аргументов. Однако нельзя исключать, что эту функцию потребуется сделать полиморфной. Возможно, в будущем потребуется реализовать несколько разных алгоритмов для вычисления почасовой оплаты — скажем, OvertimeHourlyPayCalculator и StraightTimeHourlyPayCalculator. В этом случае данная функция не может быть статической. Ее следует оформить как нестатическую функцию Employee.
+Эта статическая функция тоже выглядит вполне разумно. Она не работает ни с каким конкретным объектом и получает все данные из своих аргументов. Однако нельзя исключать, что эту функцию потребуется сделать полиморфной. Возможно, в будущем потребуется реализовать несколько разных алгоритмов для вычисления почасовой оплаты — скажем, **OvertimeHourlyPayCalculator** и **StraightTimeHourlyPayCalculator**. В этом случае данная функция не может быть статической. Ее следует оформить как нестатическую функцию **Employee**.
 
 В общем случае отдавайте предпочтение нестатическим методам перед статическими. Если сомневаетесь, сделайте функцию нестатической. Если вы твердо верены, что функция должна быть статической, удостоверьтесь в том, что от нее не потребуется полиморфное поведение.
 </details>
 
 ## [G19]: Use Explanatory Variables
-Kent Beck wrote about this in his great book Smalltalk Best Practice Patterns8 and again more recently in his equally great book Implementation Patterns.
+Kent Beck wrote about this in his great book _Smalltalk Best Practice Patterns_ and again more recently in his equally great book _Implementation Patterns_.
 One of the more powerful ways to make a program readable is to break the calculations up into intermediate values that are held in variables with meaningful names. 
 
-Consider this example from FitNesse:
-```
+<details> 
+  <summary><b>Consider this example from FitNesse:<b></summary>
+
+```java
 Matcher match = headerPattern.matcher(line);
 if(match.find())
 {
@@ -555,16 +562,21 @@ if(match.find())
  headers.put(key.toLowerCase(), value);
 }
 ```
-The simple use of explanatory variables makes it clear that the first matched group is the key, and the second matched group is the value.
+</details>
+
+The simple use of explanatory variables makes it clear that the first matched group is the key, and the second matched group is the _value_.
 
 It is hard to overdo this. More explanatory variables are generally better than fewer. It is remarkable how an opaque module can suddenly become transparent simply by breaking the calculations up into well-named intermediate values.
 
 <details> 
   <summary><b>[G19]: Используйте пояснительные переменные<b></summary>
+
    Кент Бек писал об этом в своей великой книге «Smalltalk Best Practice Patterns» [Beck97, p. 108], а затем позднее — в столь же великой книге «Implementation Patterns» [Beck07]. Один из самых эффективных способов улучшения удобочитаемости программы заключается в том, чтобы разбить обработку данных на промежуточные значения, хранящиеся в переменных с содержательными именами.
 
-Возьмем следующий пример из FitNesse:
-```
+<details> 
+  <summary><b>Возьмем следующий пример из FitNesse:<b></summary>
+
+```java
 Matcher match = headerPattern.matcher(line);
 if(match.find())
 {
@@ -573,70 +585,111 @@ if(match.find())
  headers.put(key.toLowerCase(), value);
 }
 ```
-Простое использование пояснительных переменных четко объясняет, что первое совпадение содержит ключ (key), а второе — значение (value).
+</details>
+
+Простое использование пояснительных переменных четко объясняет, что первое совпадение содержит ключ **key**, а второе — значение **value**.
 Перестараться в применении пояснительных переменных трудно. Как правило, чем больше пояснительных переменных, тем лучше. Поразительно, насколько очевидным иногда становится самый невразумительный модуль от простого разбиения обработки данных на промежуточные значения с удачно выбранными именами.
+
 </details>
 
 ## [G20]: Function Names Should Say What They Do
 
 Look at this code:
-```
+```java
 Date newDate = date.add(5);
 ```
-Would you expect this to add five days to the date? Or is it weeks, or hours? Is the date instance changed or does the function just return a new Date without changing the old one? You can’t tell from the call what the function does.
+Would you expect this to add five days to the date? Or is it weeks, or hours? Is the **date** instance changed or does the function just return a new **Date** without changing the old one? _You can’t tell from the call what the function does._
 
-If the function adds five days to the date and changes the date, then it should be called addDaysTo or increaseByDays. If, on the other hand, the function returns a new date that is five days later but does not change the date instance, it should be called daysLater or daysSince.
+If the function adds five days to the date and changes the date, then it should be called **addDaysTo** or **increaseByDays**. If, on the other hand, the function returns a new date that is five days later but does not change the date instance, it should be called **daysLater** or **daysSince**.
 
 If you have to look at the implementation (or documentation) of the function to know what it does, then you should work to find a better name or rearrange the functionality so that it can be placed in functions with better names.
 
 <details> 
-  <summary><b>[G20]: Имена функций должны описывать
-выполняемую операцию<b></summary>
+  <summary><b>[G20]: Имена функций должны описыватьвыполняемую операцию<b></summary>
+
    Взгляните на следующий код:
-```
+```java
 Date newDate = date.add(5);
 ```
-Как вы думаете, что он делает — прибавляет пять дней к date? А может, пять недель или часов? Изменяется ли экземпляр date, или функция возвращает новое
-значение Date без изменения старого? По вызову невозможно понять, что делает эта функция.
+Как вы думаете, что он делает — прибавляет пять дней к **date**? А может, пять недель или часов? Изменяется ли экземпляр **Date**, или функция возвращает новое значение Date без изменения старого? _По вызову невозможно понять, что делает эта функция._
 
-Если функция прибавляет пять дней с изменением date, то она должна называться addDaysTo или increaseByDays. С другой стороны, если функция возвращает
-новую дату, смещенную на пять дней, но не изменяет исходного экземпляра date, то она должна называться daysLater или daysSince.
+Если функция прибавляет пять дней с изменением даты, то она должна называться **addDaysTo ** или **increaseByDays**. С другой стороны, если функция возвращает новую дату, смещенную на пять дней, но не изменяет исходного экземпляра **date**, то она должна называться **daysLater** или **daysSince**.
 
-Если вам приходится обращаться к реализации (или документации), чтобы
-понять, что делает та или иная функция, постарайтесь найти более удачное имя
-или разбейте функциональность на меньшие функции с более понятными именами.
+Если вам приходится обращаться к реализации (или документации), чтобы понять, что делает та или иная функция, постарайтесь найти более удачное имя или разбейте функциональность на меньшие функции с более понятными именами.
 </details>
 
 ## [G21]: Understand the Algorithm
-Lots of very funny code is written because people don’t take the time to understand the algorithm. They get something to work by plugging in enough if statements and flags, without really stopping to consider what is really going on. 
+Lots of very funny code is written because people don’t take the time to understand the algorithm. They get something to work by plugging in enough **if** statements and flags, without really stopping to consider what is really going on. 
 
-Programming is often an exploration. You think you know the right algorithm for something, but then you wind up fiddling with it, prodding and poking at it, until you get it to “work.” How do you know it “works”? Because it passes the test cases you can think of.
+Programming is often an exploration. You _think_ you know the right algorithm for something, but then you wind up fiddling with it, prodding and poking at it, until you get it to “work.” How do you know it “works”? Because it passes the test cases you can think of.
 
 There is nothing wrong with this approach. Indeed, often it is the only way to get a function to do what you think it should. However, it is not sufficient to leave the quotation marks around the word “work.” 
 
-Before you consider yourself to be done with a function, make sure you understand how it works. It is not good enough that it passes all the tests. You must know10 that the solution is correct.
+Before you consider yourself to be done with a function, make sure you understand how it works. It is not good enough that it passes all the tests. You must _know_ that the solution is correct.
 
- Often the best way to gain this knowledge and understanding is to refactor the function into something that is so clean and expressive that it is obvious how it works.
+ Often the best way to gain this knowledge and understanding is to refactor the function into something that is so clean and expressive that it is _obvious_ how it works.
 
 <details> 
   <summary><b>[G21]: Понимание алгоритма<b></summary>
-   Очень много странного кода пишется из-за того, что люди не утруждают себя пониманием алгоритмов. Они заставляют программу работать «грубой силой», набивая ее командами if и флагами, вместо того чтобы остановиться и подумать, что же в действительности происходит.
 
-Программирование часто сопряжено с исследованиями. Вы думаете, что знаете подходящий алгоритм для решения задачи, но потом вам приходится возиться с ним, подправлять и затыкать щели, пока вы не заставите его «работать». А как вы определили, что он «работает»? Потому что алгоритм прошел все тесты, которые вы смогли придумать.
+   Очень много странного кода пишется из-за того, что люди не утруждают себя пониманием алгоритмов. Они заставляют программу работать «грубой силой», набивая ее командами **if** и флагами, вместо того чтобы остановиться и подумать, что же в действительности происходит.
+
+Программирование часто сопряжено с исследованиями. Вы _думаете_, что знаете подходящий алгоритм для решения задачи, но потом вам приходится возиться с ним, подправлять и затыкать щели, пока вы не заставите его «работать». А как вы определили, что он «работает»? Потому что алгоритм прошел все тесты, которые вы смогли придумать.
 
 В этом подходе нет ничего плохого. Более того, часто только так удается заставить функцию делать то, что она должна делать (по вашему мнению). Однако ограничиться «работой» в кавычках недостаточно.
 
-Прежде чем откладывать в сторону готовую функцию, убедитесь в том, что вы понимаете, как она работает. Прохождения всех тестов недостаточно. Вы должны знать, что ваше решение правильно.
+Прежде чем откладывать в сторону готовую функцию, убедитесь в том, что вы понимаете, как она работает. Прохождения всех тестов недостаточно. Вы _должны_ знать, что ваше решение правильно.
 
-Один из лучших способов достичь этого знания и понимания — разбить функцию на фрагменты настолько чистые и выразительные, что вам станет совершенно очевидно, как работает данная функция.
+Один из лучших способов достичь этого знания и понимания — разбить функцию на фрагменты настолько чистые и выразительные, что вам станет совершенно _очевидно_, как работает данная функция.
 </details>
 
 ## [G22]: Make Logical Dependencies Physical
 If one module depends upon another, that dependency should be physical, not just logical. The dependent module should not make assumptions (in other words, logical dependencies) about the module it depends upon. Rather it should explicitly ask that module for all the information it depends upon.
 
-For example, imagine that you are writing a function that prints a plain text report of hours worked by employees. One class named HourlyReporter gathers all the data into a convenient form and then passes it to HourlyReportFormatter to print it. (See Listing 17-1.)
+For example, imagine that you are writing a function that prints a plain text report of hours worked by employees. One class named **HourlyReporter** gathers all the data into a convenient form and then passes it to **HourlyReportFormatter** to print it.
 
-This code has a logical dependency that has not been physicalized. Can you spot it? It is the constant PAGE_SIZE. Why should the HourlyReporter know the size of the page? Page size should be the responsibility of the HourlyReportFormatter.
+<details> 
+  <summary><b>HourlyReporter.java<b></summary>
+
+```java
+public class HourlyReporter {
+ private HourlyReportFormatter formatter;
+ private List<LineItem> page;
+ private final int PAGE_SIZE = 55;
+ public HourlyReporter(HourlyReportFormatter formatter) {
+ this.formatter = formatter;
+ page = new ArrayList<LineItem>();
+ }
+ public void generateReport(List<HourlyEmployee> employees) {
+ for (HourlyEmployee e : employees) {
+ addLineItemToPage(e);
+ if (page.size() == PAGE_SIZE)
+ printAndClearItemList();
+ }
+ if (page.size() > 0)
+ printAndClearItemList();
+ }
+ private void printAndClearItemList() {
+ formatter.format(page);
+ page.clear();
+ }
+ private void addLineItemToPage(HourlyEmployee e) {
+ LineItem item = new LineItem();
+ item.name = e.getName();
+ item.hours = e.getTenthsWorked() / 10;
+ item.tenths = e.getTenthsWorked() % 10;
+ page.add(item);
+ }
+ public class LineItem {
+ public String name;
+ public int hours;
+ public int tenths;
+ }
+}
+```
+</details>
+
+This code has a logical dependency that has not been physicalized. Can you spot it? It is the constant **PAGE_SIZE**. Why should the **HourlyReporter** know the size of the page? Page size should be the responsibility of the **HourlyReportFormatter**.
 
 The fact that PAGE_SIZE is declared in HourlyReporter represents a misplaced responsibility [G17] that causes HourlyReporter to assume that it knows what the page size ought to be. Such an assumption is a logical dependency. HourlyReporter depends on the fact that HourlyReportFormatter can deal with page sizes of 55. If some implementation of HourlyReportFormatter could not deal with such sizes, then there would be an error.
 
