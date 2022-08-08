@@ -1,3 +1,7 @@
+> “The bad name of the method is akin to the election promises of politicians. It seems to be talking about something, but if you think about it, it’s not clear what it is.”
+
+― C. MacConnell
+
 ## [N1]: Choose Descriptive Names
 
 Don’t be too quick to choose a name. Make sure the name is descriptive. Remember that meanings tend to drift as software evolves, so frequently reevaluate the appropriateness of the names you choose.
