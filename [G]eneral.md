@@ -115,8 +115,32 @@ Implementing the function to return 0 would be telling a lie.
 The point is that you cannot lie or fake your way out of a misplaced abstraction. Isolating abstractions is one of the hardest things that software evelopers do, and there is no quick fix when you get it wrong.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G6]: Код на неверном уровне абстракции<b></summary>
+   В программировании важную роль играют абстракции, отделяющие высокоуровневые общие концепции от низкоуровневых подробностей. Иногда эта задача решается созданием абстрактных классов, содержащих высокоуровневые концепции, и производных классов, в которых хранятся низкоуровневые концепции. Действуя подобным образом, необходимо позаботиться о том, чтобы разделение было полным. Все низкоуровневые концепции должны быть сосредоточены в производных классах, а все высокоуровневые концепции объединяются в базовом классе.
+
+Например, константы, переменные и вспомогательные функции, относящиеся только к конкретной реализации, исключаются из базового класса. Базовый класс не должен ничего знать о них.
+
+Правило также относится к исходным файлам, компонентам и модулям. Качественное проектирование требует, чтобы концепции разделялись на разных уровнях и размещались в разных контейнерах. Иногда такими контейнерами являются базовые и производные классы; в других случаях это могут быть исходные файлы, модули или компоненты. Но какое бы решение ни было выбрано в конкретном случае, разделение должно быть полным. Высокоуровневые и низкоуровневые концепции не должны смешиваться.
+
+Рассмотрим следующий фрагмент:
+```
+public interface Stack {
+ Object pop() throws EmptyException;
+ void push(Object o) throws FullException;
+ double percentFull();
+ class EmptyException extends Exception {}
+ class FullException extends Exception {}
+}
+```
+Функция percentFull находится на неверном уровне абстракции. Существует много реализаций стека, в которых концепция заполнения выглядит разумно, однако другие реализации могут не знать, до какой степени заполнен стек. Следовательно, эта функция должна располагаться в производном интерфейсе — например, BoundedStack.
+
+Возможно, вы думаете, что для неограниченного стека реализация может просто вернуть 0? Проблема в том, что абсолютно неограниченного стека не существует. Вам не удастся предотвратить исключение OutOfMemoryException, проверив условие
+```
+stack.percentFull() < 50.0.
+```
+Если ваша реализация функции возвращает 0, то она попросту врет.
+
+Суть в том, что ложь и фикции не способны компенсировать неверного размещения абстракций. Разделение абстракций — одна из самых сложных задач, решаемых разработчиками. Если выбор сделан неверно, не надейтесь, что вам удастся найти простое обходное решение.
 </details>
 
 ## [G7]: Base Classes Depending on Their Derivatives
@@ -202,8 +226,11 @@ Simple consistency like this, when reliably applied, can make code much easier t
 Of what use is a default constructor with no implementation? All it serves to do is clutter up the code with meaningless artifacts. Variables that aren’t used, functions that are never called, comments that add no information, and so forth. All these things are clutter and should be removed. Keep your source files clean, well organized, and free of clutter.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G12]: Балласт<b></summary>
+   Какой прок от конструктора по умолчанию, не имеющего реализации? Он только
+попусту загромождает код. Неиспользуемые переменные, невызываемые функции, бессодержательные комментарии — все это бесполезный балласт, который
+следует удалить. Поддерживайте чистоту в своих исходных файлах, следите за
+их структурой и не допускайте появления балласта.
 </details>
 
 ## G13: Artificial Coupling
@@ -214,8 +241,12 @@ In general an artificial coupling is a coupling between two modules that serves 
 Take the time to figure out where functions, constants, and variables ought to be declared. Don’t just toss them in the most convenient place at hand and then leave them there.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G13]: Искусственные привязки<b></summary>
+   То, что не зависит друг от друга, не должно объединяться искусственными привязками. Например, обобщенные перечисления не должны содержаться в более конкретных классах, потому что в этом случае информация о конкретном классе должна быть доступна в любой точке приложения, в которой используется перечисление. То же относится и к статическим функциям общего назначения, объявляемым в конкретных классах.
+
+В общем случае искусственной считается привязка между двумя модулями, не имеющая явной, непосредственной цели. Искусственная привязка возникает в результате размещения переменной, константы или функции во временно удобном, но неподходящем месте. Главные причины для появления искусственных привязок — лень и небрежность.
+
+Не жалейте времени — разберитесь, где должно располагаться объявление той или иной функции, константы или переменной. Слишком часто мы размещаем их в удобном месте «под рукой», а потом оставляем там навсегда.
 </details>
 
 ## G14: Feature Envy
@@ -254,8 +285,40 @@ public class HourlyEmployeeReport {
 Clearly, the reportHours method envies the HourlyEmployee class. On the other hand, we don’t want HourlyEmployee to have to know about the format of the report. Moving that format string into the HourlyEmployee class would violate several principles of object oriented design. It would couple HourlyEmployee to the format of the report, exposing it to changes in that format.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G14]: Функциональная зависть<b></summary>
+   Это один из «запахов кода», описанных у Мартина Фаулера [Refactoring]. Для методов класса должны быть важны переменные и функции того класса, которому они принадлежат, а не переменные и функции других классов. Когда метод использует методы доступа другого объекта для манипуляций с его данными, то он завидует области видимости класса этого объекта. Он словно мечтает находиться в другом классе, чтобы иметь прямой доступ к переменным, с которыми он работает.
+
+Пример:
+```
+public class HourlyPayCalculator {
+ public Money calculateWeeklyPay(HourlyEmployee e) {
+ int tenthRate = e.getTenthRate().getPennies();
+ int tenthsWorked = e.getTenthsWorked();
+ int straightTime = Math.min(400, tenthsWorked);
+ int overTime = Math.max(0, tenthsWorked - straightTime);
+ int straightPay = straightTime * tenthRate;
+ int overtimePay = (int)Math.round(overTime*tenthRate*1.5);
+ return new Money(straightPay + overtimePay);
+ }
+}
+```
+Метод calculateWeeklyPay обращается к объекту HourlyEmployee за данными для обработки. Метод calculateWeeklyPay завидует области видимости HourlyEmployee. Он «желает» получить доступ к внутренней реализации HourlyEmployee. В общем случае от функциональной зависти следует избавиться, потому что она предоставляет доступ к «внутренностям» класса другому классу. Впрочем, иногда функциональная зависть оказывается неизбежным злом. Рассмотрим следующий пример: 
+```
+public class HourlyEmployeeReport {
+ private HourlyEmployee employee ;
+ public HourlyEmployeeReport(HourlyEmployee e) {
+ this.employee = e;
+ }
+ String reportHours() {
+ return String.format(
+ «Name: %s\tHours:%d.%1d\n»,
+ employee.getName(),
+ employee.getTenthsWorked()/10,
+ employee.getTenthsWorked()%10);
+ }
+}
+```
+Очевидно, метод reportHours завидует классу HourlyEmployee. С другой стороны, мы не хотим, чтобы класс HourlyEmployee знал о формате отчета. Перемещение форматной строки в класс HourlyEmployee нарушает некоторые принципы объектно-ориентированного проектирования. Такое размещение привязывает HourlyEmployee к формату отчета и делает его уязвимым для изменений в этом формате.
 </details>
 
 ## [G15]: Selector Arguments
@@ -290,8 +353,38 @@ You call this function with a true if overtime is paid as time and a half, and w
 Of course, selectors need not be boolean. They can be enums, integers, or any other type of argument that is used to select the behavior of the function. In general it is better to have many functions than to pass some code into a function to select the behavior.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G15]: Аргументы-селекторы<b></summary>
+   Ничто так не раздражает, как висящий в конце вызова функции аргумент false. Зачем он здесь? Что изменится, если этот аргумент будет равен true? Смысл селектора трудно запомнить, но дело не только в этом — селектор указывает на объединение нескольких функций в одну. Аргументы-селекторы помогают ленивому программисту избежать разбиения большой функции на несколько меньших. 
+
+Пример:
+```
+public int calculateWeeklyPay(boolean overtime) {
+ int tenthRate = getTenthRate();
+ int tenthsWorked = getTenthsWorked();
+ int straightTime = Math.min(400, tenthsWorked);
+ int overTime = Math.max(0, tenthsWorked - straightTime);
+ int straightPay = straightTime * tenthRate;
+ double overtimeRate = overtime ? 1.5 : 1.0 * tenthRate;
+ int overtimePay = (int)Math.round(overTime*overtimeRate);
+ return straightPay + overtimePay;
+}
+```
+Функция вызывается с аргументом true при оплате сверхурочной работы по полуторному тарифу или с аргументом false при оплате по стандартному тарифу. Каждый раз, когда вы встречаете вызов calculateWeeklyPay(false), вам приходится вспоминать, что он означает, и это само по себе неприятно. Но по-настоящему плохо то, что автор поленился использовать решение следующего вида:
+```
+public int straightPay() {
+ return getTenthsWorked() * getTenthRate();
+}
+public int overTimePay() {
+ int overTimeTenths = Math.max(0, getTenthsWorked() - 400);
+ int overTimePay = overTimeBonus(overTimeTenths);
+ return straightPay() + overTimePay;
+}
+private int overTimeBonus(int overTimeTenths) {
+ double bonus = 0.5 * getTenthRate() * overTimeTenths;
+ return (int) Math.round(bonus);
+}
+```
+Конечно, селекторы не обязаны быть логическими величинами. Это могут быть элементы перечислений, целые числа или любые другие типы аргументов, в зависимости от которых выбирается поведение функции. В общем случае лучше иметь несколько функций, чем передавать функции признак для выбора поведения.
 </details>
 
 ## [G16]: Obscured Intent
@@ -307,8 +400,18 @@ We want code to be as expressive as possible. Run-on expressions, Hungarian nota
 Small and dense as this might appear, it’s also virtually impenetrable. It is worth taking the time to make the intent of our code visible to our readers.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G16]: Непонятные намерения<b></summary>
+   Код должен быть как можно более выразительным. Слишком длинные выражения, венгерская запись, «волшебные числа» — все это скрывает намерения автора. Например, приводившаяся ранее функция overTimePay могла бы выглядеть и так:
+```
+public int m_otCalc() {
+ return iThsWkd * iThsRte +
+ (int) Math.round(0.5 * iThsRte *
+ Math.max(0, iThsWkd - 400)
+ );
+}
+```
+Такая запись выглядит компактной и плотной, но разбираться в ней — сущее мучение. Не жалейте времени на то, чтобы сделать намерения своего кода максимально прозрачными для читателей.
+
 </details>
 
 ## [G17]: Misplaced Responsibility
@@ -321,6 +424,20 @@ Sometimes we get “clever” about where to put certain functionality. We’ll 
 One way to make this decision is to look at the names of the functions. Let’s say that our report module has a function named getTotalHours. Let’s also say that the module that accepts time cards has a saveTimeCard function. Which of these two functions, by it’s name, implies that it calculates the total? The answer should be obvious.
 
 Clearly, there are sometimes performance reasons why the total should be calculated as time cards are accepted rather than when the report is printed. That’s fine, but the names of the functions ought to reflect this. For example, there should be a computeRunningTotalOfHours function in the timecard module. 
+
+<details> 
+  <summary><b>[G17]: Неверное размещение<b></summary>
+Одно из самых важных решений, принимаемых разработчиком, — выбор места для размещения кода. Например, где следует объявить константу PI? В классе Math? А может, ей место в классе Trigonometry? Или в классе Circle?
+
+В игру вступает принцип наименьшего удивления. Код следует размещать там, где читатель ожидает его увидеть. Константа PI должна находиться там, где 
+бъявляются тригонометрические функции. Константа OVERTIME_RATE объявляется в классе HourlyPayCalculator.
+
+Иногда мы пытаемся «творчески» подойти к размещению функциональности. Мы размещаем ее в месте, удобном для нас, но это не всегда выглядит естественно для читателя кода. Предположим, потребовалось напечатать отчет с общим количеством отработанных часов. Мы можем просуммировать часы в коде, печатающем отчет, или же накапливать сумму в коде обработки учетных карточек рабочего времени.
+
+Чтобы принять решение, можно посмотреть на имена функций. Допустим, в модуле отчетов присутствует функция с именем getTotalHours, а в модуле обработки учетных карточек присутствует функция saveTimeCard. Какая из этих двух функций, если судить по имени, наводит на мысль о вычислении суммы? Ответ очевиден.
+
+Очевидно, по соображениям производительности сумму правильнее вычислять при обработке карточек, а не при печати отчета. Все верно, но этот факт должен быть отражен в именах функций. Например, в модуле обработки учетных карточек должна присутствовать функция computeRunningTotalOfHours.
+</details>
 
 ## [G18]: Inappropriate Static
 Math.max(double a, double b) is a good static method. It does not operate on a single instance; indeed, it would be silly to have to say new Math().max(a,b) or even a.max(b). All the data that max uses comes from its two arguments, and not from any “owning” object. More to the point, there is almost no chance that we’d want Math.max to be polymorphic.
@@ -336,8 +453,16 @@ should be a nonstatic member function of Employee.
 In general you should prefer nonstatic methods to static methods. When in doubt, make the function nonstatic. If you really want a function to be static, make sure that there is no chance that you’ll want it to behave polymorphically.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G18]: Неуместные статические методы<b></summary>
+   Math.max(double a, double b) — хороший статический метод. Он работает не с одним экземпляром; в самом деле, запись вида new Math().max(a,b) или даже a.max(b) выглядела бы довольно глупо. Все данные, используемые max, берутся из двух аргументов, а не из некоего объекта-«владельца». А главное, что метод Math.max почти наверняка не потребуется делать полиморфным.
+
+Но иногда мы пишем статические функции, которые статическими быть не должны. Пример:
+```
+HourlyPayCalculator.calculatePay(employee, overtimeRate)
+```
+Эта статическая функция тоже выглядит вполне разумно. Она не работает ни с каким конкретным объектом и получает все данные из своих аргументов. Однако нельзя исключать, что эту функцию потребуется сделать полиморфной. Возможно, в будущем потребуется реализовать несколько разных алгоритмов для вычисления почасовой оплаты — скажем, OvertimeHourlyPayCalculator и StraightTimeHourlyPayCalculator. В этом случае данная функция не может быть статической. Ее следует оформить как нестатическую функцию Employee.
+
+В общем случае отдавайте предпочтение нестатическим методам перед статическими. Если сомневаетесь, сделайте функцию нестатической. Если вы твердо верены, что функция должна быть статической, удостоверьтесь в том, что от нее не потребуется полиморфное поведение.
 </details>
 
 ## [G19]: Use Explanatory Variables
@@ -359,8 +484,21 @@ The simple use of explanatory variables makes it clear that the first matched gr
 It is hard to overdo this. More explanatory variables are generally better than fewer. It is remarkable how an opaque module can suddenly become transparent simply by breaking the calculations up into well-named intermediate values.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G19]: Используйте пояснительные переменные<b></summary>
+   Кент Бек писал об этом в своей великой книге «Smalltalk Best Practice Patterns» [Beck97, p. 108], а затем позднее — в столь же великой книге «Implementation Patterns» [Beck07]. Один из самых эффективных способов улучшения удобочитаемости программы заключается в том, чтобы разбить обработку данных на промежуточные значения, хранящиеся в переменных с содержательными именами.
+
+Возьмем следующий пример из FitNesse:
+```
+Matcher match = headerPattern.matcher(line);
+if(match.find())
+{
+ String key = match.group(1);
+ String value = match.group(2);
+ headers.put(key.toLowerCase(), value);
+}
+```
+Простое использование пояснительных переменных четко объясняет, что первое совпадение содержит ключ (key), а второе — значение (value).
+Перестараться в применении пояснительных переменных трудно. Как правило, чем больше пояснительных переменных, тем лучше. Поразительно, насколько очевидным иногда становится самый невразумительный модуль от простого разбиения обработки данных на промежуточные значения с удачно выбранными именами.
 </details>
 
 ## [G20]: Function Names Should Say What They Do
@@ -376,8 +514,21 @@ If the function adds five days to the date and changes the date, then it should 
 If you have to look at the implementation (or documentation) of the function to know what it does, then you should work to find a better name or rearrange the functionality so that it can be placed in functions with better names.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G20]: Имена функций должны описывать
+выполняемую операцию<b></summary>
+   Взгляните на следующий код:
+```
+Date newDate = date.add(5);
+```
+Как вы думаете, что он делает — прибавляет пять дней к date? А может, пять недель или часов? Изменяется ли экземпляр date, или функция возвращает новое
+значение Date без изменения старого? По вызову невозможно понять, что делает эта функция.
+
+Если функция прибавляет пять дней с изменением date, то она должна называться addDaysTo или increaseByDays. С другой стороны, если функция возвращает
+новую дату, смещенную на пять дней, но не изменяет исходного экземпляра date, то она должна называться daysLater или daysSince.
+
+Если вам приходится обращаться к реализации (или документации), чтобы
+понять, что делает та или иная функция, постарайтесь найти более удачное имя
+или разбейте функциональность на меньшие функции с более понятными именами.
 </details>
 
 ## [G21]: Understand the Algorithm
@@ -392,8 +543,16 @@ Before you consider yourself to be done with a function, make sure you understan
  Often the best way to gain this knowledge and understanding is to refactor the function into something that is so clean and expressive that it is obvious how it works.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G21]: Понимание алгоритма<b></summary>
+   Очень много странного кода пишется из-за того, что люди не утруждают себя пониманием алгоритмов. Они заставляют программу работать «грубой силой», набивая ее командами if и флагами, вместо того чтобы остановиться и подумать, что же в действительности происходит.
+
+Программирование часто сопряжено с исследованиями. Вы думаете, что знаете подходящий алгоритм для решения задачи, но потом вам приходится возиться с ним, подправлять и затыкать щели, пока вы не заставите его «работать». А как вы определили, что он «работает»? Потому что алгоритм прошел все тесты, которые вы смогли придумать.
+
+В этом подходе нет ничего плохого. Более того, часто только так удается заставить функцию делать то, что она должна делать (по вашему мнению). Однако ограничиться «работой» в кавычках недостаточно.
+
+Прежде чем откладывать в сторону готовую функцию, убедитесь в том, что вы понимаете, как она работает. Прохождения всех тестов недостаточно. Вы должны знать, что ваше решение правильно.
+
+Один из лучших способов достичь этого знания и понимания — разбить функцию на фрагменты настолько чистые и выразительные, что вам станет совершенно очевидно, как работает данная функция.
 </details>
 
 ## [G22]: Make Logical Dependencies Physical
@@ -408,8 +567,16 @@ The fact that PAGE_SIZE is declared in HourlyReporter represents a misplaced res
 We can physicalize this dependency by creating a new method in HourlyReportFormatter named getMaxPageSize(). HourlyReporter will then call that function rather than using the PAGE_SIZE constant.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G22]: Преобразование логических зависимостей в физические<b></summary>
+   Если один модуль зависит от другого, зависимость должна быть не только логической, но и физической. Зависимый модуль не должен делать никаких редположений (иначе говоря, создавать логические зависимости) относительно того модуля, от которого он зависит. Вместо этого он должен явно запросить у этого модуля всю необходимую информацию.
+
+Допустим, вы пишете функцию, которая выводит текстовый отчет об отработанном времени. Класс с именем HourlyReporter собирает все данные в удобной форме и передает их классу HourlyReportFormatter для вывода (листинг 17.1).
+
+У этого кода имеется логическая зависимость, лишенная физического воплощения. Удастся ли вам найти ее? Речь идет о константе PAGE_SIZE. Почему класс HourlyReporter должен знать размер страницы? За размер страницы должен отвечать класс HourlyReportFormatter.
+
+Факт объявления PAGE_SIZE в HourlyReporter указывает на неверное размещение [G17]. Разработчик полагает, что классу HourlyReporter необходимо знать размер страницы. Такое предположение является логической зависимостью. Работа HourlyReporter зависит от того факта, что HourlyReportFormatter поддерживает размер страницы до 55. Если какая-то реализация HourlyReportFormatter не сможет работать с такими страницами, произойдет ошибка.
+
+Чтобы создать физическое представление этой зависимости, мы можем включить в HourlyReportFormatter новый метод с именем getMaxPageSize(). В дальнейшем HourlyReporter вызывает эту функцию вместо того, чтобы использовать константу PAGE_SIZE.
 </details>
 
 ## [G23]: Prefer Polymorphism to If/Else or Switch/Case
@@ -423,8 +590,14 @@ Second, the cases where functions are more volatile than types are relatively ra
 I use the following “ONE SWITCH” rule: There may be no more than one switch statement for a given type of selection. The cases in that switch statement must create polymorphic objects that take the place of other such switch statements in the rest of the system.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G23]: Используйте полиморфизм вместо if/Else или switch/Case<b></summary>
+   Эта рекомендация может показаться странной, если вспомнить главу 6. Ведь в этой главе говорилось, что в тех частях системы, в которые с большей вероятностью будут добавляться новые функции, а не новые типы, команды switch вполне уместны.
+
+Во-первых, команды switch чаще всего используются только потому, что они представляют очевидное решение методом «грубой силы», а не самое уместное решение для конкретной ситуации. Таким образом, это эвристическое правило напоминает нам о том, что до применения switch следует рассмотреть возможность применения полиморфизма.
+
+Во-вторых, ситуации, в которых состав функций менее стабилен, чем состав типов, встречаются относительно редко. Следовательно, к каждой конструкции switch следует относиться с подозрением.
+
+Я использую правило «ОДНОЙ КОМАНДЫ SWITCH»: для каждого типа выбора программа не должна содержать более одной команды switch. Множественные конструкции switch следует заменять полиморфными объектами.
 </details>
 
 ## [G24]: Follow Standard Conventions
@@ -435,8 +608,12 @@ Everyone on the team should follow these conventions. This means that each team 
 If you would like to know what conventions I follow, you’ll see them in the refactored code in Listing B-7 on page 394, through Listing B-14.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G24]: Соблюдайте стандартные конвенции<b></summary>
+   Все рабочие группы должны соблюдать единые стандарты кодирования, основанные на отраслевых нормах. Стандарт кодирования определяет, где объявляются переменные экземпляров; как присваиваются имена классов, методов и переменных; где размещаются фигурные скобки и т. д. Документ с явным описанием этих правил не нужен — сам код служит примером оформления.
+
+Правила должны соблюдаться всеми участниками группы. Это означает, что каждый участник группы должен быть достаточно разумным, чтобы понимать: неважно, как именно размещаются фигурные скобки, если только все согласились размещать их одинаковым образом.
+
+Если вам захочется узнать, какие конвенции оформления использую я, обратитесь к переработанному коду в листингах Б.7 (с. 442) — Б.14.
 </details>
 
 ## [G25]: Replace Magic Numbers with Named Constants
@@ -469,8 +646,37 @@ assertEquals(
 ```
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G25]: Заменяйте «волшебные числа» именованными константами<b></summary>
+   Вероятно, это одно из самых древних правил разработки. Помню, оно встречалось мне еще в 60-х годах, в учебниках COBOL, FORTRAN и PL/1 для начинающих. В общем случае присутствие «сырых» чисел в коде нежелательно. Числа следует скрыть в константах с содержательными именами.
+
+Например, число 86,400 следует скрыть в константе SECONDS_PER_DAY. Если в странице отчета выводится 55 строк, число 55 следует скрыть в константе LINES_PER_ PAGE.
+
+Некоторые числа так легко узнаются, что их не обязательно скрывать за именованными константами — при условии, что они используются в сочетании с предельно ясным кодом.
+
+Пример:
+```
+double milesWalked = feetWalked/5280.0;
+int dailyPay = hourlyRate * 8;
+double circumference = radius * Math.PI * 2;
+```
+Нужны ли константы FEET_PER_MILE, WORK_HOURS_PER_DAY и TWO в этих примерах? Разумеется, последний случай выглядит особенно абсурдно. В некоторых формулах константы попросту лучше воспринимаются в числовой записи. По поводу WORK_HOURS_PER_DAY можно спорить, потому что законы и нормативы могут изменяться. С другой стороны, формула с числом 8 читается настолько удобно, что мне просто не хочется нагружать читателя кода лишними 17 символами. А число 5280 — количество футов в миле — настолько хорошо известно и уникально, что читатель сразу узнает его, даже если оно будет располагаться вне какого-либо контекста.
+
+Такие константы, как 3.141592653589793, тоже хорошо известны и легко узнаваемы. Однако вероятность ошибки слишком велика, чтобы оставлять их в числовой форме. Встречая значение 3.1415927535890793, вы сразу догадываетесь, что перед вами число π, и не проверяете его (а вы заметили ошибку в одной цифре?). Также мы не хотим, чтобы в программах использовались сокращения 3.14, 3.14159, 3.142 и т. д. К счастью, значение Math.PI уже определено за нас.
+
+Термин «волшебное число» относится не только к числам. Он распространяется на все лексемы, значения которых не являются самодокументирующими.
+
+Пример:
+```
+assertEquals(7777, Employee.find("John Doe").employeeNumber());
+```
+В этом проверочном условии задействованы два «волшебных числа». Очевидно, первое — 7777, хотя его смысл далеко не так очевиден. Второе «волшебное число» — строка "John Doe". Ее смысл тоже выглядит весьма загадочно.
+
+Оказывается, "John Doe" — имя работника с табельным номером 7777 в тестовой базе данных, созданной нашей группой. Все участники группы знают, как подключаться к этой базе данных. В базе уже хранятся тестовые записи с заранее известными значениями и атрибутами. Также выясняется, что "John Doe" — единственный работник с почасовой оплатой в тестовой базе данных. Следовательно, эта проверка должна выглядеть так:
+```
+assertEquals(
+ HOURLY_EMPLOYEE_ID,
+ Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
+```
 </details>
 
 ## [G26]: Be Precise
@@ -481,13 +687,21 @@ When you make a decision in your code, make sure you make it precisely. Know why
 Ambiguities and imprecision in code are either a result of disagreements or laziness. In either case they should be eliminated. 
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G26]: Будьте точны<b></summary>
+   Наивно ожидать, что первая запись, возвращаемая по запросу, является единственной. Использовать числа c плавающей точкой для представления денежных сумм — почти преступление. Отсутствие блокировок и/или управления транзакциями только потому, что вы думаете, что одновременное обновление маловероятно — в лучшем случае халатность. Объявление переменной с типом ArrayList там, где более уместен тип List — чрезмерное ограничение. Объявление всех переменных защищенными по умолчанию — недостаточное ограничение.
+
+Принимая решение в своем коде, убедитесь в том, что вы действуете предельно точно и аккуратно. Знайте, почему принимается решение, и как вы собираетесь
+поступать с исключениями из правила. Не ленитесь обеспечивать точность своих решений. Если вы решили вызвать функцию, которая может вернуть null — проверьте возвращаемое значение. Если вы запрашиваете из базы данных запись, которая, по вашему мнению, является единственной — проверьте, не вернул ли запрос дополнительные записи. Если вам нужно работать с денежными суммами, используйте целые числа и округляйте результат по действующим правилам. Если в программе существует возможность одновременного объявления, реализуйте ту или иную разновидность блокировки. Неоднозначности и неточности в коде объясняются либо недопониманием, либо ленью. В любом случае от них следует избавиться.
 </details>
 
 ## [G27]: Structure over Convention
 
 Enforce design decisions with structure over convention. Naming conventions are good, but they are inferior to structures that force compliance. For example, switch/cases with nicely named enumerations are inferior to base classes with abstract methods. No one is forced to implement the switch/case statement the same way each time; but the base classes do enforce that concrete classes have all abstract methods implemented. 
+
+<details> 
+  <summary><b>[G27]: Структура важнее конвенций<b></summary>
+   Воплощайте архитектурные решения на уровне структуры кода; она важнее стандартов и конвенций. Содержательные имена полезны, но структура, заставляющая пользователя соблюдать установленные правила, важнее. Например, конструкции switch/case с хорошо выбранными именами элементов перечисления уступают базовым классам с абстрактными методами. Ничто не вынуждает пользователя применять одинаковую реализацию switch/case во всех случаях; с другой стороны, базовые классы заставляют его реализовать все абстрактные методы в конкретных классах.
+</details>
 
 ## [G28]: Encapsulate Conditionals
 Boolean logic is hard enough to understand without having to see it in the context of an if or while statement. Extract functions that explain the intent of the conditional.
@@ -499,10 +713,16 @@ is preferable to
 ```
 if (timer.hasExpired() && !timer.isRecurrent())
 ```
-
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G28]: Инкапсулируйте условные конструкции<b></summary>
+   В булевской логике достаточно трудно разобраться и вне контекста команд if или while. Выделите в программе функции, объясняющие намерения условной конструкции. Например, команда 
+```
+if (shouldBeDeleted(timer))
+```
+выразительнее команды
+```
+if (timer.hasExpired() && !timer.isRecurrent())
+```
 </details>
 
 ## G29: Avoid Negative Conditionals
@@ -517,8 +737,15 @@ if (!buffer.shouldNotCompact())
 ```
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G29]: Избегайте отрицательных условий<b></summary>
+   Отрицательные условия немного сложнее для понимания, чем положительные. Таким образом, по возможности старайтесь формулировать положительные условия. Например, запись
+```
+if (buffer.shouldCompact())
+```
+предпочтительнее записи
+```
+if (!buffer.shouldNotCompact())
+```
 </details>
 
 ## [G30]: Functions Should Do One Thing
@@ -553,8 +780,9 @@ This bit of code does three things. It loops over all the employees, checks to s
 Each of these functions does one thing. (See “Do One Thing” on page 35.)
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G30]: Функции должны выполнять одну операцию<b></summary>
+   Часто возникает искушение разделить свою функцию на несколько секций для выполнения разных операций. Такие функции выполняют несколько операций; их следует преобразовать в группу меньших функций, каждая из которых выполняет только одну операцию.
+
 </details>
 
 ## [G31]: Hidden Temporal Couplings
