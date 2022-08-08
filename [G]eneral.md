@@ -127,8 +127,16 @@ There are exceptions to this rule, of course. Sometimes the number of derivative
 Deploying derivatives and bases in different jar files and making sure the base jar files know nothing about the contents of the derivative jar files allow us to deploy our systems in discrete and independent components. When such components are modified, they can be redeployed without having to redeploy the base components. This means that the impact of a change is greatly lessened, and maintaining systems in the field is made much simpler.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G7]: Базовые классы, зависящие от производных<b></summary>
+   Самая распространенная причина для разбиения концепций на базовые и производные классы состоит в том, чтобы концепции базового класса, относящиеся
+к более высокому уровню, были независимы от низкоуровневых концепций производных классов. Следовательно, когда в базовом классе встречаются упоминания имен производных классов, значит, в проектировании что-то сделано не так. В общем случае базовые классы не должны ничего знать о своих производных классах.
+
+Конечно, у этого правила имеются свои исключения. Иногда количество производных классов жестко фиксировано, а в базовом классе присутствует код для
+выбора между производными классами. Подобная ситуация часто встречается в реализациях конечных автоматов. Однако в этом случае между базовым и производными классами существует жесткая привязка, и они всегда размещаются вместе в одном файле jar. В общем случае нам хотелось бы иметь возможность
+размещения производных и базовых классов в разных файлах jar.
+
+Размещение производных и базовых классов в разных файлах jar, при котором базовые файлы jar ничего не знают о содержимом производных файлов jar, позволяет организовать развертывание систем в формате дискретных, независимых компонентов. Если в такие компоненты будут внесены изменения, то они развертываются заново без необходимости повторного развертывания базовых компонентов. Такая архитектура значительно сокращает последствия от вносимых
+изменений и упрощает сопровождение систем в условиях реальной эксплуатации.
 </details>
 
 ## [G8]: Too Much Information
@@ -139,8 +147,12 @@ Good software developers learn to limit what they expose at the interfaces of th
 Hide your data. Hide your utility functions. Hide your constants and your temporaries. Don’t create classes with lots of methods or lots of instance variables. Don’t create lots of protected variables and functions for your subclasses. Concentrate on keeping interfaces very tight and very small. Help keep coupling low by limiting information.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G8]: Слишком много информации<b></summary>
+   Хорошо определенные модули обладают компактными интерфейсами, позволяющими сделать много минимальными средствами. Для плохо определенных модулей характерны широкие, глубокие интерфейсы, которые заставляют пользователя выполнять много разных операций для решения простых задач. Хорошо определенный интерфейс предоставляет относительно небольшое количество функций, поэтому степень логической привязки при его использовании относительно невелика. Плохо определенный интерфейс предоставляет множество функций, которые необходимо вызывать, поэтому его использование сопряжено с высокой степенью логической привязки.
+
+Хорошие разработчики умеют ограничивать интерфейсы своих классов и модулей. Чем меньше методов содержит класс, тем лучше. Чем меньше переменных известно функции, тем лучше. Чем меньше переменных экземпляров содержит класс, тем лучше.
+
+Скрывайте свои данные. Скрывайте вспомогательные функции. Скрывайте константы и временные переменные. Не создавайте классы с большим количеством методов или переменных экземпляров. Не создавайте большого количества защищенных переменных и функций в субклассах. Сосредоточьтесь на создании очень компактных, концентрированных интерфейсов. Сокращайте логические привязки за счет ограничения информации.
 </details>
 
 ## [G9]: Dead Code
@@ -149,8 +161,11 @@ Dead code is code that isn’t executed. You find it in the body of an if statem
 The problem with dead code is that after awhile it starts to smell. The older it is, the stronger and sourer the odor becomes. This is because dead code is not completely updated when designs change. It still compiles, but it does not follow newer conventions or rules. It was written at a time when the system was different. When you find dead code, do the right thing. Give it a decent burial. Delete it from the system.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G9]: Мертвый код<b></summary>
+   Мертвым кодом называется код, не выполняемый в ходе работы программы. Он содержится в теле команды if, проверяющей невозможное условие. Он содержится в секции catch для блока try, никогда не инициирующего исключения. Он содержится в маленьких вспомогательных методах, которые никогда не вызываются, или в никогда не встречающихся условиях switch/case.
+
+Мертвый код плох тем, что спустя некоторое время он начинает «плохо пахнуть». Чем древнее код, тем сильнее и резче запах. Дело в том, что мертвый код не обновляется при изменении архитектуры. Он компилируется, но не соответствует более новым конвенциям и правилам. Он был написан в то время, когда система
+была другой. Обнаружив мертвый код, сделайте то, что положено делать в таких случаях: достойно похороните его. Удалите его из системы.
 </details>
 
 ## [G10]: Vertical Separation
@@ -159,8 +174,11 @@ Variables and function should be defined close to where they are used. Local var
 Private functions should be defined just below their first usage. Private functions belong to the scope of the whole class, but we’d still like to limit the vertical distance between the invocations and definitions. Finding a private function should just be a matter of scanning downward from the first usage.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G10]: Вертикальное разделение<b></summary>
+   Переменные и функции должны определяться вблизи от места их использования. Локальные переменные должны объявляться непосредственно перед первым
+использованием и должны обладать небольшой вертикальной областью видимости. Объявление локальной переменной не должно отдаляться от места ее использования на сотню строк.
+
+Приватные функции должны определяться сразу же после первого использования. Приватные функции принадлежат области видимости всего класса, но вертикальное расстояние между вызовами и определениями все равно должно быть минимальным. Приватная функция должна обнаруживаться простым просмотром кода от места первого использования.
 </details>
 
 ## [G11]: Inconsistency
@@ -172,12 +190,21 @@ processDeletionRequest, for the methods that process other kinds of requests.
 Simple consistency like this, when reliably applied, can make code much easier to read and modify. 
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G11]: Непоследовательность<b></summary>
+   Если некая операция выполняется определенным образом, то и все похожие операции должны выполняться так же. Это правило возвращает нас к «принципу наименьшего удивления». Ответственно подходите к выбору новых схем и обозначений, а если уж выбрали — продолжайте следовать им.
+
+Если в функцию включена переменная response для хранения данных HttpServletResponse, будьте последовательны и используйте такое же имя переменной в других функциях, работающих с объектами HttpServletResponse. Если метод называется processVerificationRequest, присваивайте похожие имена (например, processDeletionRequest) методам, обрабатывающим другие запросы. 
+
+Последовательное соблюдение подобных схем и правил существенно упрощает чтение и модификацию кода.
 </details>
 
 ## [G12]: Clutter
 Of what use is a default constructor with no implementation? All it serves to do is clutter up the code with meaningless artifacts. Variables that aren’t used, functions that are never called, comments that add no information, and so forth. All these things are clutter and should be removed. Keep your source files clean, well organized, and free of clutter.
+
+<details> 
+  <summary><b><b></summary>
+   
+</details>
 
 ## G13: Artificial Coupling
 Things that don’t depend upon each other should not be artificially coupled. For example, general enums should not be contained within more specific classes because this forces the whole application to know about these more specific classes. The same goes for general purpose static functions being declared in specific classes. 
@@ -308,6 +335,11 @@ should be a nonstatic member function of Employee.
 
 In general you should prefer nonstatic methods to static methods. When in doubt, make the function nonstatic. If you really want a function to be static, make sure that there is no chance that you’ll want it to behave polymorphically.
 
+<details> 
+  <summary><b><b></summary>
+   
+</details>
+
 ## [G19]: Use Explanatory Variables
 Kent Beck wrote about this in his great book Smalltalk Best Practice Patterns8 and again more recently in his equally great book Implementation Patterns.
 One of the more powerful ways to make a program readable is to break the calculations up into intermediate values that are held in variables with meaningful names. 
@@ -326,6 +358,11 @@ The simple use of explanatory variables makes it clear that the first matched gr
 
 It is hard to overdo this. More explanatory variables are generally better than fewer. It is remarkable how an opaque module can suddenly become transparent simply by breaking the calculations up into well-named intermediate values.
 
+<details> 
+  <summary><b><b></summary>
+   
+</details>
+
 ## [G20]: Function Names Should Say What They Do
 
 Look at this code:
@@ -338,6 +375,11 @@ If the function adds five days to the date and changes the date, then it should 
 
 If you have to look at the implementation (or documentation) of the function to know what it does, then you should work to find a better name or rearrange the functionality so that it can be placed in functions with better names.
 
+<details> 
+  <summary><b><b></summary>
+   
+</details>
+
 ## [G21]: Understand the Algorithm
 Lots of very funny code is written because people don’t take the time to understand the algorithm. They get something to work by plugging in enough if statements and flags, without really stopping to consider what is really going on. 
 
@@ -348,6 +390,11 @@ There is nothing wrong with this approach. Indeed, often it is the only way to g
 Before you consider yourself to be done with a function, make sure you understand how it works. It is not good enough that it passes all the tests. You must know10 that the solution is correct.
 
  Often the best way to gain this knowledge and understanding is to refactor the function into something that is so clean and expressive that it is obvious how it works.
+
+<details> 
+  <summary><b><b></summary>
+   
+</details>
 
 ## [G22]: Make Logical Dependencies Physical
 If one module depends upon another, that dependency should be physical, not just logical. The dependent module should not make assumptions (in other words, logical dependencies) about the module it depends upon. Rather it should explicitly ask that module for all the information it depends upon.
@@ -360,6 +407,11 @@ The fact that PAGE_SIZE is declared in HourlyReporter represents a misplaced res
 
 We can physicalize this dependency by creating a new method in HourlyReportFormatter named getMaxPageSize(). HourlyReporter will then call that function rather than using the PAGE_SIZE constant.
 
+<details> 
+  <summary><b><b></summary>
+   
+</details>
+
 ## [G23]: Prefer Polymorphism to If/Else or Switch/Case
 
 This might seem a strange suggestion given the topic of Chapter 6. After all, in that chapter I make the point that switch statements are probably appropriate in the parts of the system where adding new functions is more likely than adding new types.
@@ -370,12 +422,22 @@ Second, the cases where functions are more volatile than types are relatively ra
 
 I use the following “ONE SWITCH” rule: There may be no more than one switch statement for a given type of selection. The cases in that switch statement must create polymorphic objects that take the place of other such switch statements in the rest of the system.
 
+<details> 
+  <summary><b><b></summary>
+   
+</details>
+
 ## [G24]: Follow Standard Conventions
 Every team should follow a coding standard based on common industry norms. This coding standard should specify things like where to declare instance variables; how to name classes, methods, and variables; where to put braces; and so on. The team should not need a document to describe these conventions because their code provides the examples.
 
 Everyone on the team should follow these conventions. This means that each team member must be mature enough to realize that it doesn’t matter a whit where you put your braces so long as you all agree on where to put them.
 
 If you would like to know what conventions I follow, you’ll see them in the refactored code in Listing B-7 on page 394, through Listing B-14.
+
+<details> 
+  <summary><b><b></summary>
+   
+</details>
 
 ## [G25]: Replace Magic Numbers with Named Constants
 This is probably one of the oldest rules in software development. I remember reading it in the late sixties in introductory COBOL, FORTRAN, and PL/1 manuals. In general it is a bad idea to have raw numbers in your code. You should hide them behind well-named constants. 
@@ -405,12 +467,23 @@ assertEquals(
  HOURLY_EMPLOYEE_ID,
  Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
 ```
+
+<details> 
+  <summary><b><b></summary>
+   
+</details>
+
 ## [G26]: Be Precise
 Expecting the first match to be the only match to a query is probably naive. Using floating point numbers to represent currency is almost criminal. Avoiding locks and/or transaction management because you don’t think concurrent update is likely is lazy at best. Declaring a variable to be an ArrayList when a List will due is overly constraining. Making all variables protected by default is not constraining enough.
 
 When you make a decision in your code, make sure you make it precisely. Know why you have made it and how you will deal with any exceptions. Don’t be lazy about the precision of your decisions. If you decide to call a function that might return null, make sure you check for null. If you query for what you think is the only record in the database,make sure your code checks to be sure there aren’t others. If you need to deal with currency, use integers11 and deal with rounding appropriately. If there is the possibility of concurrent update, make sure you implement some kind of locking mechanism.
 
 Ambiguities and imprecision in code are either a result of disagreements or laziness. In either case they should be eliminated. 
+
+<details> 
+  <summary><b><b></summary>
+   
+</details>
 
 ## [G27]: Structure over Convention
 
@@ -426,6 +499,12 @@ is preferable to
 ```
 if (timer.hasExpired() && !timer.isRecurrent())
 ```
+
+<details> 
+  <summary><b><b></summary>
+   
+</details>
+
 ## G29: Avoid Negative Conditionals
 Negatives are just a bit harder to understand than positives. So, when possible, conditionals should be expressed as positives. 
 For example:
@@ -436,6 +515,11 @@ is preferable to
 ```
 if (!buffer.shouldNotCompact())
 ```
+
+<details> 
+  <summary><b><b></summary>
+   
+</details>
 
 ## [G30]: Functions Should Do One Thing
 It is often tempting to create functions that have multiple sections that perform a series of operations. Functions of this kind do more than one thing, and should be converted into many smaller functions, each of which does one thing.
@@ -467,6 +551,11 @@ This bit of code does three things. It loops over all the employees, checks to s
  }
 ```
 Each of these functions does one thing. (See “Do One Thing” on page 35.)
+
+<details> 
+  <summary><b><b></summary>
+   
+</details>
 
 ## [G31]: Hidden Temporal Couplings
 Temporal couplings are often necessary, but you should not hide the coupling. Structure the arguments of your functions such that the order in which they should be called is obvious. Consider the following:
@@ -503,6 +592,11 @@ You might complain that this increases the complexity of the functions, and you�
 
 Note that I left the instance variables in place. I presume that they are needed by private methods in the class. Even so, I want the arguments in place to make the temporal coupling explicit.
 
+<details> 
+  <summary><b><b></summary>
+   
+</details>
+
 ## [G32]: Don’t Be Arbitrary
 Have a reason for the way you structure your code, and make sure that reason is communicated by the structure of the code. If a structure appears arbitrary, others will feel empowered to change it. If a structure appears consistently throughout the system, others will use it and preserve the convention. For example, I was recently merging changes to FitNesse and discovered that one of our committers had done this:
 
@@ -517,6 +611,11 @@ public class AliasLinkWidget extends ParentWidget
 The problem with this was that VariableExpandingWidgetRoot had no need to be inside the scope of AliasLinkWidget. Moreover, other unrelated classes made use of AliasLinkWidget.VariableExpandingWidgetRoot. These classes had no need to know about AliasLinkWidget.
 
 Perhaps the programmer had plopped the VariableExpandingWidgetRoot into AliasWidget as a matter of convenience, or perhaps he thought it really needed to be scoped inside AliasWidget. Whatever the reason, the result wound up being arbitrary. Public classes that are not utilities of some other class should not be scoped inside another class. The convention is to make them public at the top level of their package. 
+
+<details> 
+  <summary><b><b></summary>
+   
+</details>
 
 ## [G33]: Encapsulate Boundary Conditions
 Boundary conditions are hard to keep track of. Put the processing for them in one place. Don’t let them leak all over the code. We don’t want swarms of +1s and -1s scattered hither and yon. Consider this simple example from FIT:
@@ -536,6 +635,11 @@ parts = new Parse(body, tags, nextLevel, offset + endTag);
 body = null;
 }
 ```
+<details> 
+  <summary><b><b></summary>
+   
+</details>
+
 ## [G34]: Functions Should Descend Only One Level of Abstraction
 The statements within a function should all be written at the same level of abstraction, which should be one level below the operation described by the name of the function. This may be the hardest of these heuristics to interpret and follow. Though the idea is plain enough, humans are just far too good at seamlessly mixing levels of abstraction. Consider, for example, the following code taken from FitNesse:
 
@@ -616,6 +720,11 @@ if (arguments.port == 0) // use 80 by default
 
 The configuration constants reside at a very high level and are easy to change. They get passed down to the rest of the application. The lower levels of the application do not own the values of these constants.
 
+<details> 
+  <summary><b><b></summary>
+   
+</details>
+
 ## [G36]: Avoid Transitive Navigation
 In general we don’t want a single module to know much about its collaborators. More specifically, if A collaborates with B, and B collaborates with C, we don’t want modules that use A to know about C. (For example, we don’t want a.getB().getC().doSomething();.)
 
@@ -628,6 +737,11 @@ Rather we want our immediate collaborators to offer all the services we need. We
 ```
 myCollaborator.doSomething().
 ```
+
+<details> 
+  <summary><b><b></summary>
+   
+</details>
 
 
 
