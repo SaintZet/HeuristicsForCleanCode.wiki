@@ -297,7 +297,7 @@ Take the time to figure out where functions, constants, and variables ought to b
 The methods of a class should be interested in the variables and functions of the class they belong to, and not the variables and functions of other classes. When a method uses accessors and mutators of some other object to manipulate the data within that object, then it _envies_ the scope of the class of that other object. It wishes that it were inside that other class so that it could have direct access to the variables it is manipulating. 
 
 <details> 
-  <summary><b>Example .java:<b></summary>
+  <summary><b>Example .java<b></summary>
 
 ```java
 public class HourlyPayCalculator {
@@ -341,7 +341,7 @@ Clearly, the **reportHours** method envies the **HourlyEmployee** class. On the 
 Для методов класса должны быть важны переменные и функции того класса, которому они принадлежат, а не переменные и функции других классов. Когда метод использует методы доступа другого объекта для манипуляций с его данными, то он _завидует_ области видимости класса этого объекта. Он словно мечтает находиться в другом классе, чтобы иметь прямой доступ к переменным, с которыми он работает.
 
 <details> 
-  <summary><b>Пример .java:<b></summary>
+  <summary><b>Пример .java<b></summary>
 
 ```java
 public class HourlyPayCalculator {
@@ -385,7 +385,7 @@ public class HourlyEmployeeReport {
 ## [G15]: Selector Arguments
 There is hardly anything more abominable than a dangling **false** argument at the end of a function call. What does it mean? What would it change if it were **true**? Not only is the purpose of a selector argument difficult to remember, each selector argument combines many functions into one. Selector arguments are just a lazy way to avoid splitting a large function into several smaller functions. 
 <details> 
-  <summary><b>Example .java:<b></summary>
+  <summary><b>Example .java<b></summary>
 
 ```java
  public int calculateWeeklyPay(boolean overtime) {
@@ -427,7 +427,7 @@ Of course, selectors need not be **boolean**. They can be enums, integers, or an
    Ничто так не раздражает, как висящий в конце вызова функции аргумент **false**. Зачем он здесь? Что изменится, если этот аргумент будет равен **true**? Смысл селектора трудно запомнить, но дело не только в этом — селектор указывает на объединение нескольких функций в одну. Аргументы-селекторы помогают ленивому программисту избежать разбиения большой функции на несколько меньших. 
 
 <details> 
-  <summary><b>Пример .java:<b></summary>
+  <summary><b>Пример .java<b></summary>
 
 ```java
 public int calculateWeeklyPay(boolean overtime) {
@@ -468,7 +468,7 @@ private int overTimeBonus(int overTimeTenths) {
 We want code to be as expressive as possible. Run-on expressions, Hungarian notation, and magic numbers all obscure the author’s intent.
  
 <details> 
-  <summary><b>Example.java <b></summary>
+  <summary><b>Example.java<b></summary>
 
 Here is the **overTimePay** function as it might have appeared:
 
@@ -491,7 +491,7 @@ It is worth taking the time to make the intent of our code visible to our reader
    Код должен быть как можно более выразительным. Слишком длинные выражения, венгерская запись, «волшебные числа» — все это скрывает намерения автора. 
 
 <details> 
-  <summary><b>Пример .java <b></summary>
+  <summary><b>Пример .java<b></summary>
 
 Приводившаяся ранее функция **overTimePay** могла бы выглядеть и так:
 
@@ -540,13 +540,18 @@ Clearly, there are sometimes performance reasons why the total should be calcula
 ## [G18]: Inappropriate Static
 **Math.max(double a, double b)** is a good static method. It does not operate on a single instance; indeed, it would be silly to have to say **new Math().max(a,b)** or even **a.max(b)**. All the data that **max** uses comes from its two arguments, and not from any “owning” object. More to the point, there is almost _no chance_ that we’d want **Math.max** to be polymorphic.
 
-Sometimes, however, we write static functions that should not be static. For example, consider:
+Sometimes, however, we write static functions that should not be static. 
+
+<details> 
+  <summary><b>[G18]:Example .java<b></summary>
 
 ```java
 HourlyPayCalculator.calculatePay(employee, overtimeRate)
 ```
 Again, this seems like a reasonable static function. It doesn’t operate on any particular object and gets all it’s data from it’s arguments. However, there is a reasonable chance that we’ll want this function to be polymorphic. We may wish to implement several different algorithms for calculating hourly pay, for example, **OvertimeHourlyPayCalculator** and **StraightTimeHourlyPayCalculator**. So in this case the function should not be static. It
 should be a nonstatic member function of **Employee**.
+
+</details>
 
 In general you should prefer nonstatic methods to static methods. When in doubt, make the function nonstatic. If you really want a function to be static, make sure that there is no chance that you’ll want it to behave polymorphically.
 
@@ -555,11 +560,16 @@ In general you should prefer nonstatic methods to static methods. When in doubt,
 
    **Math.max(double a, double b)** — хороший статический метод. Он работает не с одним экземпляром; в самом деле, запись вида **new Math().max(a,b)** или **даже a.max(b)** выглядела бы довольно глупо. Все данные, используемые **max**, берутся из двух аргументов, а не из некоего объекта-«владельца». А главное, что метод **Math.max** почти наверняка не потребуется делать полиморфным.
 
-Но иногда мы пишем статические функции, которые статическими быть не должны. Пример:
+Но иногда мы пишем статические функции, которые статическими быть не должны. 
+details> 
+  <summary><b>Пример .java<b></summary>
+
 ```java
 HourlyPayCalculator.calculatePay(employee, overtimeRate)
 ```
 Эта статическая функция тоже выглядит вполне разумно. Она не работает ни с каким конкретным объектом и получает все данные из своих аргументов. Однако нельзя исключать, что эту функцию потребуется сделать полиморфной. Возможно, в будущем потребуется реализовать несколько разных алгоритмов для вычисления почасовой оплаты — скажем, **OvertimeHourlyPayCalculator** и **StraightTimeHourlyPayCalculator**. В этом случае данная функция не может быть статической. Ее следует оформить как нестатическую функцию **Employee**.
+
+</details>
 
 В общем случае отдавайте предпочтение нестатическим методам перед статическими. Если сомневаетесь, сделайте функцию нестатической. Если вы твердо верены, что функция должна быть статической, удостоверьтесь в том, что от нее не потребуется полиморфное поведение.
 </details>
@@ -611,20 +621,28 @@ if(match.find())
 
 ## [G20]: Function Names Should Say What They Do
 
-Look at this code:
+If you have to look at the implementation (or documentation) of the function to know what it does, then you should work to find a better name or rearrange the functionality so that it can be placed in functions with better names.
+
+<details> 
+  <summary><b>Example .java<b></summary>
+
 ```java
 Date newDate = date.add(5);
 ```
 Would you expect this to add five days to the date? Or is it weeks, or hours? Is the **date** instance changed or does the function just return a new **Date** without changing the old one? _You can’t tell from the call what the function does._
 
 If the function adds five days to the date and changes the date, then it should be called **addDaysTo** or **increaseByDays**. If, on the other hand, the function returns a new date that is five days later but does not change the date instance, it should be called **daysLater** or **daysSince**.
+</details>
 
-If you have to look at the implementation (or documentation) of the function to know what it does, then you should work to find a better name or rearrange the functionality so that it can be placed in functions with better names.
 
 <details> 
   <summary><b>[G20]: Имена функций должны описыватьвыполняемую операцию<b></summary>
 
-Взгляните на следующий код:
+Если вам приходится обращаться к реализации (или документации), чтобы понять, что делает та или иная функция, постарайтесь найти более удачное имя или разбейте функциональность на меньшие функции с более понятными именами.
+
+<details> 
+  <summary><b>Пример .java<b></summary>
+
 ```java
 Date newDate = date.add(5);
 ```
@@ -632,7 +650,8 @@ Date newDate = date.add(5);
 
 Если функция прибавляет пять дней с изменением даты, то она должна называться **addDaysTo ** или **increaseByDays**. С другой стороны, если функция возвращает новую дату, смещенную на пять дней, но не изменяет исходного экземпляра **date**, то она должна называться **daysLater** или **daysSince**.
 
-Если вам приходится обращаться к реализации (или документации), чтобы понять, что делает та или иная функция, постарайтесь найти более удачное имя или разбейте функциональность на меньшие функции с более понятными именами.
+</details>
+
 </details>
 
 ## [G21]: Understand the Algorithm
@@ -779,8 +798,6 @@ public class HourlyReporter {
 
 ## [G23]: Prefer Polymorphism to If/Else or Switch/Case
 
-This might seem a strange suggestion given the topic of Chapter 6. After all, in that chapter I make the point that switch statements are probably appropriate in the parts of the system where adding new functions is more likely than adding new types.
-
 First, most people use switch statements because it’s the obvious brute force solution, not because it’s the right solution for the situation. So this heuristic is here to remind us to consider polymorphism before using a switch.
 
 Second, the cases where functions are more volatile than types are relatively rare. So every switch statement should be suspect.
@@ -789,8 +806,6 @@ I use the following “ONE SWITCH” rule: _There may be no more than one switch
 
 <details> 
   <summary><b>[G23]: Используйте полиморфизм вместо if/Else или switch/Case<b></summary>
-
-   Эта рекомендация может показаться странной, если вспомнить главу 6. Ведь в этой главе говорилось, что в тех частях системы, в которые с большей вероятностью будут добавляться новые функции, а не новые типы, команды **switch** вполне уместны.
 
 Во-первых, команды **switch** чаще всего используются только потому, что они представляют очевидное решение методом «грубой силы», а не самое уместное решение для конкретной ситуации. Таким образом, это эвристическое правило напоминает нам о том, что до применения **switch** следует рассмотреть возможность применения полиморфизма.
 
@@ -815,7 +830,10 @@ Everyone on the team should follow these conventions. This means that each team 
 ## [G25]: Replace Magic Numbers with Named Constants
 This is probably one of the oldest rules in software development. I remember reading it in the late sixties in introductory COBOL, FORTRAN, and PL/1 manuals. In general it is a bad idea to have raw numbers in your code. You should hide them behind well-named constants. 
 
-For example, the number 86,400 should be hidden behind the constant **SECONDS_PER_DAY**. If you are printing 55 lines per page, then the constant 55 should be hidden behind the constant **LINES_PER_PAGE**.
+<details> 
+  <summary><b>Example .java<b></summary>
+
+The number 86,400 should be hidden behind the constant **SECONDS_PER_DAY**. If you are printing 55 lines per page, then the constant 55 should be hidden behind the constant **LINES_PER_PAGE**.
 
 Some constants are so easy to recognize that they don’t always need a named constant to hide behind so long as they are used in conjunction with very self-explanatory code. For example:
 
@@ -841,13 +859,17 @@ assertEquals(
  HOURLY_EMPLOYEE_ID,
  Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
 ```
+</details>
 
 <details> 
   <summary><b>[G25]: Заменяйте «волшебные числа» именованными константами<b></summary>
 
    Вероятно, это одно из самых древних правил разработки. Помню, оно встречалось мне еще в 60-х годах, в учебниках COBOL, FORTRAN и PL/1 для начинающих. В общем случае присутствие «сырых» чисел в коде нежелательно. Числа следует скрыть в константах с содержательными именами.
 
-Например, число 86,400 следует скрыть в константе **SECONDS_PER_DAY**. Если в странице отчета выводится 55 строк, число 55 следует скрыть в константе **LINES_PER_ PAGE**.
+<details> 
+  <summary><b>Пример .java<b></summary>
+
+Число 86,400 следует скрыть в константе **SECONDS_PER_DAY**. Если в странице отчета выводится 55 строк, число 55 следует скрыть в константе **LINES_PER_ PAGE**.
 
 Некоторые числа так легко узнаются, что их не обязательно скрывать за именованными константами — при условии, что они используются в сочетании с предельно ясным кодом.
 
@@ -875,6 +897,9 @@ assertEquals(
  HOURLY_EMPLOYEE_ID,
  Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
 ```
+
+</details>
+
 </details>
 
 ## [G26]: Be Precise
@@ -953,7 +978,7 @@ if (!buffer.shouldNotCompact())
 It is often tempting to create functions that have multiple sections that perform a series of operations. Functions of this kind do more than one _thing_, and should be converted into many smaller functions, each of which does one _thing_.
 
 <details> 
-  <summary><b>For example:<b></summary>
+  <summary><b>Example .java<b></summary>
 
 ```java
  public void pay() {
@@ -989,7 +1014,7 @@ Each of these functions does one thing.
    Часто возникает искушение разделить свою функцию на несколько секций для выполнения _разных операций_. Такие функции выполняют несколько операций; их следует преобразовать в группу меньших функций, каждая из которых выполняет только одну _операцию_.
 
 <details> 
-  <summary><b>Пример:<b></summary>
+  <summary><b>Пример .java<b></summary>
 
 ```java
 public void pay() {
@@ -1023,7 +1048,10 @@ private void calculateAndDeliverPay(Employee e) {
 </details>
 
 ## [G31]: Hidden Temporal Couplings
-Temporal couplings are often necessary, but you should not hide the coupling. Structure the arguments of your functions such that the order in which they should be called is obvious. Consider the following:
+Temporal couplings are often necessary, but you should not hide the coupling. Structure the arguments of your functions such that the order in which they should be called is obvious.
+
+<details> 
+  <summary><b>Example .java<b></summary>
 
 ```java
 public class MoogDiver {
@@ -1058,10 +1086,16 @@ You might complain that this increases the complexity of the functions, and you�
 
 Note that I left the instance variables in place. I presume that they are needed by private methods in the class. Even so, I want the arguments in place to make the temporal coupling explicit.
 
+</details>
+
 <details> 
   <summary><b>[G31]: Скрытые временные привязки<b></summary>
 
-   Временные привязки часто необходимы, но они не должны скрываться. Структура аргументов функций должна быть такой, чтобы последовательность вызова была абсолютно очевидной. Рассмотрим следующий пример:
+   Временные привязки часто необходимы, но они не должны скрываться. Структура аргументов функций должна быть такой, чтобы последовательность вызова была абсолютно очевидной. 
+
+<details> 
+  <summary><b>Пример .java<b></summary>
+
 ```java
 public class MoogDiver {
  Gradient gradient;
@@ -1096,10 +1130,16 @@ public class MoogDiver {
 
 Обратите внимание: переменные экземпляров остались на своих местах. Предполагается, что они используются приватными методами класса. Использование
 их в аргументах лишь явно выражает факт существования временной привязки.
+
+</details>
+
 </details>
 
 ## [G32]: Don’t Be Arbitrary
-Have a reason for the way you structure your code, and make sure that reason is communicated by the structure of the code. If a structure appears arbitrary, others will feel empowered to change it. If a structure appears consistently throughout the system, others will use it and preserve the convention. For example, I was recently merging changes to FitNesse and discovered that one of our committers had done this:
+Have a reason for the way you structure your code, and make sure that reason is communicated by the structure of the code. If a structure appears arbitrary, others will feel empowered to change it. If a structure appears consistently throughout the system, others will use it and preserve the convention.
+
+<details> 
+  <summary><b>Example .java<b></summary>
 
 ```java
 public class AliasLinkWidget extends ParentWidget
@@ -1112,11 +1152,16 @@ public class AliasLinkWidget extends ParentWidget
 The problem with this was that **VariableExpandingWidgetRoot** had no need to be inside the scope of **AliasLinkWidget**. Moreover, other unrelated classes made use of **AliasLinkWidget.VariableExpandingWidgetRoot**. These classes had no need to know about **AliasLinkWidget**.
 
 Perhaps the programmer had plopped the **VariableExpandingWidgetRoot** into **AliasWidget** as a matter of convenience, or perhaps he thought it really needed to be scoped inside **AliasWidget**. Whatever the reason, the result wound up being arbitrary. Public classes that are not utilities of some other class should not be scoped inside another class. The convention is to make them public at the top level of their package. 
+</details>
 
 <details> 
   <summary><b>[G32]: Структура кода должна быть обоснована<b></summary>
 
-   Структура кода должна выбираться не произвольно, а по строго определенным причинам. Позаботьтесь о том, чтобы эти причины были выражены в структуре кода. Если при чтении кода создается впечатление, что его структура выбрана произвольно, другим пользователям может показаться, что ее можно изменить. Если во всей системе последовательно используется единая структура кода, другие пользователи примут ее и сохранят действующие правила. Например, недавно я занимался объединением изменений в FitNesse и обнаружил, что один из наших авторов использовал следующую запись:
+   Структура кода должна выбираться не произвольно, а по строго определенным причинам. Позаботьтесь о том, чтобы эти причины были выражены в структуре кода. Если при чтении кода создается впечатление, что его структура выбрана произвольно, другим пользователям может показаться, что ее можно изменить. Если во всей системе последовательно используется единая структура кода, другие пользователи примут ее и сохранят действующие правила.
+
+<details> 
+  <summary><b>Пример .java<b></summary>
+
 ```java
 public class AliasLinkWidget extends ParentWidget
 {
@@ -1131,7 +1176,11 @@ public class AliasLinkWidget extends ParentWidget
 </details>
 
 ## [G33]: Encapsulate Boundary Conditions
-Boundary conditions are hard to keep track of. Put the processing for them in one place. Don’t let them leak all over the code. We don’t want swarms of **+1**s and **-1**s scattered hither and yon. Consider this simple example from FIT:
+Boundary conditions are hard to keep track of. Put the processing for them in one place. Don’t let them leak all over the code. We don’t want swarms of **+1**s and **-1**s scattered hither and yon. 
+
+<details> 
+  <summary><b>Example .java<b></summary>
+
 ```java
 if(level + 1 < tags.length)
 {
@@ -1148,10 +1197,16 @@ parts = new Parse(body, tags, nextLevel, offset + endTag);
 body = null;
 }
 ```
+</details>
+
 <details> 
   <summary><b>[G33]: Инкапсулируйте граничные условия<b></summary>
 
-   Отслеживать граничные условия нелегко. Разместите их обработку в одном месте. Не позволяйте им «растекаться» по всему коду. Не допускайте, чтобы в вашей программе кишели многочисленные **+1** и **–1**. Возьмем простой пример из FIT:
+   Отслеживать граничные условия нелегко. Разместите их обработку в одном месте. Не позволяйте им «растекаться» по всему коду. Не допускайте, чтобы в вашей программе кишели многочисленные **+1** и **–1**.
+
+<details> 
+  <summary><b>Пример .java<b></summary>
+
 ```java
 if(level + 1 < tags.length)
 {
@@ -1169,9 +1224,13 @@ if(nextLevel < tags.length)
 }
 ```
 </details>
+</details>
 
 ## [G34]: Functions Should Descend Only One Level of Abstraction
-The statements within a function should all be written at the same level of abstraction, which should be one level below the operation described by the name of the function. This may be the hardest of these heuristics to interpret and follow. Though the idea is plain enough, humans are just far too good at seamlessly mixing levels of abstraction. Consider, for example, the following code taken from FitNesse:
+The statements within a function should all be written at the same level of abstraction, which should be one level below the operation described by the name of the function. This may be the hardest of these heuristics to interpret and follow. Though the idea is plain enough, humans are just far too good at seamlessly mixing levels of abstraction.
+
+<details> 
+  <summary><b>Example .java<b></summary>
 
 ``java
 public String render() throws Exception
@@ -1222,10 +1281,16 @@ return hr.html();
 My goal, at this point, was to create the necessary separation and get the tests to pass. I accomplished that goal easily, but the result was a function that _still_ had mixed levels of abstraction. In this case the mixed levels were the construction of the HR tag and the interpretation and formatting of the **size** variable. This points out that when you break a function along lines of abstraction, you often uncover new lines of abstraction that were
 obscured by the previous structure. 
 
+</details>
+
 <details> 
   <summary><b>[G34]: Функции должны быть написаны на одном уровне абстракции<b></summary>
 
-Все команды функции должны быть сформулированы на одном уровне абстракции, который расположен одним уровнем ниже операции, описываемой именем функции. Возможно, это эвристическое правило сложнее всего правильно интерпретировать и соблюдать. Идея достаточно тривиальна, но люди слишком хорошо справляются со смешением разных уровней абстракции. Для примера возьмем следующий код из FitNesse:
+Все команды функции должны быть сформулированы на одном уровне абстракции, который расположен одним уровнем ниже операции, описываемой именем функции. Возможно, это эвристическое правило сложнее всего правильно интерпретировать и соблюдать. Идея достаточно тривиальна, но люди слишком хорошо справляются со смешением разных уровней абстракции.
+
+<details> 
+  <summary><b>Пример .java<b></summary>
+
 ```java
 public String render() throws Exception
 {
@@ -1273,9 +1338,13 @@ public String render() throws Exception
 ```
 На этой стадии я стремился к тому, чтобы создать необходимое разделение, и обеспечить прохождение тестов. Мне удалось легко добиться этой цели, но в созданной функции по-прежнему смешивались разные уровни абстракции — на этот раз конструирование тега HR и интерпретация/форматирование переменной **size**. Таким образом, при разбиении функции по уровням абстракции иногда обнаруживаются новые уровни, скрытые прежней структурой.
 </details>
+</details>
 
 ## [G35]: Keep Configurable Data at High Levels
-If you have a constant such as a default or configuration value that is known and expected at a high level of abstraction, do not bury it in a low-level function. Expose it as an argument to that low-level function called from the high-level function. Consider the following code from FitNesse: 
+If you have a constant such as a default or configuration value that is known and expected at a high level of abstraction, do not bury it in a low-level function. Expose it as an argument to that low-level function called from the high-level function.
+
+<details> 
+  <summary><b>Example .java<b></summary> 
 
 ```java
 public static void main(String[] args) throws Exception
@@ -1301,10 +1370,15 @@ if (arguments.port == 0) // use 80 by default
 
 The configuration constants reside at a very high level and are easy to change. They get passed down to the rest of the application. The lower levels of the application do not own the values of these constants.
 
+</details>
+
 <details> 
   <summary><b>[G35]: Храните конфигурационные данные на высоких уровнях<b></summary>
 
-Если в программе имеется константа, определяющая значение по умолчанию или параметр конфигурации, и эта константа известна на высоких уровнях абстракции, — не прячьте ее в низкоуровневой функции. Передайте ее в аргументе низкоуровневой функции, вызываемой из функции высокого уровня. Рассмотрим пример из FitNesse.
+Если в программе имеется константа, определяющая значение по умолчанию или параметр конфигурации, и эта константа известна на высоких уровнях абстракции, — не прячьте ее в низкоуровневой функции. Передайте ее в аргументе низкоуровневой функции, вызываемой из функции высокого уровня.
+
+<details> 
+  <summary><b>Пример .java<b></summary>
 
 ```java
 public static void main(String[] args) throws Exception
@@ -1328,7 +1402,7 @@ if (arguments.port == 0) // 80 по умолчанию
 
 ```java
 Конфигурационные константы находятся на очень высоком уровне. Если потребуется, их можно легко изменить. Их значения передаются на более низкие уровни иерархии другим компонентам приложения. Значения этих констант не принадлежат нижним уровням приложения.
-
+</details>
 </details>
 
 ## [G36]: Avoid Transitive Navigation
