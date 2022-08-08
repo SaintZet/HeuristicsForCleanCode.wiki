@@ -3,11 +3,12 @@
 ## [G1]: Multiple Languages in One Source File
 
 Today’s modern programming environments make it possible to put many different languages into a single source file. For example, a Java source file might contain snippets of XML, HTML, YAML, JavaDoc, English, JavaScript, and so on. For another example, in addition to HTML a JSP file might contain Java, a tag library syntax, English comments, Javadocs, XML, JavaScript, and so forth. This is confusing at best and carelessly sloppy at worst.The ideal is for a source file to contain one, and only one, language. Realistically, we will probably have to use more than one. But we should take pains to minimize both the number and extent of extra languages in our source files.
-<br>
+
 <br>
 <details> 
   <summary><b>[G1]: Несколько языков в одном исходном файле<b></summary>
-  <hr>
+<hr>
+
    Современные среды программирования позволяют объединять в одном исходном файле код, написанный на разных языках. Например, исходный файл на языке Java может содержать вставки XML, HTML, YAML, JavaDoc, English, JavaScript и т. д. Или, скажем, наряду с кодом HTML в файле JSP может присутствовать код Java, синтаксис библиотеки тегов, комментарии на английском языке, комментарии Javadoc, XML, JavaScript и т. д. В лучшем случае результат получается запутанным, а в худшем — неаккуратным и ненадежным.
 
 В идеале исходный файл должен содержать код на одном — и только одном! — языке. На практике без смешения языков обойтись, скорее всего, не удастся. Но по крайней мере следует свести к минимуму как количество, так и объем кода на дополнительных языках в исходных файлах.
@@ -32,7 +33,8 @@ We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We w
 <br>
 <details> 
   <summary><b>[G2]: Очевидное поведение не реализовано<b></summary>
-    <hr>
+<hr>
+
 Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. 
 
 <details> 
@@ -58,7 +60,7 @@ There is no replacement for due diligence. Every boundary condition, every corne
 <br>
 <details> 
   <summary><b>[G3]: Некорректное граничное поведение<b></summary>
-  <hr>
+<hr>
 Код должен работать правильно — вроде бы очевидное утверждение. Беда в том, что мы редко понимаем, насколько сложным бывает правильное поведение. Разработчики часто пишут функции, которые в их представлении работают, а затем доверяются своей интуиции вместо того, чтобы тщательно проверить работоспособность своего кода во всех граничных и особых ситуациях.
 
 Усердие и терпение ничем не заменить. Каждая граничная ситуация, каждый необычный и особый случай способны нарушить работу элегантного и интуитивного алгоритма. *Не полагайтесь на свою интуицию*. Найдите каждое граничное условие и напишите для него тест.
@@ -73,7 +75,7 @@ It is risky to override safeties. Exerting manual control over **serialVersionUI
 <br>
 <details> 
   <summary><b>[G4]: Отключенные средства безопасности<b></summary>
-  <hr>
+<hr>
 Отключать средства безопасности рискованно. Ручное управление **serialVersionUID** бывает необходимо, но оно всегда сопряжено с риском. Иногда отключение
 некоторых (или всех!) предупреждений компилятора позволяет успешно построить программу, но при этом вы рискуете бесконечными отладочными сеансами. Не отключайте сбойные тесты, обещая себе, что вы заставите их проходить позднее, — это так же неразумно, как считать кредитную карту источником бесплатных денег.
 </details>
@@ -97,7 +99,8 @@ Find and eliminate duplication wherever you can.
 <br>
 <details> 
   <summary><b>[G5]: Дублирование<b></summary>
-  <hr>
+<hr>
+
 Каждый раз, когда в программе встречается повторяющийся код, он указывает на упущенную возможность для абстракции. Возможно, дубликат мог бы стать
 функцией или даже отдельным классом. «Сворачивая» дублирование в подобные абстракции, вы расширяете лексикон языка программирования. Другие программисты могут воспользоваться созданными вами абстрактными концепциями. Повышение уровня абстракции ускоряет программирование и снижает вероятность ошибок.
 
@@ -111,12 +114,12 @@ Find and eliminate duplication wherever you can.
 В сущности, большинство паттернов проектирования, появившихся за последние 15 лет, представляет собой хорошо известные способы борьбы с дублированием. Нормальные формы Кодда устраняют дублирование в схемах баз данных. Само объектно-ориентированное программирование может рассматриваться как стратегия модульной организации кода и устранения дубликатов. Естественно, это относится и к структурному программированию.
 
 Ищите и устраняйте дубликаты повсюду, где это возможно.
-
 </details>
 
 ---
 
 ## [G6]: Code at Wrong Level of Abstraction
+
 It is important to create abstractions that separate higher level general concepts from lower level detailed concepts. Sometimes we do this by creating abstract classes to hold the higher level concepts and derivatives to hold the lower level concepts. When we do this, we need to make sure that the separation is complete. We want *all* the lower level concepts to be in the derivatives and *all* the higher level concepts to be in the base class.
 
 <details> 
@@ -153,6 +156,7 @@ The point is that you cannot lie or fake your way out of a misplaced abstraction
 <details> 
   <summary><b>[G6]: Код на неверном уровне абстракции<b></summary>
   <hr>
+
    В программировании важную роль играют абстракции, отделяющие высокоуровневые общие концепции от низкоуровневых подробностей. Иногда эта задача решается созданием абстрактных классов, содержащих высокоуровневые концепции, и производных классов, в которых хранятся низкоуровневые концепции. Действуя подобным образом, необходимо позаботиться о том, чтобы разделение было полным. Все низкоуровневые концепции должны быть сосредоточены в производных классах, а все высокоуровневые концепции объединяются в базовом классе.
 
 <details> 
@@ -190,14 +194,17 @@ stack.percentFull() < 50.0.
 ---
 
 ## [G7]: Base Classes Depending on Their Derivatives
+
 The most common reason for partitioning concepts into base and derivative classes is so that the higher level base class concepts can be independent of the lower level derivative class concepts. Therefore, when we see base classes mentioning the names of their derivatives, we suspect a problem. In general, base classes should know nothing about their derivatives.
 
 There are exceptions to this rule, of course. Sometimes the number of derivatives is strictly fixed, and the base class has code that selects between the derivatives. We see this a lot in finite state machine implementations. However, in that case the derivatives and base class are strongly coupled and always deploy together in the same _jar_ file. In the general case we want to be able to deploy derivatives and bases in different _jar_ files.
 
 Deploying derivatives and bases in different _jar_ files and making sure the base _jar_ files know nothing about the contents of the derivative _jar_ files allow us to deploy our systems in discrete and independent components. When such components are modified, they can be redeployed without having to redeploy the base components. This means that the impact of a change is greatly lessened, and maintaining systems in the field is made much simpler.
 
+<br>
 <details> 
   <summary><b>[G7]: Базовые классы, зависящие от производных<b></summary>
+<hr>
 
    Самая распространенная причина для разбиения концепций на базовые и производные классы состоит в том, чтобы концепции базового класса, относящиеся
 к более высокому уровню, были независимы от низкоуровневых концепций производных классов. Следовательно, когда в базовом классе встречаются упоминания имен производных классов, значит, в проектировании что-то сделано не так. В общем случае базовые классы не должны ничего знать о своих производных классах.
@@ -211,15 +218,20 @@ Deploying derivatives and bases in different _jar_ files and making sure the bas
 
 </details>
 
+---
+
 ## [G8]: Too Much Information
+
 Well-defined modules have very small interfaces that allow you to do a lot with a little. Poorly defined modules have wide and deep interfaces that force you to use many different gestures to get simple things done. A well-defined interface does not offer very many functions to depend upon, so coupling is low. A poorly defined interface provides lots of functions that you must call, so coupling is high.
 
 Limit expose at the interfaces of their classes and modules. The fewer methods a class has, the better. The fewer variables a function knows about, the better. The fewer instance variables a class has, the better.
 
 Hide your data. Hide your utility functions. Hide your constants and your temporaries. Don’t create classes with lots of methods or lots of instance variables. Don’t create lots of protected variables and functions for your subclasses. Concentrate on keeping interfaces very tight and very small. Help keep coupling low by limiting information.
 
+<br>
 <details> 
   <summary><b>[G8]: Слишком много информации<b></summary>
+<hr>
 
    Хорошо определенные модули обладают компактными интерфейсами, позволяющими сделать много минимальными средствами. Для плохо определенных модулей характерны широкие, глубокие интерфейсы, которые заставляют пользователя выполнять много разных операций для решения простых задач. Хорошо определенный интерфейс предоставляет относительно небольшое количество функций, поэтому степень логической привязки при его использовании относительно невелика. Плохо определенный интерфейс предоставляет множество функций, которые необходимо вызывать, поэтому его использование сопряжено с высокой степенью логической привязки.
 
@@ -229,26 +241,37 @@ Hide your data. Hide your utility functions. Hide your constants and your tempor
 
 </details>
 
+---
+
 ## [G9]: Dead Code
+
 Dead code is code that isn’t executed. You find it in the body of an **if** statement that checks for a condition that can’t happen. You find it in the **catch** block of a **try** that never **throws**. You find it in little utility methods that are never called or **switch/case** conditions that never occur.
 
 The problem with dead code is that after awhile it starts to smell. The older it is, the stronger and sourer the odor becomes. This is because dead code is not completely updated when designs change. It still _compiles_, but it does not follow newer conventions or rules. It was written at a time when the system was _different_. When you find dead code, do the right thing. Give it a decent burial. Delete it from the system.
 
+<br>
 <details> 
   <summary><b>[G9]: Мертвый код<b></summary>
+<hr>
 
    Мертвым кодом называется код, не выполняемый в ходе работы программы. Он содержится в теле команды **if**, проверяющей невозможное условие. Он содержится в секции **catch** для блока **try**, никогда не инициирующего **исключения**. Он содержится в маленьких вспомогательных методах, которые никогда не вызываются, или в никогда не встречающихся условиях **switch/case**.
 
 Мертвый код плох тем, что спустя некоторое время он начинает «плохо пахнуть». Чем древнее код, тем сильнее и резче запах. Дело в том, что мертвый код не обновляется при изменении архитектуры. Он _компилируется_, но не соответствует более новым конвенциям и правилам. Он был написан в то время, когда система была _другой_. Обнаружив мертвый код, сделайте то, что положено делать в таких случаях: достойно похороните его. Удалите его из системы.
+
 </details>
 
+---
+
 ## [G10]: Vertical Separation
+
 Variables and function should be defined close to where they are used. Local variables should be declared just above their first usage and should have a small vertical scope. We don’t want local variables declared hundreds of lines distant from their usages.
 
 Private functions should be defined just below their first usage. Private functions belong to the scope of the whole class, but we’d still like to limit the vertical distance between the invocations and definitions. Finding a private function should just be a matter of scanning downward from the first usage.
 
+<br>
 <details> 
   <summary><b>[G10]: Вертикальное разделение<b></summary>
+<hr>
 
    Переменные и функции должны определяться вблизи от места их использования. Локальные переменные должны объявляться непосредственно перед первым
 использованием и должны обладать небольшой вертикальной областью видимости. Объявление локальной переменной не должно отдаляться от места ее использования на сотню строк.
@@ -257,7 +280,10 @@ Private functions should be defined just below their first usage. Private functi
 
 </details>
 
+---
+
 ## [G11]: Inconsistency
+
 If you do something a certain way, do all similar things in the same way. This goes back to the principle of least surprise. Be careful with the conventions you choose, and once chosen, be careful to continue to follow them.
 
 If within a particular function you use a variable named **response** to hold an **HttpServletResponse**, then use the same variable name consistently in the other functions that use **HttpServletResponse** objects. If you name a method **processVerificationRequest**, then use a similar name, such as 
@@ -265,46 +291,58 @@ If within a particular function you use a variable named **response** to hold an
 
 Simple consistency like this, when reliably applied, can make code much easier to read and modify. 
 
+<br>
 <details> 
   <summary><b>[G11]: Непоследовательность<b></summary>
+<hr>
 
    Если некая операция выполняется определенным образом, то и все похожие операции должны выполняться так же. Это правило возвращает нас к «принципу наименьшего удивления». Ответственно подходите к выбору новых схем и обозначений, а если уж выбрали — продолжайте следовать им.
 
 Если в функцию включена переменная **response** для хранения данных **HttpServletResponse**, будьте последовательны и используйте такое же имя переменной в других функциях, работающих с объектами **HttpServletResponse**. Если метод называется **processVerificationRequest**, присваивайте похожие имена (например, **processDeletionRequest**) методам, обрабатывающим другие запросы. 
 
 Последовательное соблюдение подобных схем и правил существенно упрощает чтение и модификацию кода.
-
 </details>
+
+---
 
 ## [G12]: Clutter
+
 Of what use is a default constructor with no implementation? All it serves to do is clutter up the code with meaningless artifacts. Variables that aren’t used, functions that are never called, comments that add no information, and so forth. All these things are clutter and should be removed. Keep your source files clean, well organized, and free of clutter.
 
+<br>
 <details> 
   <summary><b>[G12]: Балласт<b></summary>
+<hr>
 
    Какой прок от конструктора по умолчанию, не имеющего реализации? Он только попусту загромождает код. Неиспользуемые переменные, невызываемые функции, бессодержательные комментарии — все это бесполезный балласт, который следует удалить. Поддерживайте чистоту в своих исходных файлах, следите за их структурой и не допускайте появления балласта.
-
 </details>
 
+---
+
 ## G13: Artificial Coupling
+
 Things that don’t depend upon each other should not be artificially coupled. For example, general **enums** should not be contained within more specific classes because this forces the whole application to know about these more specific classes. The same goes for general purpose **static** functions being declared in specific classes. 
 
 In general an artificial coupling is a coupling between two modules that serves no direct purpose. It is a result of putting a variable, constant, or function in a temporarily convenient, though inappropriate, location. This is lazy and careless.
 
 Take the time to figure out where functions, constants, and variables ought to be declared. Don’t just toss them in the most convenient place at hand and then leave them there.
 
+<br>
 <details> 
   <summary><b>[G13]: Искусственные привязки<b></summary>
+<hr>
 
    То, что не зависит друг от друга, не должно объединяться искусственными привязками. Например, обобщенные перечисления не должны содержаться в более конкретных классах, потому что в этом случае информация о конкретном классе должна быть доступна в любой точке приложения, в которой используется **перечисление**. То же относится и к **статическим** функциям общего назначения, объявляемым в конкретных классах.
 
 В общем случае искусственной считается привязка между двумя модулями, не имеющая явной, непосредственной цели. Искусственная привязка возникает в результате размещения переменной, константы или функции во временно удобном, но неподходящем месте. Главные причины для появления искусственных привязок — лень и небрежность.
 
 Не жалейте времени — разберитесь, где должно располагаться объявление той или иной функции, константы или переменной. Слишком часто мы размещаем их в удобном месте «под рукой», а потом оставляем там навсегда.
-
 </details>
 
+---
+
 ## G14: Feature Envy
+
 The methods of a class should be interested in the variables and functions of the class they belong to, and not the variables and functions of other classes. When a method uses accessors and mutators of some other object to manipulate the data within that object, then it _envies_ the scope of the class of that other object. It wishes that it were inside that other class so that it could have direct access to the variables it is manipulating. 
 
 <details> 
@@ -346,8 +384,10 @@ public class HourlyEmployeeReport {
 Clearly, the **reportHours** method envies the **HourlyEmployee** class. On the other hand, we don’t want **HourlyEmployee** to have to know about the format of the report. Moving that format string into the **HourlyEmployee** class would violate several principles of object oriented design. It would couple **HourlyEmployee** to the format of the report, exposing it to changes in that format.
 </details>
 
+<br>
 <details> 
   <summary><b>[G14]: Функциональная зависть<b></summary>
+<hr>
 
 Для методов класса должны быть важны переменные и функции того класса, которому они принадлежат, а не переменные и функции других классов. Когда метод использует методы доступа другого объекта для манипуляций с его данными, то он _завидует_ области видимости класса этого объекта. Он словно мечтает находиться в другом классе, чтобы иметь прямой доступ к переменным, с которыми он работает.
 
@@ -368,7 +408,6 @@ public class HourlyPayCalculator {
 }
 ```
 
-
 Метод **calculateWeeklyPay** обращается к объекту **HourlyEmployee** за данными для обработки. Метод **calculateWeeklyPay** _завидует_ области видимости HourlyEmployee. Он «желает» получить доступ к внутренней реализации **HourlyEmployee**. В общем случае от функциональной зависти следует избавиться, потому что она предоставляет доступ к «внутренностям» класса другому классу. Впрочем, иногда функциональная зависть оказывается неизбежным злом. Следующий пример: 
 
 ```java
@@ -388,12 +427,13 @@ public class HourlyEmployeeReport {
 ```
 
 Очевидно, метод **reportHours** _завидует_ классу **HourlyEmployee**. С другой стороны, мы не хотим, чтобы класс **HourlyEmployee** знал о формате отчета. Перемещение форматной строки в класс **HourlyEmployee** нарушает некоторые принципы объектно-ориентированного проектирования. Такое размещение привязывает **HourlyEmployee** к формату отчета и делает его уязвимым для изменений в этом формате.
-
+</details>
 </details>
 
-</details>
+---
 
 ## [G15]: Selector Arguments
+
 There is hardly anything more abominable than a dangling **false** argument at the end of a function call. What does it mean? What would it change if it were **true**? Not only is the purpose of a selector argument difficult to remember, each selector argument combines many functions into one. Selector arguments are just a lazy way to avoid splitting a large function into several smaller functions. 
 <details> 
   <summary><b>Example .java<b></summary>
@@ -432,8 +472,10 @@ Of course, selectors need not be **boolean**. They can be enums, integers, or an
 
 </details>
 
+<br>
 <details> 
   <summary><b>[G15]: Аргументы-селекторы<b></summary>
+<hr>
 
    Ничто так не раздражает, как висящий в конце вызова функции аргумент **false**. Зачем он здесь? Что изменится, если этот аргумент будет равен **true**? Смысл селектора трудно запомнить, но дело не только в этом — селектор указывает на объединение нескольких функций в одну. Аргументы-селекторы помогают ленивому программисту избежать разбиения большой функции на несколько меньших. 
 
@@ -472,14 +514,18 @@ private int overTimeBonus(int overTimeTenths) {
 
 Конечно, селекторы не обязаны быть логическими величинами. Это могут быть элементы перечислений, целые числа или любые другие типы аргументов, в зависимости от которых выбирается поведение функции. В общем случае лучше иметь несколько функций, чем передавать функции признак для выбора поведения.
 </details>
-
 </details>
 
+---
+
 ## [G16]: Obscured Intent
+
 We want code to be as expressive as possible. Run-on expressions, Hungarian notation, and magic numbers all obscure the author’s intent.
  
+<br>
 <details> 
   <summary><b>Example.java<b></summary>
+<hr>
 
 Here is the **overTimePay** function as it might have appeared:
 
@@ -496,8 +542,10 @@ Small and dense as this might appear, it’s also virtually impenetrable.
 
 It is worth taking the time to make the intent of our code visible to our readers.
 
+<br>
 <details> 
   <summary><b>[G16]: Непонятные намерения<b></summary>
+<hr>
 
    Код должен быть как можно более выразительным. Слишком длинные выражения, венгерская запись, «волшебные числа» — все это скрывает намерения автора. 
 
@@ -515,14 +563,15 @@ public int m_otCalc() {
 }
 ```
 Такая запись выглядит компактной и плотной, но разбираться в ней — сущее мучение. 
-
 </details>
 
 Не жалейте времени на то, чтобы сделать намерения своего кода максимально прозрачными для читателей.
-
 </details>
 
+---
+
 ## [G17]: Misplaced Responsibility
+
 One of the most important decisions a software developer can make is where to put code. The principle of least surprise comes into play here. 
 
 <details> 
@@ -542,11 +591,12 @@ Perhaps we need to print a report with the total of hours that an employee worke
 One way to make this decision is to look at the names of the functions. Let’s say that our report module has a function named **getTotalHours**. Let’s also say that the module that accepts time cards has a **saveTimeCard** function. Which of these two functions, by it’s name, implies that it calculates the total? The answer should be obvious.
 
 Clearly, there are sometimes performance reasons why the total should be calculated as time cards are accepted rather than when the report is printed. That’s fine, but the names of the functions ought to reflect this. For example, there should be a **computeRunningTotalOfHours** function in the timecard module. 
-
 </details>
 
+<br>
 <details> 
   <summary><b>[G17]: Неверное размещение<b></summary>
+<hr>
 
 Одно из самых важных решений, принимаемых разработчиком, — выбор места для размещения кода. В игру вступает принцип наименьшего удивления. Код следует размещать там, где читатель ожидает его увидеть.
 
@@ -568,10 +618,12 @@ Clearly, there are sometimes performance reasons why the total should be calcula
 
 Очевидно, по соображениям производительности сумму правильнее вычислять при обработке карточек, а не при печати отчета. Все верно, но этот факт должен быть отражен в именах функций. Например, в модуле обработки учетных карточек должна присутствовать функция **computeRunningTotalOfHours**..
 </details>
-
 </details>
 
+---
+
 ## [G18]: Inappropriate Static
+
 **Math.max(double a, double b)** is a good static method. It does not operate on a single instance; indeed, it would be silly to have to say **new Math().max(a,b)** or even **a.max(b)**. All the data that **max** uses comes from its two arguments, and not from any “owning” object. More to the point, there is almost _no chance_ that we’d want **Math.max** to be polymorphic.
 
 Sometimes, however, we write static functions that should not be static. 
@@ -589,11 +641,11 @@ should be a nonstatic member function of **Employee**.
 
 In general you should prefer nonstatic methods to static methods. When in doubt, make the function nonstatic. If you really want a function to be static, make sure that there is no chance that you’ll want it to behave polymorphically.
 
----
-
+<br>
 <details> 
   <summary><b>[G18]: Неуместные статические методы<b></summary>
-<br>
+<hr>
+
    **Math.max(double a, double b)** — хороший статический метод. Он работает не с одним экземпляром; в самом деле, запись вида **new Math().max(a,b)** или **даже a.max(b)** выглядела бы довольно глупо. Все данные, используемые **max**, берутся из двух аргументов, а не из некоего объекта-«владельца». А главное, что метод **Math.max** почти наверняка не потребуется делать полиморфным.
 
 Но иногда мы пишем статические функции, которые статическими быть не должны. 
@@ -609,10 +661,12 @@ HourlyPayCalculator.calculatePay(employee, overtimeRate)
 </details>
 
 В общем случае отдавайте предпочтение нестатическим методам перед статическими. Если сомневаетесь, сделайте функцию нестатической. Если вы твердо верены, что функция должна быть статической, удостоверьтесь в том, что от нее не потребуется полиморфное поведение.
-
 </details>
 
+---
+
 ## [G19]: Use Explanatory Variables
+
 One of the more powerful ways to make a program readable is to break the calculations up into intermediate values that are held in variables with meaningful names. 
 
 <details> 
@@ -633,8 +687,10 @@ The simple use of explanatory variables makes it clear that the first matched gr
 
 It is hard to overdo this. More explanatory variables are generally better than fewer. It is remarkable how an opaque module can suddenly become transparent simply by breaking the calculations up into well-named intermediate values.
 
+<br>
 <details> 
   <summary><b>[G19]: Используйте пояснительные переменные<b></summary>
+<hr>
 
 Один из самых эффективных способов улучшения удобочитаемости программы заключается в том, чтобы разбить обработку данных на промежуточные значения, хранящиеся в переменных с содержательными именами.
 
@@ -654,8 +710,9 @@ if(match.find())
 
 Простое использование пояснительных переменных четко объясняет, что первое совпадение содержит ключ **key**, а второе — значение **value**.
 Перестараться в применении пояснительных переменных трудно. Как правило, чем больше пояснительных переменных, тем лучше. Поразительно, насколько очевидным иногда становится самый невразумительный модуль от простого разбиения обработки данных на промежуточные значения с удачно выбранными именами.
-
 </details>
+
+---
 
 ## [G20]: Function Names Should Say What They Do
 
@@ -672,9 +729,10 @@ Would you expect this to add five days to the date? Or is it weeks, or hours? Is
 If the function adds five days to the date and changes the date, then it should be called **addDaysTo** or **increaseByDays**. If, on the other hand, the function returns a new date that is five days later but does not change the date instance, it should be called **daysLater** or **daysSince**.
 </details>
 
-
+<br>
 <details> 
   <summary><b>[G20]: Имена функций должны описыватьвыполняемую операцию<b></summary>
+<hr>
 
 Если вам приходится обращаться к реализации (или документации), чтобы понять, что делает та или иная функция, постарайтесь найти более удачное имя или разбейте функциональность на меньшие функции с более понятными именами.
 
@@ -687,12 +745,13 @@ Date newDate = date.add(5);
 Как вы думаете, что он делает — прибавляет пять дней к **date**? А может, пять недель или часов? Изменяется ли экземпляр **Date**, или функция возвращает новое значение Date без изменения старого? _По вызову невозможно понять, что делает эта функция._
 
 Если функция прибавляет пять дней с изменением даты, то она должна называться **addDaysTo ** или **increaseByDays**. С другой стороны, если функция возвращает новую дату, смещенную на пять дней, но не изменяет исходного экземпляра **date**, то она должна называться **daysLater** или **daysSince**.
-
+</details>
 </details>
 
-</details>
+---
 
 ## [G21]: Understand the Algorithm
+
 Lots of very funny code is written because people don’t take the time to understand the algorithm. They get something to work by plugging in enough **if** statements and flags, without really stopping to consider what is really going on. 
 
 Programming is often an exploration. You _think_ you know the right algorithm for something, but then you wind up fiddling with it, prodding and poking at it, until you get it to “work.” How do you know it “works”? Because it passes the test cases you can think of.
@@ -703,8 +762,10 @@ Before you consider yourself to be done with a function, make sure you understan
 
  Often the best way to gain this knowledge and understanding is to refactor the function into something that is so clean and expressive that it is _obvious_ how it works.
 
+<br>
 <details> 
   <summary><b>[G21]: Понимание алгоритма<b></summary>
+<hr>
 
    Очень много странного кода пишется из-за того, что люди не утруждают себя пониманием алгоритмов. Они заставляют программу работать «грубой силой», набивая ее командами **if** и флагами, вместо того чтобы остановиться и подумать, что же в действительности происходит.
 
@@ -716,6 +777,8 @@ Before you consider yourself to be done with a function, make sure you understan
 
 Один из лучших способов достичь этого знания и понимания — разбить функцию на фрагменты настолько чистые и выразительные, что вам станет совершенно _очевидно_, как работает данная функция.
 </details>
+
+---
 
 ## [G22]: Make Logical Dependencies Physical
 If one module depends upon another, that dependency should be physical, not just logical. The dependent module should not make assumptions (in other words, logical dependencies) about the module it depends upon. Rather it should explicitly ask that module for all the information it depends upon.
@@ -773,8 +836,10 @@ The fact that PAGE_SIZE is declared in **HourlyReporter** represents a misplaced
 We can physicalize this dependency by creating a new method in **HourlyReportFormatter** named **getMaxPageSize()**. **HourlyReporter** will then call that function rather than using the **PAGE_SIZE** constant.
 </details>
 
+<br>
 <details> 
   <summary><b>[G22]: Преобразование логических зависимостей в физические<b></summary>
+<hr>
 
    Если один модуль зависит от другого, зависимость должна быть не только логической, но и физической. Зависимый модуль не должен делать никаких редположений (иначе говоря, создавать логические зависимости) относительно того модуля, от которого он зависит. Вместо этого он должен явно запросить у этого модуля всю необходимую информацию.
 
@@ -829,10 +894,10 @@ public class HourlyReporter {
 Факт объявления **PAGE_SIZE** в **HourlyReporter** указывает на неверное размещение [G17]. Разработчик полагает, что классу **HourlyReporter** необходимо знать размер страницы. Такое предположение является логической зависимостью. Работа **HourlyReporter** зависит от того факта, что **HourlyReportFormatter** поддерживает размер страницы до 55. Если какая-то реализация **HourlyReportFormatter** не сможет работать с такими страницами, произойдет ошибка.
 
 Чтобы создать физическое представление этой зависимости, мы можем включить в **HourlyReportFormatter** новый метод с именем **getMaxPageSize()**. В дальнейшем **HourlyReporter** вызывает эту функцию вместо того, чтобы использовать константу **PAGE_SIZE**.
-
+</details>
 </details>
 
-</details>
+---
 
 ## [G23]: Prefer Polymorphism to If/Else or Switch/Case
 
@@ -842,8 +907,10 @@ Second, the cases where functions are more volatile than types are relatively ra
 
 I use the following “ONE SWITCH” rule: _There may be no more than one switch statement for a given type of selection. The cases in that switch statement must create polymorphic objects that take the place of other such switch statements in the rest of the system._
 
+<br>
 <details> 
   <summary><b>[G23]: Используйте полиморфизм вместо if/Else или switch/Case<b></summary>
+<hr>
 
 Во-первых, команды **switch** чаще всего используются только потому, что они представляют очевидное решение методом «грубой силы», а не самое уместное решение для конкретной ситуации. Таким образом, это эвристическое правило напоминает нам о том, что до применения **switch** следует рассмотреть возможность применения полиморфизма.
 
@@ -852,18 +919,25 @@ I use the following “ONE SWITCH” rule: _There may be no more than one switch
 Я использую правило «ОДНОЙ КОМАНДЫ SWITCH»: _для каждого типа выбора программа не должна содержать более одной команды switch. Множественные конструкции switch следует заменять полиморфными объектами._
 </details>
 
+---
+
 ## [G24]: Follow Standard Conventions
+
 Every team should follow a coding standard based on common industry norms. This coding standard should specify things like where to declare instance variables; how to name classes, methods, and variables; where to put braces; and so on. The team should not need a document to describe these conventions because their code provides the examples.
 
 Everyone on the team should follow these conventions. This means that each team member must be mature enough to realize that it doesn’t matter a whit where you put your braces so long as you all agree on where to put them.
 
+<br>
 <details> 
   <summary><b>[G24]: Соблюдайте стандартные конвенции<b></summary>
+<hr>
 
    Все рабочие группы должны соблюдать единые стандарты кодирования, основанные на отраслевых нормах. Стандарт кодирования определяет, где объявляются переменные экземпляров; как присваиваются имена классов, методов и переменных; где размещаются фигурные скобки и т. д. Документ с явным описанием этих правил не нужен — сам код служит примером оформления.
 
 Правила должны соблюдаться всеми участниками группы. Это означает, что каждый участник группы должен быть достаточно разумным, чтобы понимать: неважно, как именно размещаются фигурные скобки, если только все согласились размещать их одинаковым образом.
 </details>
+
+---
 
 ## [G25]: Replace Magic Numbers with Named Constants
 This is probably one of the oldest rules in software development. I remember reading it in the late sixties in introductory COBOL, FORTRAN, and PL/1 manuals. In general it is a bad idea to have raw numbers in your code. You should hide them behind well-named constants. 
@@ -899,8 +973,10 @@ assertEquals(
 ```
 </details>
 
+<br>
 <details> 
   <summary><b>[G25]: Заменяйте «волшебные числа» именованными константами<b></summary>
+<hr>
 
    Вероятно, это одно из самых древних правил разработки. Помню, оно встречалось мне еще в 60-х годах, в учебниках COBOL, FORTRAN и PL/1 для начинающих. В общем случае присутствие «сырых» чисел в коде нежелательно. Числа следует скрыть в константах с содержательными именами.
 
@@ -935,32 +1011,39 @@ assertEquals(
  HOURLY_EMPLOYEE_ID,
  Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
 ```
-
+</details>
 </details>
 
-</details>
+---
 
 ## [G26]: Be Precise
+
 Expecting the first match to be the _only_ match to a query is probably naive. Using floating point numbers to represent currency is almost criminal. Avoiding locks and/or transaction management because you don’t think concurrent update is likely is lazy at best. Declaring a variable to be an **ArrayList** when a **List** will due is overly constraining. Making all variables **protected** by default is not constraining enough.
 
 When you make a decision in your code, make sure you make it _precisely_. Know why you have made it and how you will deal with any exceptions. Don’t be lazy about the precision of your decisions. If you decide to call a function that might return **null**, make sure you check for **null**. If you query for what you think is the only record in the database, make sure your code checks to be sure there aren’t others. If you need to deal with currency, use integers11 and deal with rounding appropriately. If there is the possibility of concurrent update, make sure you implement some kind of locking mechanism.
 
 Ambiguities and imprecision in code are either a result of disagreements or laziness. In either case they should be eliminated. 
 
+<br>
 <details> 
   <summary><b>[G26]: Будьте точны<b></summary>
+<hr>
 
    Наивно ожидать, что первая запись, возвращаемая по запросу, является единственной. Использовать числа c плавающей точкой для представления денежных сумм — почти преступление. Отсутствие блокировок и/или управления транзакциями только потому, что вы думаете, что одновременное обновление маловероятно — в лучшем случае халатность. Объявление переменной с типом **ArrayList** там, где более уместен тип **List** — чрезмерное ограничение. Объявление всех переменных защищенными по умолчанию — недостаточное ограничение.
 
 Принимая решение в своем коде, убедитесь в том, что вы действуете предельно _точно_ и _аккуратно_. Знайте, почему принимается решение, и как вы собираетесь поступать с исключениями из правила. Не ленитесь обеспечивать точность своих решений. Если вы решили вызвать функцию, которая может вернуть **null** — проверьте **возвращаемое значение**. Если вы запрашиваете из базы данных запись, которая, по вашему мнению, является единственной — проверьте, не вернул ли запрос дополнительные записи. Если вам нужно работать с денежными суммами, используйте целые числа и округляйте результат по действующим правилам. Если в программе существует возможность одновременного объявления, реализуйте ту или иную разновидность блокировки. Неоднозначности и неточности в коде объясняются либо недопониманием, либо ленью. В любом случае от них следует избавиться.
 </details>
 
+---
+
 ## [G27]: Structure over Convention
 
 Enforce design decisions with structure over convention. Naming conventions are good, but they are inferior to structures that force compliance. For example, **switch/cases** with nicely named enumerations are inferior to base classes with abstract methods. No one is forced to implement the **switch/case** statement the same way each time; but the base classes do enforce that concrete classes have all abstract methods implemented. 
 
+<br>
 <details> 
   <summary><b>[G27]: Структура важнее конвенций<b></summary>
+<hr>
 
    Воплощайте архитектурные решения на уровне структуры кода; она важнее стандартов и конвенций. Содержательные имена полезны, но структура, заставляющая пользователя соблюдать установленные правила, важнее. Например, конструкции **switch/case** с хорошо выбранными именами элементов перечисления уступают базовым классам с абстрактными методами. Ничто не вынуждает пользователя применять одинаковую реализацию **switch/case** во всех случаях; с другой стороны, базовые классы заставляют его реализовать все абстрактные методы в конкретных классах.
 </details>
@@ -986,7 +1069,7 @@ if (timer.hasExpired() && !timer.isRecurrent())
 <br>
 <details> 
   <summary><b>[G28]: Инкапсулируйте условные конструкции<b></summary>
-  <hr>
+<hr>
 
 В булевской логике достаточно трудно разобраться и вне контекста команд **if** или **while**. Выделите в программе функции, объясняющие намерения условной конструкции. 
 
@@ -1006,6 +1089,7 @@ if (timer.hasExpired() && !timer.isRecurrent())
 ---
 
 ## G29: Avoid Negative Conditionals
+
 Negatives are just a bit harder to understand than positives. So, when possible, conditionals should be expressed as positives. 
 For example:
 ```java
@@ -1016,8 +1100,10 @@ is preferable to
 if (!buffer.shouldNotCompact())
 ```
 
+<br>
 <details> 
   <summary><b>[G29]: Избегайте отрицательных условий<b></summary>
+<hr>
 
    Отрицательные условия немного сложнее для понимания, чем положительные. Таким образом, по возможности старайтесь формулировать положительные условия. Например, запись
 ```java
@@ -1029,7 +1115,10 @@ if (!buffer.shouldNotCompact())
 ```
 </details>
 
+---
+
 ## [G30]: Functions Should Do One Thing
+
 It is often tempting to create functions that have multiple sections that perform a series of operations. Functions of this kind do more than one _thing_, and should be converted into many smaller functions, each of which does one _thing_.
 
 <details> 
@@ -1063,8 +1152,10 @@ This bit of code does three things. It loops over all the employees, checks to s
 Each of these functions does one thing.
 </details>
 
+<br>
 <details> 
   <summary><b>[G30]: Функции должны выполнять одну операцию<b></summary>
+<hr>
 
    Часто возникает искушение разделить свою функцию на несколько секций для выполнения _разных операций_. Такие функции выполняют несколько операций; их следует преобразовать в группу меньших функций, каждая из которых выполняет только одну _операцию_.
 
@@ -1102,7 +1193,10 @@ private void calculateAndDeliverPay(Employee e) {
 
 </details>
 
+---
+
 ## [G31]: Hidden Temporal Couplings
+
 Temporal couplings are often necessary, but you should not hide the coupling. Structure the arguments of your functions such that the order in which they should be called is obvious.
 
 <details> 
@@ -1140,11 +1234,12 @@ This exposes the temporal coupling by creating a bucket brigade. Each function p
 You might complain that this increases the complexity of the functions, and you’d be right. But that extra syntactic complexity exposes the true temporal complexity of the situation.
 
 Note that I left the instance variables in place. I presume that they are needed by private methods in the class. Even so, I want the arguments in place to make the temporal coupling explicit.
-
 </details>
 
+<br>
 <details> 
   <summary><b>[G31]: Скрытые временные привязки<b></summary>
+<hr>
 
    Временные привязки часто необходимы, но они не должны скрываться. Структура аргументов функций должна быть такой, чтобы последовательность вызова была абсолютно очевидной. 
 
@@ -1185,12 +1280,13 @@ public class MoogDiver {
 
 Обратите внимание: переменные экземпляров остались на своих местах. Предполагается, что они используются приватными методами класса. Использование
 их в аргументах лишь явно выражает факт существования временной привязки.
-
+</details>
 </details>
 
-</details>
+---
 
 ## [G32]: Don’t Be Arbitrary
+
 Have a reason for the way you structure your code, and make sure that reason is communicated by the structure of the code. If a structure appears arbitrary, others will feel empowered to change it. If a structure appears consistently throughout the system, others will use it and preserve the convention.
 
 <details> 
@@ -1209,8 +1305,10 @@ The problem with this was that **VariableExpandingWidgetRoot** had no need to be
 Perhaps the programmer had plopped the **VariableExpandingWidgetRoot** into **AliasWidget** as a matter of convenience, or perhaps he thought it really needed to be scoped inside **AliasWidget**. Whatever the reason, the result wound up being arbitrary. Public classes that are not utilities of some other class should not be scoped inside another class. The convention is to make them public at the top level of their package. 
 </details>
 
+<br>
 <details> 
   <summary><b>[G32]: Структура кода должна быть обоснована<b></summary>
+<hr>
 
    Структура кода должна выбираться не произвольно, а по строго определенным причинам. Позаботьтесь о том, чтобы эти причины были выражены в структуре кода. Если при чтении кода создается впечатление, что его структура выбрана произвольно, другим пользователям может показаться, что ее можно изменить. Если во всей системе последовательно используется единая структура кода, другие пользователи примут ее и сохранят действующие правила.
 
@@ -1231,7 +1329,10 @@ public class AliasLinkWidget extends ParentWidget
 </details>
 </details>
 
+---
+
 ## [G33]: Encapsulate Boundary Conditions
+
 Boundary conditions are hard to keep track of. Put the processing for them in one place. Don’t let them leak all over the code. We don’t want swarms of **+1**s and **-1**s scattered hither and yon. 
 
 <details> 
@@ -1255,8 +1356,10 @@ body = null;
 ```
 </details>
 
+<br>
 <details> 
   <summary><b>[G33]: Инкапсулируйте граничные условия<b></summary>
+<hr>
 
    Отслеживать граничные условия нелегко. Разместите их обработку в одном месте. Не позволяйте им «растекаться» по всему коду. Не допускайте, чтобы в вашей программе кишели многочисленные **+1** и **–1**.
 
@@ -1282,7 +1385,10 @@ if(nextLevel < tags.length)
 </details>
 </details>
 
+---
+
 ## [G34]: Functions Should Descend Only One Level of Abstraction
+
 The statements within a function should all be written at the same level of abstraction, which should be one level below the operation described by the name of the function. This may be the hardest of these heuristics to interpret and follow. Though the idea is plain enough, humans are just far too good at seamlessly mixing levels of abstraction.
 
 <details> 
@@ -1336,11 +1442,12 @@ return hr.html();
 ```
 My goal, at this point, was to create the necessary separation and get the tests to pass. I accomplished that goal easily, but the result was a function that _still_ had mixed levels of abstraction. In this case the mixed levels were the construction of the HR tag and the interpretation and formatting of the **size** variable. This points out that when you break a function along lines of abstraction, you often uncover new lines of abstraction that were
 obscured by the previous structure. 
-
 </details>
 
+<br>
 <details> 
   <summary><b>[G34]: Функции должны быть написаны на одном уровне абстракции<b></summary>
+<hr>
 
 Все команды функции должны быть сформулированы на одном уровне абстракции, который расположен одним уровнем ниже операции, описываемой именем функции. Возможно, это эвристическое правило сложнее всего правильно интерпретировать и соблюдать. Идея достаточно тривиальна, но люди слишком хорошо справляются со смешением разных уровней абстракции.
 
@@ -1396,7 +1503,10 @@ public String render() throws Exception
 </details>
 </details>
 
+---
+
 ## [G35]: Keep Configurable Data at High Levels
+
 If you have a constant such as a default or configuration value that is known and expected at a high level of abstraction, do not bury it in a low-level function. Expose it as an argument to that low-level function called from the high-level function.
 
 <details> 
@@ -1425,11 +1535,12 @@ if (arguments.port == 0) // use 80 by default
 ```
 
 The configuration constants reside at a very high level and are easy to change. They get passed down to the rest of the application. The lower levels of the application do not own the values of these constants.
-
 </details>
 
+<br>
 <details> 
   <summary><b>[G35]: Храните конфигурационные данные на высоких уровнях<b></summary>
+<hr>
 
 Если в программе имеется константа, определяющая значение по умолчанию или параметр конфигурации, и эта константа известна на высоких уровнях абстракции, — не прячьте ее в низкоуровневой функции. Передайте ее в аргументе низкоуровневой функции, вызываемой из функции высокого уровня.
 
@@ -1463,7 +1574,10 @@ if (arguments.port == 0) // 80 по умолчанию
 Конфигурационные константы находятся на очень высоком уровне. Если потребуется, их можно легко изменить. Их значения передаются на более низкие уровни иерархии другим компонентам приложения. Значения этих констант не принадлежат нижним уровням приложения.
 </details>
 
+---
+
 ## [G36]: Avoid Transitive Navigation
+
 In general we don’t want a single module to know much about its collaborators. More specifically, if A collaborates with B, and B collaborates with C, we don’t want modules that use A to know about C. (For example, we don’t want **a.getB().getC().doSomething();**).
 
 This is sometimes called the Law of Demeter. The Pragmatic Programmers call it “Writing Shy Code.”12 In either case it comes down to making sure that modules know only about their immediate collaborators and do not know the navigation map of the whole system.
@@ -1476,8 +1590,10 @@ Rather we want our immediate collaborators to offer all the services we need. We
 myCollaborator.doSomething().
 ```
 
+<br>
 <details> 
   <summary><b>[G36]: Избегайте транзитивных обращений<b></summary>
+<hr>
 
 В общем случае модуль не должен обладать слишком полной информацией о тех компонентах, с которыми он взаимодействует. Точнее, если A взаимодействует с B, а B взаимодействует с C, то модули, использующие A, не должны знать о C (то есть нежелательны конструкции вида **a.getB().getC().doSomething();**). Иногда это называется «законом Деметры». Прагматичные программисты используют термин «умеренный код» [PRAG, с. 138].
 
