@@ -34,7 +34,11 @@ A comment that has gotten old, irrelevant, and incorrect is obsolete. Comments g
 
 ## [C3]: Redundant Comment
 
-A comment is redundant if it describes something that adequately describes itself. For example:
+A comment is redundant if it describes something that adequately describes itself. Comments should say things that the code cannot say for itself.
+
+<details> 
+  <summary>Example .java</summary>
+
 ```
  i++; // increment i
 ```
@@ -48,14 +52,17 @@ Another example is a Javadoc that says nothing more than (or even less than) the
  public SellResponse beginSellItem(SellRequest sellRequest)
  throws ManagedComponentException
 ```
-Comments should say things that the code cannot say for itself.
+</details>
 
 <br>
 <details> 
   <summary><b>[C3]: Избыточный комментарий<b></summary>
 <hr>
 
-   Избыточным считается комментарий, описывающий то, что и так очевидно. Например:
+Избыточным считается комментарий, описывающий то, что и так очевидно. Комментарии должны говорить то, что не может сказать сам код.
+
+<details> 
+  <summary><b>Пример .java<b></summary>
 
 ```
 i++; // Увеличение переменной i
@@ -71,7 +78,7 @@ i++; // Увеличение переменной i
 public SellResponse beginSellItem(SellRequest sellRequest)
  throws ManagedComponentException
 ```
-Комментарии должны говорить то, что не может сказать сам код.
+</details>
 </details>
 
 ---
@@ -92,12 +99,20 @@ A comment worth writing is worth writing well. If you are going to write a comme
 
 ## [C5]: Commented-Out Code
 
-It makes me crazy to see stretches of code that are commented out. Who knows how old it is? Who knows whether or not it’s meaningful? Yet no one will delete it because everyone assumes someone else needs it or has plans for it. That code sits there and rots, getting less and less relevant with every passing day. It calls functions that no longer exist. It uses variables whose names have changed. It follows conventions that are long obsolete. It ollutes the modules that contain it and distracts the people who try to read it. Commented-out code is an abomination. When you see commented-out code, delete it! Don’t worry, the source code control system still remembers it. If anyone really needs it, he or she can go back and check out a previous version. Don’t suffer commented-out code to survive.
+It makes me crazy to see stretches of code that are commented out. Who knows how old it is? Who knows whether or not it’s meaningful? Yet no one will delete it because everyone assumes someone else needs it or has plans for it.
+
+That code sits there and rots, getting less and less relevant with every passing day. It calls functions that no longer exist. It uses variables whose names have changed. It follows conventions that are long obsolete. It pollutes the modules that contain it and distracts the people who try to read it. Commented-out code is an _abomination_!
+
+When you see commented-out code, _delete it_! Don’t worry, the source code control system still remembers it. If anyone really needs it, he or she can go back and check out a previous version. Don’t suffer commented-out code to survive.
 
 <br>
 <details> 
   <summary><b>[C5]: Закомментированный код<b></summary>
 <hr>
 
-Фрагменты закомментированного кода выводят меня из себя. Кто знает, когда был написан этот код? Кто знает, есть от него какая-нибудь польза или нет? Однако никто не удаляет закомментированный код — все считают, что он понадобится кому-то другому. Этот код только попусту занимает место, «загнивая» и утрачивая актуальность с каждым днем. В нем вызываются несуществующие функции. В нем используются переменные, имена которых давно изменились. В нем соблюдаются устаревшие конвенции. Он загрязняет модуль, в котором он содержится, и отвлекает людей, которые пытаются его читать. Закомментированный код отвратителен! Увидев закомментированный код, удалите его! Не беспокойтесь, система управления исходным кодом его не забудет. Если кому-то этот код действительно понадобится, то он сможет вернуться к предыдущей версии. Не позволяйте закомментированному коду портить вам жизнь.
+Фрагменты закомментированного кода выводят меня из себя. Кто знает, когда был написан этот код? Кто знает, есть от него какая-нибудь польза или нет? Однако никто не удаляет закомментированный код — все считают, что он понадобится кому-то другому. 
+
+Этот код только попусту занимает место, «загнивая» и утрачивая актуальность с каждым днем. В нем вызываются несуществующие функции. В нем используются переменные, имена которых давно изменились. В нем соблюдаются устаревшие конвенции. Он загрязняет модуль, в котором он содержится, и отвлекает людей, которые пытаются его читать. Закомментированный код _отвратителен_!
+
+Увидев закомментированный код, _удалите его_! Не беспокойтесь, система управления исходным кодом его не забудет. Если кому-то этот код действительно понадобится, то он сможет вернуться к предыдущей версии. Не позволяйте закомментированному коду портить вам жизнь.
 </details>
