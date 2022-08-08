@@ -1146,7 +1146,7 @@ if(nextLevel < tags.length)
 ## [G34]: Functions Should Descend Only One Level of Abstraction
 The statements within a function should all be written at the same level of abstraction, which should be one level below the operation described by the name of the function. This may be the hardest of these heuristics to interpret and follow. Though the idea is plain enough, humans are just far too good at seamlessly mixing levels of abstraction. Consider, for example, the following code taken from FitNesse:
 
-```
+``java
 public String render() throws Exception
 {
 StringBuffer html = new StringBuffer("<hr");
@@ -1156,13 +1156,13 @@ html.append(">");
 return html.toString();
 }
 ```
-A moment’s study and you can see what’s going on. This function constructs the HTML tag that draws a horizontal rule across the page. The height of that rule is specified in the size variable. 
+A moment’s study and you can see what’s going on. This function constructs the HTML tag that draws a horizontal rule across the page. The height of that rule is specified in the **size** variable. 
 
-Now look again. This method is mixing at least two levels of abstraction. The first is the notion that a horizontal rule has a size. The second is the syntax of the HR tag itself. This code comes from the HruleWidget module in FitNesse. This module detects a row of four or more dashes and converts it into the appropriate HR tag. The more dashes, the larger the size.
+Now look again. This method is mixing at least two levels of abstraction. The first is the notion that a horizontal rule has a size. The second is the syntax of the **HR** tag itself. This code comes from the **HruleWidget** module in FitNesse. This module detects a row of four or more dashes and converts it into the appropriate HR tag. The more dashes, the larger the size.
 
 I refactored this bit of code as follows. Note that I changed the name of the size field to reflect its true purpose. It held the number of extra dashes.
 
-```
+```java
 public String render() throws Exception
 {
 HtmlTag hr = new HtmlTag("hr");
@@ -1176,16 +1176,13 @@ int hrSize = height + 1;
 return String.format("%d", hrSize);
 }
 ```
-This change separates the two levels of abstraction nicely. The render function simply constructs an HR tag, without having to know anything about the HTML syntax of that tag. The HtmlTag module takes care of all the nasty syntax issues. 
+This change separates the two levels of abstraction nicely. The **render** function simply constructs an HR tag, without having to know anything about the HTML syntax of that tag. The **HtmlTag** module takes care of all the nasty syntax issues. 
 
-Indeed, by making this change I caught a subtle error. The original code did not put the closing slash on the HR tag, as the XHTML standard would have it. (In other words, it emitted 
-```
-<hr> instead of <hr/>
-```
-.) The HtmlTag module had been changed to conform to XHTML long ago.
+Indeed, by making this change I caught a subtle error. The original code did not put the closing slash on the HR tag, as the XHTML standard would have it. (In other words, it emitted "**<hr>**" instead of "**<hr/>**".) The **HtmlTag** module had been changed to conform to
+XHTML long ago.
 
-Separating levels of abstraction is one of the most important functions of refactoring, and it’s one of the hardest to do well. As an example, look at the code below. This was my first attempt at separating the abstraction levels in the HruleWidget.render method.
-```
+Separating levels of abstraction is one of the most important functions of refactoring, and it’s one of the hardest to do well. As an example, look at the code below. This was my first attempt at separating the abstraction levels in the **HruleWidget.render method**.
+```java
 public String render() throws Exception
 {
 HtmlTag hr = new HtmlTag("hr");
@@ -1195,13 +1192,14 @@ hr.addAttribute("size", ""+(size+1));
 return hr.html();
 }
 ```
-My goal, at this point, was to create the necessary separation and get the tests to pass. I accomplished that goal easily, but the result was a function that still had mixed levels of abstraction. In this case the mixed levels were the construction of the HR tag and the interpretation and formatting of the size variable. This points out that when you break a function along lines of abstraction, you often uncover new lines of abstraction that were
+My goal, at this point, was to create the necessary separation and get the tests to pass. I accomplished that goal easily, but the result was a function that _still_ had mixed levels of abstraction. In this case the mixed levels were the construction of the HR tag and the interpretation and formatting of the **size** variable. This points out that when you break a function along lines of abstraction, you often uncover new lines of abstraction that were
 obscured by the previous structure. 
 
 <details> 
   <summary><b>[G34]: Функции должны быть написаны на одном уровне абстракции<b></summary>
+
 Все команды функции должны быть сформулированы на одном уровне абстракции, который расположен одним уровнем ниже операции, описываемой именем функции. Возможно, это эвристическое правило сложнее всего правильно интерпретировать и соблюдать. Идея достаточно тривиальна, но люди слишком хорошо справляются со смешением разных уровней абстракции. Для примера возьмем следующий код из FitNesse:
-```
+```java
 public String render() throws Exception
 {
  StringBuffer html = new StringBuffer("<hr");
@@ -1211,11 +1209,12 @@ public String render() throws Exception
  return html.toString();
 }
 ```
-Разобраться в происходящем несложно. Функция конструирует тег HTML, который рисует на странице горизонтальную линию. Толщина линии задается переменной size.
-А теперь взгляните еще раз. В этом методе смешиваются минимум два уровня абстракции. Первый уровень — наличие толщины у горизонтальной линии. Второй уровень — синтаксис тега HR. Код позаимствован из модуля HruleWidget проекта FitNesse. Модуль распознает строку из четырех и более дефисов и преобразует ее в соответствующий тег HR. Чем больше дефисов, тем больше толщина.
+Разобраться в происходящем несложно. Функция конструирует тег HTML, который рисует на странице горизонтальную линию. Толщина линии задается переменной **size**.
+
+А теперь взгляните еще раз. В этом методе смешиваются минимум два уровня абстракции. Первый уровень — наличие толщины у горизонтальной линии. Второй уровень — синтаксис тега HR. Код позаимствован из модуля **HruleWidget** проекта FitNesse. Модуль распознает строку из четырех и более дефисов и преобразует ее в соответствующий тег HR. Чем больше дефисов, тем больше толщина.
 
 Я переработал этот фрагмент кода так, как показано ниже. Обратите внимание: имя поля size изменено в соответствии с его истинным назначением (в нем хранится количество дополнительных дефисов).
-```
+```java
 public String render() throws Exception
 {
  HtmlTag hr = new HtmlTag("hr");
@@ -1229,14 +1228,13 @@ private String hrSize(int height)
  return String.format("%d", hrSize);
 }
 ```
-Изменение разделяет два уровня абстракции. Функция render просто конструирует тег HR, ничего не зная о синтаксисе HTML этого тега. Модуль HtmlTag берет
-на себя все хлопоты с синтаксисом.
+Изменение разделяет два уровня абстракции. Функция render просто конструирует тег HR, ничего не зная о синтаксисе HTML этого тега. Модуль **HtmlTag** берет на себя все хлопоты с синтаксисом.
 
-Более того, при внесении этого изменения я обнаружил неприметную ошибку. Исходный код не закрывал тег HR косой чертой, как того требует стандарт XHTML (иначе говоря, он выдавал <hr> вместо <hr/>), хотя модуль HtmlTag был давно приведен в соответствие со стандартом XHTML.
+Более того, при внесении этого изменения я обнаружил неприметную ошибку. Исходный код не закрывал тег HR косой чертой, как того требует стандарт XHTML (иначе говоря, он выдавал "**<hr>**" вместо "<**hr/**>"), хотя модуль **HtmlTag** был давно приведен в соответствие со стандартом XHTML.
 
-Разделение уровней абстракции — одна из самых важных и одновременно самых сложных в реализации функций рефакторинга. В качестве примера возьмем следующий код — мою первую попытку разделения уровней абстракции в методе HruleWidget.render.
+Разделение уровней абстракции — одна из самых важных и одновременно самых сложных в реализации функций рефакторинга. В качестве примера возьмем следующий код — мою первую попытку разделения уровней абстракции в методе **HruleWidget.render**.
 
-```
+```java
 public String render() throws Exception
 {
  HtmlTag hr = new HtmlTag("hr");
@@ -1246,13 +1244,13 @@ public String render() throws Exception
  return hr.html();
 }
 ```
-На этой стадии я стремился к тому, чтобы создать необходимое разделение, и обеспечить прохождение тестов. Мне удалось легко добиться этой цели, но в созданной функции по-прежнему смешивались разные уровни абстракции — на этот раз конструирование тега HR и интерпретация/форматирование переменной size. Таким образом, при разбиении функции по уровням абстракции иногда обнаруживаются новые уровни, скрытые прежней структурой.
+На этой стадии я стремился к тому, чтобы создать необходимое разделение, и обеспечить прохождение тестов. Мне удалось легко добиться этой цели, но в созданной функции по-прежнему смешивались разные уровни абстракции — на этот раз конструирование тега HR и интерпретация/форматирование переменной **size**. Таким образом, при разбиении функции по уровням абстракции иногда обнаруживаются новые уровни, скрытые прежней структурой.
 </details>
 
 ## [G35]: Keep Configurable Data at High Levels
 If you have a constant such as a default or configuration value that is known and expected at a high level of abstraction, do not bury it in a low-level function. Expose it as an argument to that low-level function called from the high-level function. Consider the following code from FitNesse: 
 
-```
+```java
 public static void main(String[] args) throws Exception
 {
  Arguments arguments = parseCommandLine(args);
@@ -1267,8 +1265,10 @@ public class Arguments
  ...
 }
 ```
+
 The command-line arguments are parsed in the very first executable line of FitNesse. The default values of those arguments are specified at the top of the Argument class. You don’t have to go looking in low levels of the system for statements like this one:
-```
+
+```java
 if (arguments.port == 0) // use 80 by default
 ```
 
@@ -1276,8 +1276,10 @@ The configuration constants reside at a very high level and are easy to change. 
 
 <details> 
   <summary><b>[G35]: Храните конфигурационные данные на высоких уровнях<b></summary>
+
 Если в программе имеется константа, определяющая значение по умолчанию или параметр конфигурации, и эта константа известна на высоких уровнях абстракции, — не прячьте ее в низкоуровневой функции. Передайте ее в аргументе низкоуровневой функции, вызываемой из функции высокого уровня. Рассмотрим пример из FitNesse.
-```
+
+```java
 public static void main(String[] args) throws Exception
  {
  Arguments arguments = parseCommandLine(args);
@@ -1292,37 +1294,40 @@ public class Arguments
  ...
 }
 ```
+
 Аргументы командной строки разбираются в самой первой исполняемой строке FitNesse. Значения аргументов по умолчанию задаются в начале класса Argument. Читателю не приходится спускаться на нижние уровни системы за командами следующего вида:   
 ```
 if (arguments.port == 0) // 80 по умолчанию
-```
+
+```java
 Конфигурационные константы находятся на очень высоком уровне. Если потребуется, их можно легко изменить. Их значения передаются на более низкие уровни иерархии другим компонентам приложения. Значения этих констант не принадлежат нижним уровням приложения.
+
 </details>
 
 ## [G36]: Avoid Transitive Navigation
-In general we don’t want a single module to know much about its collaborators. More specifically, if A collaborates with B, and B collaborates with C, we don’t want modules that use A to know about C. (For example, we don’t want a.getB().getC().doSomething();.)
+In general we don’t want a single module to know much about its collaborators. More specifically, if A collaborates with B, and B collaborates with C, we don’t want modules that use A to know about C. (For example, we don’t want **a.getB().getC().doSomething();**).
 
 This is sometimes called the Law of Demeter. The Pragmatic Programmers call it “Writing Shy Code.”12 In either case it comes down to making sure that modules know only about their immediate collaborators and do not know the navigation map of the whole system.
 
-If many modules used some form of the statement a.getB().getC(), then it would be difficult to change the design and architecture to interpose a Q between B and C. You’d have to find every instance of a.getB().getC() and convert it to a.getB().getQ().getC(). This is how architectures become rigid. Too many modules know too much about the architecture.
+If many modules used some form of the statement **a.getB().getC()**, then it would be difficult to change the design and architecture to interpose a Q between B and C. You’d have to find every instance of **a.getB().getC()** and convert it to **a.getB().getQ().getC()**. This is how architectures become rigid. Too many modules know too much about the architecture.
 
 Rather we want our immediate collaborators to offer all the services we need. We should not have to roam through the object graph of the system, hunting for the method we want to call. Rather we should simply be able to say:
 
-```
+```java
 myCollaborator.doSomething().
 ```
 
 <details> 
   <summary><b>[G36]: Избегайте транзитивных обращений<b></summary>
-В общем случае модуль не должен обладать слишком полной информацией о тех компонентах, с которыми он взаимодействует. Точнее, если A взаимодействует с B, а B взаимодействует с C, то модули, использующие A, не должны знать о C (то есть нежелательны конструкции вида a.getB().getC().doSomething();). Иногда это называется «законом Деметры». Прагматичные программисты используют термин «умеренный код» [PRAG, с. 138].
+
+В общем случае модуль не должен обладать слишком полной информацией о тех компонентах, с которыми он взаимодействует. Точнее, если A взаимодействует с B, а B взаимодействует с C, то модули, использующие A, не должны знать о C (то есть нежелательны конструкции вида **a.getB().getC().doSomething();**). Иногда это называется «законом Деметры». Прагматичные программисты используют термин «умеренный код» [PRAG, с. 138].
 
 В любом случае все сводится к тому, что модули должны обладать информацией только о тех модулях, с которыми они непосредственно взаимодействуют, а не располагать навигационной картой всей системы.   
 
-Если в нескольких модулях используется та или иная форма команды a.getB(). getC(), то в дальнейшем вам будет трудно изменить архитектуру системы, вставив
-между B и C промежуточный компонент Q. Придется найти каждое вхождение a.getB().getC() и преобразовать его в a.getB().getQ().getC(). Так образуются жесткие, закостеневшие архитектуры. Слишком многие модули располагают слишком подробной информацией о системе.
+Если в нескольких модулях используется та или иная форма команды **a.getB(). getC()**, то в дальнейшем вам будет трудно изменить архитектуру системы, вставив между B и C промежуточный компонент Q. Придется найти каждое вхождение **a.getB().getC()** и преобразовать его в **a.getB().getQ().getC()**. Так образуются жесткие, закостеневшие архитектуры. Слишком многие модули располагают слишком подробной информацией о системе.
 
 Весь необходимый сервис должен предоставляться компонентами, с которыми напрямую взаимодействует модуль. Не заставляйте пользователя странствовать по графу объектов системы в поисках нужного метода. Проблема должна решаться простыми вызовами вида
-```
+```java
 myCollaborator.doSomething()
 ```
 </details>
