@@ -689,23 +689,65 @@ public class HourlyReporter {
 ```
 </details>
 
-This code has a logical dependency that has not been physicalized. Can you spot it? It is the constant **PAGE_SIZE**. Why should the **HourlyReporter** know the size of the page? Page size should be the responsibility of the **HourlyReportFormatter**.
+This code has a logical dependency that has not been physicalized. It is the constant **PAGE_SIZE**. Why should the **HourlyReporter** know the size of the page? Page size should be the responsibility of the **HourlyReportFormatter**.
 
-The fact that PAGE_SIZE is declared in HourlyReporter represents a misplaced responsibility [G17] that causes HourlyReporter to assume that it knows what the page size ought to be. Such an assumption is a logical dependency. HourlyReporter depends on the fact that HourlyReportFormatter can deal with page sizes of 55. If some implementation of HourlyReportFormatter could not deal with such sizes, then there would be an error.
+The fact that PAGE_SIZE is declared in **HourlyReporter** represents a misplaced responsibility [G17] that causes HourlyReporter to assume that it knows what the page size ought to be. Such an assumption is a logical dependency. **HourlyReporter** depends on the fact that **HourlyReportFormatter** can deal with page sizes of 55. If some implementation of **HourlyReportFormatter** could not deal with such sizes, then there would be an error.
 
-We can physicalize this dependency by creating a new method in HourlyReportFormatter named getMaxPageSize(). HourlyReporter will then call that function rather than using the PAGE_SIZE constant.
+We can physicalize this dependency by creating a new method in **HourlyReportFormatter** named **getMaxPageSize()**. **HourlyReporter** will then call that function rather than using the **PAGE_SIZE** constant.
 
 <details> 
   <summary><b>[G22]: Преобразование логических зависимостей в физические<b></summary>
+
    Если один модуль зависит от другого, зависимость должна быть не только логической, но и физической. Зависимый модуль не должен делать никаких редположений (иначе говоря, создавать логические зависимости) относительно того модуля, от которого он зависит. Вместо этого он должен явно запросить у этого модуля всю необходимую информацию.
 
-Допустим, вы пишете функцию, которая выводит текстовый отчет об отработанном времени. Класс с именем HourlyReporter собирает все данные в удобной форме и передает их классу HourlyReportFormatter для вывода (листинг 17.1).
+Допустим, вы пишете функцию, которая выводит текстовый отчет об отработанном времени. Класс с именем **HourlyReporter** собирает все данные в удобной форме и передает их классу **HourlyReportFormatter** для вывода.
 
-У этого кода имеется логическая зависимость, лишенная физического воплощения. Удастся ли вам найти ее? Речь идет о константе PAGE_SIZE. Почему класс HourlyReporter должен знать размер страницы? За размер страницы должен отвечать класс HourlyReportFormatter.
+<details> 
+  <summary><b>HourlyReporter.java<b></summary>
 
-Факт объявления PAGE_SIZE в HourlyReporter указывает на неверное размещение [G17]. Разработчик полагает, что классу HourlyReporter необходимо знать размер страницы. Такое предположение является логической зависимостью. Работа HourlyReporter зависит от того факта, что HourlyReportFormatter поддерживает размер страницы до 55. Если какая-то реализация HourlyReportFormatter не сможет работать с такими страницами, произойдет ошибка.
+```java
+public class HourlyReporter {
+ private HourlyReportFormatter formatter;
+ private List<LineItem> page;
+ private final int PAGE_SIZE = 55;
+ public HourlyReporter(HourlyReportFormatter formatter) {
+ this.formatter = formatter;
+ page = new ArrayList<LineItem>();
+ }
+ public void generateReport(List<HourlyEmployee> employees) {
+ for (HourlyEmployee e : employees) {
+ addLineItemToPage(e);
+ if (page.size() == PAGE_SIZE)
+ printAndClearItemList();
+ }
+ if (page.size() > 0)
+ printAndClearItemList();
+ }
+ private void printAndClearItemList() {
+ formatter.format(page);
+ page.clear();
+ }
+ private void addLineItemToPage(HourlyEmployee e) {
+ LineItem item = new LineItem();
+ item.name = e.getName();
+ item.hours = e.getTenthsWorked() / 10;
+ item.tenths = e.getTenthsWorked() % 10;
+ page.add(item);
+ }
+ public class LineItem {
+ public String name;
+ public int hours;
+ public int tenths;
+ }
+}
+```
+</details>
 
-Чтобы создать физическое представление этой зависимости, мы можем включить в HourlyReportFormatter новый метод с именем getMaxPageSize(). В дальнейшем HourlyReporter вызывает эту функцию вместо того, чтобы использовать константу PAGE_SIZE.
+У этого кода имеется логическая зависимость, лишенная физического воплощения. Речь идет о константе **PAGE_SIZE**. Почему класс **HourlyReporter** должен знать размер страницы? За размер страницы должен отвечать класс **HourlyReportFormatter**.
+
+Факт объявления **PAGE_SIZE** в **HourlyReporter** указывает на неверное размещение [G17]. Разработчик полагает, что классу **HourlyReporter** необходимо знать размер страницы. Такое предположение является логической зависимостью. Работа **HourlyReporter** зависит от того факта, что **HourlyReportFormatter** поддерживает размер страницы до 55. Если какая-то реализация **HourlyReportFormatter** не сможет работать с такими страницами, произойдет ошибка.
+
+Чтобы создать физическое представление этой зависимости, мы можем включить в **HourlyReportFormatter** новый метод с именем **getMaxPageSize()**. В дальнейшем **HourlyReporter** вызывает эту функцию вместо того, чтобы использовать константу **PAGE_SIZE**.
 </details>
 
 ## [G23]: Prefer Polymorphism to If/Else or Switch/Case
@@ -716,17 +758,18 @@ First, most people use switch statements because it’s the obvious brute force 
 
 Second, the cases where functions are more volatile than types are relatively rare. So every switch statement should be suspect.
 
-I use the following “ONE SWITCH” rule: There may be no more than one switch statement for a given type of selection. The cases in that switch statement must create polymorphic objects that take the place of other such switch statements in the rest of the system.
+I use the following “ONE SWITCH” rule: _There may be no more than one switch statement for a given type of selection. The cases in that switch statement must create polymorphic objects that take the place of other such switch statements in the rest of the system._
 
 <details> 
   <summary><b>[G23]: Используйте полиморфизм вместо if/Else или switch/Case<b></summary>
-   Эта рекомендация может показаться странной, если вспомнить главу 6. Ведь в этой главе говорилось, что в тех частях системы, в которые с большей вероятностью будут добавляться новые функции, а не новые типы, команды switch вполне уместны.
 
-Во-первых, команды switch чаще всего используются только потому, что они представляют очевидное решение методом «грубой силы», а не самое уместное решение для конкретной ситуации. Таким образом, это эвристическое правило напоминает нам о том, что до применения switch следует рассмотреть возможность применения полиморфизма.
+   Эта рекомендация может показаться странной, если вспомнить главу 6. Ведь в этой главе говорилось, что в тех частях системы, в которые с большей вероятностью будут добавляться новые функции, а не новые типы, команды **switch** вполне уместны.
+
+Во-первых, команды **switch** чаще всего используются только потому, что они представляют очевидное решение методом «грубой силы», а не самое уместное решение для конкретной ситуации. Таким образом, это эвристическое правило напоминает нам о том, что до применения **switch** следует рассмотреть возможность применения полиморфизма.
 
 Во-вторых, ситуации, в которых состав функций менее стабилен, чем состав типов, встречаются относительно редко. Следовательно, к каждой конструкции switch следует относиться с подозрением.
 
-Я использую правило «ОДНОЙ КОМАНДЫ SWITCH»: для каждого типа выбора программа не должна содержать более одной команды switch. Множественные конструкции switch следует заменять полиморфными объектами.
+Я использую правило «ОДНОЙ КОМАНДЫ SWITCH»: _для каждого типа выбора программа не должна содержать более одной команды switch. Множественные конструкции switch следует заменять полиморфными объектами._
 </details>
 
 ## [G24]: Follow Standard Conventions
@@ -734,41 +777,39 @@ Every team should follow a coding standard based on common industry norms. This 
 
 Everyone on the team should follow these conventions. This means that each team member must be mature enough to realize that it doesn’t matter a whit where you put your braces so long as you all agree on where to put them.
 
-If you would like to know what conventions I follow, you’ll see them in the refactored code in Listing B-7 on page 394, through Listing B-14.
-
 <details> 
   <summary><b>[G24]: Соблюдайте стандартные конвенции<b></summary>
+
    Все рабочие группы должны соблюдать единые стандарты кодирования, основанные на отраслевых нормах. Стандарт кодирования определяет, где объявляются переменные экземпляров; как присваиваются имена классов, методов и переменных; где размещаются фигурные скобки и т. д. Документ с явным описанием этих правил не нужен — сам код служит примером оформления.
 
 Правила должны соблюдаться всеми участниками группы. Это означает, что каждый участник группы должен быть достаточно разумным, чтобы понимать: неважно, как именно размещаются фигурные скобки, если только все согласились размещать их одинаковым образом.
-
-Если вам захочется узнать, какие конвенции оформления использую я, обратитесь к переработанному коду в листингах Б.7 (с. 442) — Б.14.
 </details>
 
 ## [G25]: Replace Magic Numbers with Named Constants
 This is probably one of the oldest rules in software development. I remember reading it in the late sixties in introductory COBOL, FORTRAN, and PL/1 manuals. In general it is a bad idea to have raw numbers in your code. You should hide them behind well-named constants. 
 
-For example, the number 86,400 should be hidden behind the constant SECONDS_PER_DAY. If you are printing 55 lines per page, then the constant 55 should be hidden behind the constant LINES_PER_PAGE.
+For example, the number 86,400 should be hidden behind the constant **SECONDS_PER_DAY**. If you are printing 55 lines per page, then the constant 55 should be hidden behind the constant **LINES_PER_PAGE**.
 
 Some constants are so easy to recognize that they don’t always need a named constant to hide behind so long as they are used in conjunction with very self-explanatory code. For example:
-```
+
+```java
 double milesWalked = feetWalked/5280.0;
 int dailyPay = hourlyRate * 8;
 double circumference = radius * Math.PI * 2;
 ```
-Do we really need the constants FEET_PER_MILE, WORK_HOURS_PER_DAY, and TWO in the above examples? Clearly, the last case is absurd. There are some formulae in which constants are simply better written as raw numbers. You might quibble about the WORK_HOURS_PER_DAY case because the laws or conventions might change. On the other hand, that formula reads so nicely with the 8 in it that I would be reluctant to add 17 extra characters to the readers’ burden. And in the FEET_PER_MILE case, the number 5280 is so very well known and so unique a constant that readers would recognize it even if it stood
+Do we really need the constants **FEET_PER_MILE**, **WORK_HOURS_PER_DAY**, and **TWO** in the above examples? Clearly, the last case is absurd. There are some formulae in which constants are simply better written as raw numbers. You might quibble about the WORK_HOURS_PER_DAY case because the laws or conventions might change. On the other hand, that formula reads so nicely with the 8 in it that I would be reluctant to add 17 extra characters to the readers’ burden. And in the **FEET_PER_MILE** case, the number 5280 is so very well known and so unique a constant that readers would recognize it even if it stood
 alone on a page with no context surrounding it. 
 
-Constants like 3.141592653589793 are also very well known and easily recognizable. However, the chance for error is too great to leave them raw. Every time someone sees 3.1415927535890793, they know that it is p, and so they fail to scrutinize it. (Did you catch the single-digit error?) We also don’t want people using 3.14, 3.14159, 3.142, and so forth. Therefore, it is a good thing that Math.PI has already been defined for us.
+Constants like 3.141592653589793 are also very well known and easily recognizable. However, the chance for error is too great to leave them raw. Every time someone sees 3.1415927535890793, they know that it is ***p***, and so they fail to scrutinize it. We also don’t want people using 3.14, 3.14159, 3.142, and so forth. Therefore, it is a good thing that **Math.PI** has already been defined for us.
 
 The term “Magic Number” does not apply only to numbers. It applies to any token that has a value that is not self-describing. For example:
-```
+```java
 assertEquals(7777, Employee.find(“John Doe”).employeeNumber());
 ```
-There are two magic numbers in this assertion. The first is obviously 7777, though what it might mean is not obvious. The second magic number is "John Doe," and again the intent is not clear.
+There are two magic numbers in this assertion. The first is obviously 7777, though what it might mean is not obvious. The second magic number is "**John Doe**" and again the intent is not clear.
 
-It turns out that "John Doe" is the name of employee #7777 in a well-known test database created by our team. Everyone in the team knows that when you connect to this database, it will have several employees already cooked into it with well-known values and attributes. It also turns out that "John Doe" represents the sole hourly employee in that test database. So this test should really read:
-```
+It turns out that "**John Doe**" is the name of employee #7777 in a well-known test database created by our team. Everyone in the team knows that when you connect to this database, it will have several employees already cooked into it with well-known values and attributes. It also turns out that "**John Doe**" represents the sole hourly employee in that test database. So this test should really read:
+```java
 assertEquals(
  HOURLY_EMPLOYEE_ID,
  Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
@@ -776,32 +817,33 @@ assertEquals(
 
 <details> 
   <summary><b>[G25]: Заменяйте «волшебные числа» именованными константами<b></summary>
+
    Вероятно, это одно из самых древних правил разработки. Помню, оно встречалось мне еще в 60-х годах, в учебниках COBOL, FORTRAN и PL/1 для начинающих. В общем случае присутствие «сырых» чисел в коде нежелательно. Числа следует скрыть в константах с содержательными именами.
 
-Например, число 86,400 следует скрыть в константе SECONDS_PER_DAY. Если в странице отчета выводится 55 строк, число 55 следует скрыть в константе LINES_PER_ PAGE.
+Например, число 86,400 следует скрыть в константе **SECONDS_PER_DAY**. Если в странице отчета выводится 55 строк, число 55 следует скрыть в константе **LINES_PER_ PAGE**.
 
 Некоторые числа так легко узнаются, что их не обязательно скрывать за именованными константами — при условии, что они используются в сочетании с предельно ясным кодом.
 
 Пример:
-```
+```java
 double milesWalked = feetWalked/5280.0;
 int dailyPay = hourlyRate * 8;
 double circumference = radius * Math.PI * 2;
 ```
-Нужны ли константы FEET_PER_MILE, WORK_HOURS_PER_DAY и TWO в этих примерах? Разумеется, последний случай выглядит особенно абсурдно. В некоторых формулах константы попросту лучше воспринимаются в числовой записи. По поводу WORK_HOURS_PER_DAY можно спорить, потому что законы и нормативы могут изменяться. С другой стороны, формула с числом 8 читается настолько удобно, что мне просто не хочется нагружать читателя кода лишними 17 символами. А число 5280 — количество футов в миле — настолько хорошо известно и уникально, что читатель сразу узнает его, даже если оно будет располагаться вне какого-либо контекста.
+Нужны ли константы **FEET_PER_MILE**, **WORK_HOURS_PER_DAY** и **TWO** в этих примерах? Разумеется, последний случай выглядит особенно абсурдно. В некоторых формулах константы попросту лучше воспринимаются в числовой записи. По поводу WORK_HOURS_PER_DAY можно спорить, потому что законы и нормативы могут изменяться. С другой стороны, формула с числом 8 читается настолько удобно, что мне просто не хочется нагружать читателя кода лишними 17 символами. А число 5280 — количество футов в миле — настолько хорошо известно и уникально, что читатель сразу узнает его, даже если оно будет располагаться вне какого-либо контекста.
 
-Такие константы, как 3.141592653589793, тоже хорошо известны и легко узнаваемы. Однако вероятность ошибки слишком велика, чтобы оставлять их в числовой форме. Встречая значение 3.1415927535890793, вы сразу догадываетесь, что перед вами число π, и не проверяете его (а вы заметили ошибку в одной цифре?). Также мы не хотим, чтобы в программах использовались сокращения 3.14, 3.14159, 3.142 и т. д. К счастью, значение Math.PI уже определено за нас.
+Такие константы, как 3.141592653589793, тоже хорошо известны и легко узнаваемы. Однако вероятность ошибки слишком велика, чтобы оставлять их в числовой форме. Встречая значение 3.1415927535890793, вы сразу догадываетесь, что перед вами число ***π***, и не проверяете его. Также мы не хотим, чтобы в программах использовались сокращения 3.14, 3.14159, 3.142 и т. д. К счастью, значение **Math.PI** уже определено за нас.
 
 Термин «волшебное число» относится не только к числам. Он распространяется на все лексемы, значения которых не являются самодокументирующими.
 
 Пример:
-```
+```java
 assertEquals(7777, Employee.find("John Doe").employeeNumber());
 ```
-В этом проверочном условии задействованы два «волшебных числа». Очевидно, первое — 7777, хотя его смысл далеко не так очевиден. Второе «волшебное число» — строка "John Doe". Ее смысл тоже выглядит весьма загадочно.
+В этом проверочном условии задействованы два «волшебных числа». Очевидно, первое — 7777, хотя его смысл далеко не так очевиден. Второе «волшебное число» — строка "**John Doe**". Ее смысл тоже выглядит весьма загадочно.
 
-Оказывается, "John Doe" — имя работника с табельным номером 7777 в тестовой базе данных, созданной нашей группой. Все участники группы знают, как подключаться к этой базе данных. В базе уже хранятся тестовые записи с заранее известными значениями и атрибутами. Также выясняется, что "John Doe" — единственный работник с почасовой оплатой в тестовой базе данных. Следовательно, эта проверка должна выглядеть так:
-```
+Оказывается, "**John Doe**" — имя работника с табельным номером 7777 в тестовой базе данных, созданной нашей группой. Все участники группы знают, как подключаться к этой базе данных. В базе уже хранятся тестовые записи с заранее известными значениями и атрибутами. Также выясняется, что "**John Doe**" — единственный работник с почасовой оплатой в тестовой базе данных. Следовательно, эта проверка должна выглядеть так:
+```java
 assertEquals(
  HOURLY_EMPLOYEE_ID,
  Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
@@ -809,47 +851,49 @@ assertEquals(
 </details>
 
 ## [G26]: Be Precise
-Expecting the first match to be the only match to a query is probably naive. Using floating point numbers to represent currency is almost criminal. Avoiding locks and/or transaction management because you don’t think concurrent update is likely is lazy at best. Declaring a variable to be an ArrayList when a List will due is overly constraining. Making all variables protected by default is not constraining enough.
+Expecting the first match to be the _only_ match to a query is probably naive. Using floating point numbers to represent currency is almost criminal. Avoiding locks and/or transaction management because you don’t think concurrent update is likely is lazy at best. Declaring a variable to be an **ArrayList** when a **List** will due is overly constraining. Making all variables **protected** by default is not constraining enough.
 
-When you make a decision in your code, make sure you make it precisely. Know why you have made it and how you will deal with any exceptions. Don’t be lazy about the precision of your decisions. If you decide to call a function that might return null, make sure you check for null. If you query for what you think is the only record in the database,make sure your code checks to be sure there aren’t others. If you need to deal with currency, use integers11 and deal with rounding appropriately. If there is the possibility of concurrent update, make sure you implement some kind of locking mechanism.
+When you make a decision in your code, make sure you make it _precisely_. Know why you have made it and how you will deal with any exceptions. Don’t be lazy about the precision of your decisions. If you decide to call a function that might return **null**, make sure you check for **null**. If you query for what you think is the only record in the database, make sure your code checks to be sure there aren’t others. If you need to deal with currency, use integers11 and deal with rounding appropriately. If there is the possibility of concurrent update, make sure you implement some kind of locking mechanism.
 
 Ambiguities and imprecision in code are either a result of disagreements or laziness. In either case they should be eliminated. 
 
 <details> 
   <summary><b>[G26]: Будьте точны<b></summary>
-   Наивно ожидать, что первая запись, возвращаемая по запросу, является единственной. Использовать числа c плавающей точкой для представления денежных сумм — почти преступление. Отсутствие блокировок и/или управления транзакциями только потому, что вы думаете, что одновременное обновление маловероятно — в лучшем случае халатность. Объявление переменной с типом ArrayList там, где более уместен тип List — чрезмерное ограничение. Объявление всех переменных защищенными по умолчанию — недостаточное ограничение.
 
-Принимая решение в своем коде, убедитесь в том, что вы действуете предельно точно и аккуратно. Знайте, почему принимается решение, и как вы собираетесь
-поступать с исключениями из правила. Не ленитесь обеспечивать точность своих решений. Если вы решили вызвать функцию, которая может вернуть null — проверьте возвращаемое значение. Если вы запрашиваете из базы данных запись, которая, по вашему мнению, является единственной — проверьте, не вернул ли запрос дополнительные записи. Если вам нужно работать с денежными суммами, используйте целые числа и округляйте результат по действующим правилам. Если в программе существует возможность одновременного объявления, реализуйте ту или иную разновидность блокировки. Неоднозначности и неточности в коде объясняются либо недопониманием, либо ленью. В любом случае от них следует избавиться.
+   Наивно ожидать, что первая запись, возвращаемая по запросу, является единственной. Использовать числа c плавающей точкой для представления денежных сумм — почти преступление. Отсутствие блокировок и/или управления транзакциями только потому, что вы думаете, что одновременное обновление маловероятно — в лучшем случае халатность. Объявление переменной с типом **ArrayList** там, где более уместен тип **List** — чрезмерное ограничение. Объявление всех переменных защищенными по умолчанию — недостаточное ограничение.
+
+Принимая решение в своем коде, убедитесь в том, что вы действуете предельно _точно_ и _аккуратно_. Знайте, почему принимается решение, и как вы собираетесь поступать с исключениями из правила. Не ленитесь обеспечивать точность своих решений. Если вы решили вызвать функцию, которая может вернуть **null** — проверьте **возвращаемое значение**. Если вы запрашиваете из базы данных запись, которая, по вашему мнению, является единственной — проверьте, не вернул ли запрос дополнительные записи. Если вам нужно работать с денежными суммами, используйте целые числа и округляйте результат по действующим правилам. Если в программе существует возможность одновременного объявления, реализуйте ту или иную разновидность блокировки. Неоднозначности и неточности в коде объясняются либо недопониманием, либо ленью. В любом случае от них следует избавиться.
 </details>
 
 ## [G27]: Structure over Convention
 
-Enforce design decisions with structure over convention. Naming conventions are good, but they are inferior to structures that force compliance. For example, switch/cases with nicely named enumerations are inferior to base classes with abstract methods. No one is forced to implement the switch/case statement the same way each time; but the base classes do enforce that concrete classes have all abstract methods implemented. 
+Enforce design decisions with structure over convention. Naming conventions are good, but they are inferior to structures that force compliance. For example, **switch/cases** with nicely named enumerations are inferior to base classes with abstract methods. No one is forced to implement the **switch/case** statement the same way each time; but the base classes do enforce that concrete classes have all abstract methods implemented. 
 
 <details> 
   <summary><b>[G27]: Структура важнее конвенций<b></summary>
-   Воплощайте архитектурные решения на уровне структуры кода; она важнее стандартов и конвенций. Содержательные имена полезны, но структура, заставляющая пользователя соблюдать установленные правила, важнее. Например, конструкции switch/case с хорошо выбранными именами элементов перечисления уступают базовым классам с абстрактными методами. Ничто не вынуждает пользователя применять одинаковую реализацию switch/case во всех случаях; с другой стороны, базовые классы заставляют его реализовать все абстрактные методы в конкретных классах.
+
+   Воплощайте архитектурные решения на уровне структуры кода; она важнее стандартов и конвенций. Содержательные имена полезны, но структура, заставляющая пользователя соблюдать установленные правила, важнее. Например, конструкции **switch/case** с хорошо выбранными именами элементов перечисления уступают базовым классам с абстрактными методами. Ничто не вынуждает пользователя применять одинаковую реализацию **switch/case** во всех случаях; с другой стороны, базовые классы заставляют его реализовать все абстрактные методы в конкретных классах.
 </details>
 
 ## [G28]: Encapsulate Conditionals
-Boolean logic is hard enough to understand without having to see it in the context of an if or while statement. Extract functions that explain the intent of the conditional.
+Boolean logic is hard enough to understand without having to see it in the context of an **if** or **while** statement. Extract functions that explain the intent of the conditional.
 For example:
-```
+```java
 if (shouldBeDeleted(timer))
-```
+```java
 is preferable to
 ```
 if (timer.hasExpired() && !timer.isRecurrent())
 ```
 <details> 
   <summary><b>[G28]: Инкапсулируйте условные конструкции<b></summary>
-   В булевской логике достаточно трудно разобраться и вне контекста команд if или while. Выделите в программе функции, объясняющие намерения условной конструкции. Например, команда 
-```
+
+   В булевской логике достаточно трудно разобраться и вне контекста команд **if** или **while**. Выделите в программе функции, объясняющие намерения условной конструкции. Например, команда 
+```java
 if (shouldBeDeleted(timer))
 ```
 выразительнее команды
-```
+```java
 if (timer.hasExpired() && !timer.isRecurrent())
 ```
 </details>
