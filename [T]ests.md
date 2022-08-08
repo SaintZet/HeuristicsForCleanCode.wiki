@@ -1,3 +1,7 @@
+> “A program that has not been tested is not working.”
+
+― Bjarne Stroustrup
+
 ## [T1]: Insufficient Tests
 How many tests should be in a test suite? Unfortunately, the metric many programmers use is “That seems like enough.” A test suite should test everything that could possibly break. The tests are insufficient so long as there are conditions that have not been explored by the tests or calculations that have not been validated.
 
