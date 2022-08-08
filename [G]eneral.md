@@ -901,31 +901,34 @@ if (timer.hasExpired() && !timer.isRecurrent())
 ## G29: Avoid Negative Conditionals
 Negatives are just a bit harder to understand than positives. So, when possible, conditionals should be expressed as positives. 
 For example:
-```
+```java
 if (buffer.shouldCompact())
 ```
 is preferable to
-```
+```java
 if (!buffer.shouldNotCompact())
 ```
 
 <details> 
   <summary><b>[G29]: Избегайте отрицательных условий<b></summary>
+
    Отрицательные условия немного сложнее для понимания, чем положительные. Таким образом, по возможности старайтесь формулировать положительные условия. Например, запись
-```
+```java
 if (buffer.shouldCompact())
 ```
 предпочтительнее записи
-```
+```java
 if (!buffer.shouldNotCompact())
 ```
 </details>
 
 ## [G30]: Functions Should Do One Thing
-It is often tempting to create functions that have multiple sections that perform a series of operations. Functions of this kind do more than one thing, and should be converted into many smaller functions, each of which does one thing.
+It is often tempting to create functions that have multiple sections that perform a series of operations. Functions of this kind do more than one _thing_, and should be converted into many smaller functions, each of which does one _thing_.
 
-For example:
-```
+<details> 
+  <summary><b>For example:<b></summary>
+
+```java
  public void pay() {
  for (Employee e : employees) {
  if (e.isPayday()) {
@@ -936,7 +939,7 @@ For example:
  }
 ```
 This bit of code does three things. It loops over all the employees, checks to see whether each employee ought to be paid, and then pays the employee. This code would be better written as:
-```
+```java
  public void pay() {
  for (Employee e : employees)
  payIfNecessary(e);
@@ -950,14 +953,18 @@ This bit of code does three things. It loops over all the employees, checks to s
  e.deliverPay(pay);
  }
 ```
-Each of these functions does one thing. (See “Do One Thing” on page 35.)
+Each of these functions does one thing.
+</details>
 
 <details> 
   <summary><b>[G30]: Функции должны выполнять одну операцию<b></summary>
-   Часто возникает искушение разделить свою функцию на несколько секций для выполнения разных операций. Такие функции выполняют несколько операций; их следует преобразовать в группу меньших функций, каждая из которых выполняет только одну операцию.
 
-Пример:
-```
+   Часто возникает искушение разделить свою функцию на несколько секций для выполнения _разных операций_. Такие функции выполняют несколько операций; их следует преобразовать в группу меньших функций, каждая из которых выполняет только одну _операцию_.
+
+<details> 
+  <summary><b>Пример:<b></summary>
+
+```java
 public void pay() {
  for (Employee e : employees) {
  if (e.isPayday()) {
@@ -968,7 +975,8 @@ public void pay() {
 }
 ```
 Эта функция выполняет сразу три операции: она перебирает всех работников; проверяет, начислены ли работнику какие-то выплаты; и наконец, производит оплату. Код лучше записать в следующем виде:
-```
+
+```java
 public void pay() {
  for (Employee e : employees)
  payIfNecessary(e);
@@ -982,13 +990,15 @@ private void calculateAndDeliverPay(Employee e) {
  e.deliverPay(pay);
 }
 ```
-Каждая из этих функций выполняет только одну операцию (см. «Правило одной операции», с. 59).
+Каждая из этих функций выполняет только одну операцию.
+</details>
 
 </details>
 
 ## [G31]: Hidden Temporal Couplings
 Temporal couplings are often necessary, but you should not hide the coupling. Structure the arguments of your functions such that the order in which they should be called is obvious. Consider the following:
-```
+
+```java
 public class MoogDiver {
  Gradient gradient;
  List<Spline> splines;
@@ -1000,10 +1010,10 @@ public class MoogDiver {
  ...
 }
 ```
-The order of the three functions is important. You must saturate the gradient before you can reticulate the splines, and only then can you dive for the moog. Unfortunately, the code does not enforce this temporal coupling. Another programmer could call reticulateSplines before saturateGradient was called, leading to an UnsaturatedGradientException.
+The order of the three functions is important. You must saturate the gradient before you can reticulate the splines, and only then can you dive for the moog. Unfortunately, the code does not enforce this temporal coupling. Another programmer could call **reticulateSplines** before **saturateGradient** was called, leading to an **UnsaturatedGradientException**.
 
 A better solution is:
-```
+```java
 public class MoogDiver {
  Gradient gradient;
  List<Spline> splines;
@@ -1023,8 +1033,9 @@ Note that I left the instance variables in place. I presume that they are needed
 
 <details> 
   <summary><b>[G31]: Скрытые временные привязки<b></summary>
+
    Временные привязки часто необходимы, но они не должны скрываться. Структура аргументов функций должна быть такой, чтобы последовательность вызова была абсолютно очевидной. Рассмотрим следующий пример:
-```
+```java
 public class MoogDiver {
  Gradient gradient;
  List<Spline> splines;
@@ -1039,7 +1050,7 @@ public class MoogDiver {
 Порядок вызова трех функций важен. Сначала вызывается saturateGradient(), затем reticulateSplines() и только после этого diveForMoog(). К сожалению, код не обеспечивает принудительного соблюдения временной привязки. Ничто не мешает другому программисту вызвать reticulateSplines до saturateGradient, и все кончится исключением UnsaturatedGradientException.
 
 Более правильное решение выглядит так:
-```
+```java
 public class MoogDiver {
  Gradient gradient;
  List<Spline> splines;
@@ -1063,7 +1074,7 @@ public class MoogDiver {
 ## [G32]: Don’t Be Arbitrary
 Have a reason for the way you structure your code, and make sure that reason is communicated by the structure of the code. If a structure appears arbitrary, others will feel empowered to change it. If a structure appears consistently throughout the system, others will use it and preserve the convention. For example, I was recently merging changes to FitNesse and discovered that one of our committers had done this:
 
-```
+```java
 public class AliasLinkWidget extends ParentWidget
 {
  public static class VariableExpandingWidgetRoot {
@@ -1071,14 +1082,15 @@ public class AliasLinkWidget extends ParentWidget
  ...
 }
 ```
-The problem with this was that VariableExpandingWidgetRoot had no need to be inside the scope of AliasLinkWidget. Moreover, other unrelated classes made use of AliasLinkWidget.VariableExpandingWidgetRoot. These classes had no need to know about AliasLinkWidget.
+The problem with this was that **VariableExpandingWidgetRoot** had no need to be inside the scope of **AliasLinkWidget**. Moreover, other unrelated classes made use of **AliasLinkWidget.VariableExpandingWidgetRoot**. These classes had no need to know about **AliasLinkWidget**.
 
-Perhaps the programmer had plopped the VariableExpandingWidgetRoot into AliasWidget as a matter of convenience, or perhaps he thought it really needed to be scoped inside AliasWidget. Whatever the reason, the result wound up being arbitrary. Public classes that are not utilities of some other class should not be scoped inside another class. The convention is to make them public at the top level of their package. 
+Perhaps the programmer had plopped the **VariableExpandingWidgetRoot** into **AliasWidget** as a matter of convenience, or perhaps he thought it really needed to be scoped inside **AliasWidget**. Whatever the reason, the result wound up being arbitrary. Public classes that are not utilities of some other class should not be scoped inside another class. The convention is to make them public at the top level of their package. 
 
 <details> 
   <summary><b>[G32]: Структура кода должна быть обоснована<b></summary>
+
    Структура кода должна выбираться не произвольно, а по строго определенным причинам. Позаботьтесь о том, чтобы эти причины были выражены в структуре кода. Если при чтении кода создается впечатление, что его структура выбрана произвольно, другим пользователям может показаться, что ее можно изменить. Если во всей системе последовательно используется единая структура кода, другие пользователи примут ее и сохранят действующие правила. Например, недавно я занимался объединением изменений в FitNesse и обнаружил, что один из наших авторов использовал следующую запись:
-```
+```java
 public class AliasLinkWidget extends ParentWidget
 {
  public static class VariableExpandingWidgetRoot {
@@ -1086,22 +1098,22 @@ public class AliasLinkWidget extends ParentWidget
  ...
 }
 ```
-Проблема в том, что VariableExpandingWidgetRoot незачем находиться в облсти видимости AliasLinkWidget. Более того, класс AliasLinkWidget.VariableExpandingWidgetRoot использовался посторонними классами, которые не имели никакого отношения к AliasLinkWidget.
+Проблема в том, что **VariableExpandingWidgetRoot** незачем находиться в облсти видимости **AliasLinkWidget**. Более того, класс **AliasLinkWidget.VariableExpandingWidgetRoot** использовался посторонними классами, которые не имели никакого отношения к **AliasLinkWidget**.
 
-Возможно, программист разместил VariableExpandingWidgetRoot в AliasWidget по соображениям удобства, а может, он действительно полагал, что область видимости этого класса должна находиться внутри области видимости AliasWidget. Какими бы причинами он ни руководствовался, результат выглядит необоснованным. Открытые классы, не являющиеся вспомогательными по отношению к другому классу (то есть используемыми только в его внутренних операциях), не должны размещаться внутри других классов. По стандартным правилам такие классы объявляются на верхнем уровне своих пакетов.
+Возможно, программист разместил **VariableExpandingWidgetRoot** в **AliasWidget** по соображениям удобства, а может, он действительно полагал, что область видимости этого класса должна находиться внутри области видимости **AliasWidget**. Какими бы причинами он ни руководствовался, результат выглядит необоснованным. Открытые классы, не являющиеся вспомогательными по отношению к другому классу (то есть используемыми только в его внутренних операциях), не должны размещаться внутри других классов. По стандартным правилам такие классы объявляются на верхнем уровне своих пакетов.
 </details>
 
 ## [G33]: Encapsulate Boundary Conditions
-Boundary conditions are hard to keep track of. Put the processing for them in one place. Don’t let them leak all over the code. We don’t want swarms of +1s and -1s scattered hither and yon. Consider this simple example from FIT:
-```
+Boundary conditions are hard to keep track of. Put the processing for them in one place. Don’t let them leak all over the code. We don’t want swarms of **+1**s and **-1**s scattered hither and yon. Consider this simple example from FIT:
+```java
 if(level + 1 < tags.length)
 {
  parts = new Parse(body, tags, level + 1, offset + endTag);
  body = null;
 }
 ```
-Notice that level+1 appears twice. This is a boundary condition that should be encapsulated within a variable named something like nextLevel.
-```
+Notice that **level+1** appears twice. This is a boundary condition that should be encapsulated within a variable named something like **nextLevel**.
+```java
 int nextLevel = level + 1;
 if(nextLevel < tags.length)
 {
@@ -1111,16 +1123,17 @@ body = null;
 ```
 <details> 
   <summary><b>[G33]: Инкапсулируйте граничные условия<b></summary>
-   Отслеживать граничные условия нелегко. Разместите их обработку в одном месте. Не позволяйте им «растекаться» по всему коду. Не допускайте, чтобы в вашей программе кишели многочисленные +1 и –1. Возьмем простой пример из FIT:
-```
+
+   Отслеживать граничные условия нелегко. Разместите их обработку в одном месте. Не позволяйте им «растекаться» по всему коду. Не допускайте, чтобы в вашей программе кишели многочисленные **+1** и **–1**. Возьмем простой пример из FIT:
+```java
 if(level + 1 < tags.length)
 {
  parts = new Parse(body, tags, level + 1, offset + endTag);
  body = null;
 }
 ```
-Обратите внимание: level+1 здесь встречается дважды. Это граничное условие, которое следует инкапсулировать в переменной — например, с именем nextLevel:
-```
+Обратите внимание: **level+1** здесь встречается дважды. Это граничное условие, которое следует инкапсулировать в переменной — например, с именем **nextLevel**:
+```java
 int nextLevel = level + 1;
 if(nextLevel < tags.length)
 {
@@ -1313,6 +1326,3 @@ myCollaborator.doSomething().
 myCollaborator.doSomething()
 ```
 </details>
-
-
-
