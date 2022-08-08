@@ -783,6 +783,34 @@ Each of these functions does one thing. (See “Do One Thing” on page 35.)
   <summary><b>[G30]: Функции должны выполнять одну операцию<b></summary>
    Часто возникает искушение разделить свою функцию на несколько секций для выполнения разных операций. Такие функции выполняют несколько операций; их следует преобразовать в группу меньших функций, каждая из которых выполняет только одну операцию.
 
+Пример:
+```
+public void pay() {
+ for (Employee e : employees) {
+ if (e.isPayday()) {
+ Money pay = e.calculatePay();
+ e.deliverPay(pay);
+ }
+ }
+}
+```
+Эта функция выполняет сразу три операции: она перебирает всех работников; проверяет, начислены ли работнику какие-то выплаты; и наконец, производит оплату. Код лучше записать в следующем виде:
+```
+public void pay() {
+ for (Employee e : employees)
+ payIfNecessary(e);
+}
+private void payIfNecessary(Employee e) {
+ if (e.isPayday())
+ calculateAndDeliverPay(e);
+}
+private void calculateAndDeliverPay(Employee e) {
+ Money pay = e.calculatePay();
+ e.deliverPay(pay);
+}
+```
+Каждая из этих функций выполняет только одну операцию (см. «Правило одной операции», с. 59).
+
 </details>
 
 ## [G31]: Hidden Temporal Couplings
@@ -821,8 +849,42 @@ You might complain that this increases the complexity of the functions, and you�
 Note that I left the instance variables in place. I presume that they are needed by private methods in the class. Even so, I want the arguments in place to make the temporal coupling explicit.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G31]: Скрытые временные привязки<b></summary>
+   Временные привязки часто необходимы, но они не должны скрываться. Структура аргументов функций должна быть такой, чтобы последовательность вызова была абсолютно очевидной. Рассмотрим следующий пример:
+```
+public class MoogDiver {
+ Gradient gradient;
+ List<Spline> splines;
+ public void dive(String reason) {
+ saturateGradient();
+ reticulateSplines();
+ diveForMoog(reason);
+ }
+ ...
+}
+```
+Порядок вызова трех функций важен. Сначала вызывается saturateGradient(), затем reticulateSplines() и только после этого diveForMoog(). К сожалению, код не обеспечивает принудительного соблюдения временной привязки. Ничто не мешает другому программисту вызвать reticulateSplines до saturateGradient, и все кончится исключением UnsaturatedGradientException.
+
+Более правильное решение выглядит так:
+```
+public class MoogDiver {
+ Gradient gradient;
+ List<Spline> splines;
+ public void dive(String reason) {
+ Gradient gradient = saturateGradient();
+ List<Spline> splines = reticulateSplines(gradient);
+ diveForMoog(splines, reason);
+ }
+ ...
+}
+```
+Временная привязка реализуется посредством создания «эстафеты». Каждая функция выдает результат, необходимый для работы следующей функции, и вызвать эти функции с нарушением порядка сколько-нибудь разумным способом уже не удастся.
+
+Пожалуй, кто-то сочтет, что это увеличивает сложность функций, и это действительно так. Однако дополнительные синтаксические сложности лишь выявляют реальную сложность ситуации, обусловленную необходимостью согласования
+по времени.
+
+Обратите внимание: переменные экземпляров остались на своих местах. Предполагается, что они используются приватными методами класса. Использование
+их в аргументах лишь явно выражает факт существования временной привязки.
 </details>
 
 ## [G32]: Don’t Be Arbitrary
@@ -841,8 +903,19 @@ The problem with this was that VariableExpandingWidgetRoot had no need to be ins
 Perhaps the programmer had plopped the VariableExpandingWidgetRoot into AliasWidget as a matter of convenience, or perhaps he thought it really needed to be scoped inside AliasWidget. Whatever the reason, the result wound up being arbitrary. Public classes that are not utilities of some other class should not be scoped inside another class. The convention is to make them public at the top level of their package. 
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G32]: Структура кода должна быть обоснована<b></summary>
+   Структура кода должна выбираться не произвольно, а по строго определенным причинам. Позаботьтесь о том, чтобы эти причины были выражены в структуре кода. Если при чтении кода создается впечатление, что его структура выбрана произвольно, другим пользователям может показаться, что ее можно изменить. Если во всей системе последовательно используется единая структура кода, другие пользователи примут ее и сохранят действующие правила. Например, недавно я занимался объединением изменений в FitNesse и обнаружил, что один из наших авторов использовал следующую запись:
+```
+public class AliasLinkWidget extends ParentWidget
+{
+ public static class VariableExpandingWidgetRoot {
+ ...
+ ...
+}
+```
+Проблема в том, что VariableExpandingWidgetRoot незачем находиться в облсти видимости AliasLinkWidget. Более того, класс AliasLinkWidget.VariableExpandingWidgetRoot использовался посторонними классами, которые не имели никакого отношения к AliasLinkWidget.
+
+Возможно, программист разместил VariableExpandingWidgetRoot в AliasWidget по соображениям удобства, а может, он действительно полагал, что область видимости этого класса должна находиться внутри области видимости AliasWidget. Какими бы причинами он ни руководствовался, результат выглядит необоснованным. Открытые классы, не являющиеся вспомогательными по отношению к другому классу (то есть используемыми только в его внутренних операциях), не должны размещаться внутри других классов. По стандартным правилам такие классы объявляются на верхнем уровне своих пакетов.
 </details>
 
 ## [G33]: Encapsulate Boundary Conditions
@@ -864,8 +937,24 @@ body = null;
 }
 ```
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G33]: Инкапсулируйте граничные условия<b></summary>
+   Отслеживать граничные условия нелегко. Разместите их обработку в одном месте. Не позволяйте им «растекаться» по всему коду. Не допускайте, чтобы в вашей программе кишели многочисленные +1 и –1. Возьмем простой пример из FIT:
+```
+if(level + 1 < tags.length)
+{
+ parts = new Parse(body, tags, level + 1, offset + endTag);
+ body = null;
+}
+```
+Обратите внимание: level+1 здесь встречается дважды. Это граничное условие, которое следует инкапсулировать в переменной — например, с именем nextLevel:
+```
+int nextLevel = level + 1;
+if(nextLevel < tags.length)
+{
+ parts = new Parse(body, tags, nextLevel, offset + endTag);
+ body = null;
+}
+```
 </details>
 
 ## [G34]: Functions Should Descend Only One Level of Abstraction
@@ -923,6 +1012,57 @@ return hr.html();
 My goal, at this point, was to create the necessary separation and get the tests to pass. I accomplished that goal easily, but the result was a function that still had mixed levels of abstraction. In this case the mixed levels were the construction of the HR tag and the interpretation and formatting of the size variable. This points out that when you break a function along lines of abstraction, you often uncover new lines of abstraction that were
 obscured by the previous structure. 
 
+<details> 
+  <summary><b>[G34]: Функции должны быть написаны на одном уровне абстракции<b></summary>
+Все команды функции должны быть сформулированы на одном уровне абстракции, который расположен одним уровнем ниже операции, описываемой именем функции. Возможно, это эвристическое правило сложнее всего правильно интерпретировать и соблюдать. Идея достаточно тривиальна, но люди слишком хорошо справляются со смешением разных уровней абстракции. Для примера возьмем следующий код из FitNesse:
+```
+public String render() throws Exception
+{
+ StringBuffer html = new StringBuffer("<hr");
+ if(size > 0)
+ html.append(" size=\"").append(size + 1).append("\"");
+ html.append(">");
+ return html.toString();
+}
+```
+Разобраться в происходящем несложно. Функция конструирует тег HTML, который рисует на странице горизонтальную линию. Толщина линии задается переменной size.
+А теперь взгляните еще раз. В этом методе смешиваются минимум два уровня абстракции. Первый уровень — наличие толщины у горизонтальной линии. Второй уровень — синтаксис тега HR. Код позаимствован из модуля HruleWidget проекта FitNesse. Модуль распознает строку из четырех и более дефисов и преобразует ее в соответствующий тег HR. Чем больше дефисов, тем больше толщина.
+
+Я переработал этот фрагмент кода так, как показано ниже. Обратите внимание: имя поля size изменено в соответствии с его истинным назначением (в нем хранится количество дополнительных дефисов).
+```
+public String render() throws Exception
+{
+ HtmlTag hr = new HtmlTag("hr");
+ if (extraDashes > 0)
+hr.addAttribute("size", hrSize(extraDashes));
+ return hr.html();
+}
+private String hrSize(int height)
+{
+ int hrSize = height + 1;
+ return String.format("%d", hrSize);
+}
+```
+Изменение разделяет два уровня абстракции. Функция render просто конструирует тег HR, ничего не зная о синтаксисе HTML этого тега. Модуль HtmlTag берет
+на себя все хлопоты с синтаксисом.
+
+Более того, при внесении этого изменения я обнаружил неприметную ошибку. Исходный код не закрывал тег HR косой чертой, как того требует стандарт XHTML (иначе говоря, он выдавал <hr> вместо <hr/>), хотя модуль HtmlTag был давно приведен в соответствие со стандартом XHTML.
+
+Разделение уровней абстракции — одна из самых важных и одновременно самых сложных в реализации функций рефакторинга. В качестве примера возьмем следующий код — мою первую попытку разделения уровней абстракции в методе HruleWidget.render.
+
+```
+public String render() throws Exception
+{
+ HtmlTag hr = new HtmlTag("hr");
+ if (size > 0) {
+ hr.addAttribute("size", ""+(size+1));
+ }
+ return hr.html();
+}
+```
+На этой стадии я стремился к тому, чтобы создать необходимое разделение, и обеспечить прохождение тестов. Мне удалось легко добиться этой цели, но в созданной функции по-прежнему смешивались разные уровни абстракции — на этот раз конструирование тега HR и интерпретация/форматирование переменной size. Таким образом, при разбиении функции по уровням абстракции иногда обнаруживаются новые уровни, скрытые прежней структурой.
+</details>
+
 ## [G35]: Keep Configurable Data at High Levels
 If you have a constant such as a default or configuration value that is known and expected at a high level of abstraction, do not bury it in a low-level function. Expose it as an argument to that low-level function called from the high-level function. Consider the following code from FitNesse: 
 
@@ -949,8 +1089,28 @@ if (arguments.port == 0) // use 80 by default
 The configuration constants reside at a very high level and are easy to change. They get passed down to the rest of the application. The lower levels of the application do not own the values of these constants.
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G35]: Храните конфигурационные данные на высоких уровнях<b></summary>
+Если в программе имеется константа, определяющая значение по умолчанию или параметр конфигурации, и эта константа известна на высоких уровнях абстракции, — не прячьте ее в низкоуровневой функции. Передайте ее в аргументе низкоуровневой функции, вызываемой из функции высокого уровня. Рассмотрим пример из FitNesse.
+```
+public static void main(String[] args) throws Exception
+ {
+ Arguments arguments = parseCommandLine(args);
+ ...
+ }
+public class Arguments
+{
+ public static final String DEFAULT_PATH = ".";
+ public static final String DEFAULT_ROOT = "FitNesseRoot";
+ public static final int DEFAULT_PORT = 80;
+ public static final int DEFAULT_VERSION_DAYS = 14;
+ ...
+}
+```
+Аргументы командной строки разбираются в самой первой исполняемой строке FitNesse. Значения аргументов по умолчанию задаются в начале класса Argument. Читателю не приходится спускаться на нижние уровни системы за командами следующего вида:   
+```
+if (arguments.port == 0) // 80 по умолчанию
+```
+Конфигурационные константы находятся на очень высоком уровне. Если потребуется, их можно легко изменить. Их значения передаются на более низкие уровни иерархии другим компонентам приложения. Значения этих констант не принадлежат нижним уровням приложения.
 </details>
 
 ## [G36]: Avoid Transitive Navigation
@@ -967,8 +1127,18 @@ myCollaborator.doSomething().
 ```
 
 <details> 
-  <summary><b><b></summary>
-   
+  <summary><b>[G36]: Избегайте транзитивных обращений<b></summary>
+В общем случае модуль не должен обладать слишком полной информацией о тех компонентах, с которыми он взаимодействует. Точнее, если A взаимодействует с B, а B взаимодействует с C, то модули, использующие A, не должны знать о C (то есть нежелательны конструкции вида a.getB().getC().doSomething();). Иногда это называется «законом Деметры». Прагматичные программисты используют термин «умеренный код» [PRAG, с. 138].
+
+В любом случае все сводится к тому, что модули должны обладать информацией только о тех модулях, с которыми они непосредственно взаимодействуют, а не располагать навигационной картой всей системы.   
+
+Если в нескольких модулях используется та или иная форма команды a.getB(). getC(), то в дальнейшем вам будет трудно изменить архитектуру системы, вставив
+между B и C промежуточный компонент Q. Придется найти каждое вхождение a.getB().getC() и преобразовать его в a.getB().getQ().getC(). Так образуются жесткие, закостеневшие архитектуры. Слишком многие модули располагают слишком подробной информацией о системе.
+
+Весь необходимый сервис должен предоставляться компонентами, с которыми напрямую взаимодействует модуль. Не заставляйте пользователя странствовать по графу объектов системы в поисках нужного метода. Проблема должна решаться простыми вызовами вида
+```
+myCollaborator.doSomething()
+```
 </details>
 
 
