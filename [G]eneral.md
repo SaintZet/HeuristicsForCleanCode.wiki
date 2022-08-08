@@ -39,7 +39,7 @@ We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We w
 
 <details> 
   <summary><b>Пример .java<b></summary>
-  <br>
+
 Имеется функция, которая преобразует название дня недели в элемент **перечисления**, представляющий этот день.
 
 ```java
@@ -61,6 +61,7 @@ There is no replacement for due diligence. Every boundary condition, every corne
 <details> 
   <summary><b>[G3]: Некорректное граничное поведение<b></summary>
 <hr>
+
 Код должен работать правильно — вроде бы очевидное утверждение. Беда в том, что мы редко понимаем, насколько сложным бывает правильное поведение. Разработчики часто пишут функции, которые в их представлении работают, а затем доверяются своей интуиции вместо того, чтобы тщательно проверить работоспособность своего кода во всех граничных и особых ситуациях.
 
 Усердие и терпение ничем не заменить. Каждая граничная ситуация, каждый необычный и особый случай способны нарушить работу элегантного и интуитивного алгоритма. *Не полагайтесь на свою интуицию*. Найдите каждое граничное условие и напишите для него тест.
@@ -76,6 +77,7 @@ It is risky to override safeties. Exerting manual control over **serialVersionUI
 <details> 
   <summary><b>[G4]: Отключенные средства безопасности<b></summary>
 <hr>
+
 Отключать средства безопасности рискованно. Ручное управление **serialVersionUID** бывает необходимо, но оно всегда сопряжено с риском. Иногда отключение
 некоторых (или всех!) предупреждений компилятора позволяет успешно построить программу, но при этом вы рискуете бесконечными отладочными сеансами. Не отключайте сбойные тесты, обещая себе, что вы заставите их проходить позднее, — это так же неразумно, как считать кредитную карту источником бесплатных денег.
 </details>
@@ -197,9 +199,13 @@ stack.percentFull() < 50.0.
 
 The most common reason for partitioning concepts into base and derivative classes is so that the higher level base class concepts can be independent of the lower level derivative class concepts. Therefore, when we see base classes mentioning the names of their derivatives, we suspect a problem. In general, base classes should know nothing about their derivatives.
 
+<details> 
+  <summary><b>Exceptions</summary>
+
 There are exceptions to this rule, of course. Sometimes the number of derivatives is strictly fixed, and the base class has code that selects between the derivatives. We see this a lot in finite state machine implementations. However, in that case the derivatives and base class are strongly coupled and always deploy together in the same _jar_ file. In the general case we want to be able to deploy derivatives and bases in different _jar_ files.
 
 Deploying derivatives and bases in different _jar_ files and making sure the base _jar_ files know nothing about the contents of the derivative _jar_ files allow us to deploy our systems in discrete and independent components. When such components are modified, they can be redeployed without having to redeploy the base components. This means that the impact of a change is greatly lessened, and maintaining systems in the field is made much simpler.
+</details>
 
 <br>
 <details> 
@@ -209,13 +215,16 @@ Deploying derivatives and bases in different _jar_ files and making sure the bas
    Самая распространенная причина для разбиения концепций на базовые и производные классы состоит в том, чтобы концепции базового класса, относящиеся
 к более высокому уровню, были независимы от низкоуровневых концепций производных классов. Следовательно, когда в базовом классе встречаются упоминания имен производных классов, значит, в проектировании что-то сделано не так. В общем случае базовые классы не должны ничего знать о своих производных классах.
 
+<details> 
+  <summary><b>Исключения</summary>
+
 Конечно, у этого правила имеются свои исключения. Иногда количество производных классов жестко фиксировано, а в базовом классе присутствует код для
 выбора между производными классами. Подобная ситуация часто встречается в реализациях конечных автоматов. Однако в этом случае между базовым и производными классами существует жесткая привязка, и они всегда размещаются вместе в одном файле _jar_. В общем случае нам хотелось бы иметь возможность
 размещения производных и базовых классов в разных файлах _jar_.
 
 Размещение производных и базовых классов в разных файлах _jar_, при котором базовые файлы _jar_ ничего не знают о содержимом производных файлов _jar_, позволяет организовать развертывание систем в формате дискретных, независимых компонентов. Если в такие компоненты будут внесены изменения, то они развертываются заново без необходимости повторного развертывания базовых компонентов. Такая архитектура значительно сокращает последствия от вносимых
 изменений и упрощает сопровождение систем в условиях реальной эксплуатации.
-
+</details>
 </details>
 
 ---
@@ -286,10 +295,14 @@ Private functions should be defined just below their first usage. Private functi
 
 If you do something a certain way, do all similar things in the same way. This goes back to the principle of least surprise. Be careful with the conventions you choose, and once chosen, be careful to continue to follow them.
 
+Simple consistency like this, when reliably applied, can make code much easier to read and modify. 
+
+<details> 
+  <summary><b>Example<b></summary>
+
 If within a particular function you use a variable named **response** to hold an **HttpServletResponse**, then use the same variable name consistently in the other functions that use **HttpServletResponse** objects. If you name a method **processVerificationRequest**, then use a similar name, such as 
 **processDeletionRequest**, for the methods that process other kinds of requests.
-
-Simple consistency like this, when reliably applied, can make code much easier to read and modify. 
+</details>
 
 <br>
 <details> 
@@ -298,9 +311,13 @@ Simple consistency like this, when reliably applied, can make code much easier t
 
    Если некая операция выполняется определенным образом, то и все похожие операции должны выполняться так же. Это правило возвращает нас к «принципу наименьшего удивления». Ответственно подходите к выбору новых схем и обозначений, а если уж выбрали — продолжайте следовать им.
 
-Если в функцию включена переменная **response** для хранения данных **HttpServletResponse**, будьте последовательны и используйте такое же имя переменной в других функциях, работающих с объектами **HttpServletResponse**. Если метод называется **processVerificationRequest**, присваивайте похожие имена (например, **processDeletionRequest**) методам, обрабатывающим другие запросы. 
-
 Последовательное соблюдение подобных схем и правил существенно упрощает чтение и модификацию кода.
+
+<details> 
+  <summary><b>Пример<b></summary>
+
+Если в функцию включена переменная **response** для хранения данных **HttpServletResponse**, будьте последовательны и используйте такое же имя переменной в других функциях, работающих с объектами **HttpServletResponse**. Если метод называется **processVerificationRequest**, присваивайте похожие имена (например, **processDeletionRequest**) методам, обрабатывающим другие запросы. 
+</details>
 </details>
 
 ---
@@ -660,7 +677,7 @@ HourlyPayCalculator.calculatePay(employee, overtimeRate)
 
 </details>
 
-В общем случае отдавайте предпочтение нестатическим методам перед статическими. Если сомневаетесь, сделайте функцию нестатической. Если вы твердо верены, что функция должна быть статической, удостоверьтесь в том, что от нее не потребуется полиморфное поведение.
+В общем случае отдавайте предпочтение нестатическим методам перед статическими. Если сомневаетесь, сделайте функцию нестатической. Если вы твердо уверены, что функция должна быть статической, удостоверьтесь в том, что от нее не потребуется полиморфное поведение.
 </details>
 
 ---
@@ -670,7 +687,7 @@ HourlyPayCalculator.calculatePay(employee, overtimeRate)
 One of the more powerful ways to make a program readable is to break the calculations up into intermediate values that are held in variables with meaningful names. 
 
 <details> 
-  <summary><b>Consider this example from FitNesse:<b></summary>
+  <summary><b>Example .java<b></summary>
 
 ```java
 Matcher match = headerPattern.matcher(line);
@@ -695,7 +712,7 @@ It is hard to overdo this. More explanatory variables are generally better than 
 Один из самых эффективных способов улучшения удобочитаемости программы заключается в том, чтобы разбить обработку данных на промежуточные значения, хранящиеся в переменных с содержательными именами.
 
 <details> 
-  <summary><b>Возьмем следующий пример из FitNesse:<b></summary>
+  <summary><b>пример .java<b></summary>
 
 ```java
 Matcher match = headerPattern.matcher(line);
@@ -731,7 +748,7 @@ If the function adds five days to the date and changes the date, then it should 
 
 <br>
 <details> 
-  <summary><b>[G20]: Имена функций должны описыватьвыполняемую операцию<b></summary>
+  <summary><b>[G20]: Имена функций должны описывать выполняемую операцию<b></summary>
 <hr>
 
 Если вам приходится обращаться к реализации (или документации), чтобы понять, что делает та или иная функция, постарайтесь найти более удачное имя или разбейте функциональность на меньшие функции с более понятными именами.
@@ -841,7 +858,7 @@ We can physicalize this dependency by creating a new method in **HourlyReportFor
   <summary><b>[G22]: Преобразование логических зависимостей в физические<b></summary>
 <hr>
 
-   Если один модуль зависит от другого, зависимость должна быть не только логической, но и физической. Зависимый модуль не должен делать никаких редположений (иначе говоря, создавать логические зависимости) относительно того модуля, от которого он зависит. Вместо этого он должен явно запросить у этого модуля всю необходимую информацию.
+   Если один модуль зависит от другого, зависимость должна быть не только логической, но и физической. Зависимый модуль не должен делать никаких предположений (иначе говоря, создавать логические зависимости) относительно того модуля, от которого он зависит. Вместо этого он должен явно запросить у этого модуля всю необходимую информацию.
 
 <details> 
   <summary><b>Пример .java<b></summary>
@@ -940,14 +957,19 @@ Everyone on the team should follow these conventions. This means that each team 
 ---
 
 ## [G25]: Replace Magic Numbers with Named Constants
-This is probably one of the oldest rules in software development. I remember reading it in the late sixties in introductory COBOL, FORTRAN, and PL/1 manuals. In general it is a bad idea to have raw numbers in your code. You should hide them behind well-named constants. 
+
+In general it is a bad idea to have raw numbers in your code. You should hide them behind well-named constants. 
+
+<details> 
+  <summary><b>Example<b></summary>
+
+The number 86,400 should be hidden behind the constant **SECONDS_PER_DAY**. If you are printing 55 lines per page, then the constant 55 should be hidden behind the constant **LINES_PER_PAGE**.
+</details>
+
+Some constants are so easy to recognize that they don’t always need a named constant to hide behind so long as they are used in conjunction with very self-explanatory code.
 
 <details> 
   <summary><b>Example .java<b></summary>
-
-The number 86,400 should be hidden behind the constant **SECONDS_PER_DAY**. If you are printing 55 lines per page, then the constant 55 should be hidden behind the constant **LINES_PER_PAGE**.
-
-Some constants are so easy to recognize that they don’t always need a named constant to hide behind so long as they are used in conjunction with very self-explanatory code. For example:
 
 ```java
 double milesWalked = feetWalked/5280.0;
@@ -958,8 +980,13 @@ Do we really need the constants **FEET_PER_MILE**, **WORK_HOURS_PER_DAY**, and *
 alone on a page with no context surrounding it. 
 
 Constants like 3.141592653589793 are also very well known and easily recognizable. However, the chance for error is too great to leave them raw. Every time someone sees 3.1415927535890793, they know that it is ***p***, and so they fail to scrutinize it. We also don’t want people using 3.14, 3.14159, 3.142, and so forth. Therefore, it is a good thing that **Math.PI** has already been defined for us.
+</details>
 
-The term “Magic Number” does not apply only to numbers. It applies to any token that has a value that is not self-describing. For example:
+The term “Magic Number” does not apply only to numbers. It applies to any token that has a value that is not self-describing.
+
+<details> 
+  <summary><b>Example .java<b></summary>
+
 ```java
 assertEquals(7777, Employee.find(“John Doe”).employeeNumber());
 ```
@@ -978,16 +1005,19 @@ assertEquals(
   <summary><b>[G25]: Заменяйте «волшебные числа» именованными константами<b></summary>
 <hr>
 
-   Вероятно, это одно из самых древних правил разработки. Помню, оно встречалось мне еще в 60-х годах, в учебниках COBOL, FORTRAN и PL/1 для начинающих. В общем случае присутствие «сырых» чисел в коде нежелательно. Числа следует скрыть в константах с содержательными именами.
+ В общем случае присутствие «сырых» чисел в коде нежелательно. Числа следует скрыть в константах с содержательными именами.
+
+<details> 
+  <summary><b>Пример<b></summary>
+
+Число 86,400 следует скрыть в константе **SECONDS_PER_DAY**. Если в странице отчета выводится 55 строк, число 55 следует скрыть в константе **LINES_PER_ PAGE**.
+</details>
+
+Некоторые числа так легко узнаются, что их не обязательно скрывать за именованными константами — при условии, что они используются в сочетании с предельно ясным кодом.
 
 <details> 
   <summary><b>Пример .java<b></summary>
 
-Число 86,400 следует скрыть в константе **SECONDS_PER_DAY**. Если в странице отчета выводится 55 строк, число 55 следует скрыть в константе **LINES_PER_ PAGE**.
-
-Некоторые числа так легко узнаются, что их не обязательно скрывать за именованными константами — при условии, что они используются в сочетании с предельно ясным кодом.
-
-Пример:
 ```java
 double milesWalked = feetWalked/5280.0;
 int dailyPay = hourlyRate * 8;
@@ -996,8 +1026,12 @@ double circumference = radius * Math.PI * 2;
 Нужны ли константы **FEET_PER_MILE**, **WORK_HOURS_PER_DAY** и **TWO** в этих примерах? Разумеется, последний случай выглядит особенно абсурдно. В некоторых формулах константы попросту лучше воспринимаются в числовой записи. По поводу WORK_HOURS_PER_DAY можно спорить, потому что законы и нормативы могут изменяться. С другой стороны, формула с числом 8 читается настолько удобно, что мне просто не хочется нагружать читателя кода лишними 17 символами. А число 5280 — количество футов в миле — настолько хорошо известно и уникально, что читатель сразу узнает его, даже если оно будет располагаться вне какого-либо контекста.
 
 Такие константы, как 3.141592653589793, тоже хорошо известны и легко узнаваемы. Однако вероятность ошибки слишком велика, чтобы оставлять их в числовой форме. Встречая значение 3.1415927535890793, вы сразу догадываетесь, что перед вами число ***π***, и не проверяете его. Также мы не хотим, чтобы в программах использовались сокращения 3.14, 3.14159, 3.142 и т. д. К счастью, значение **Math.PI** уже определено за нас.
+</details>
 
-Термин «волшебное число» относится не только к числам. Он распространяется на все лексемы, значения которых не являются самодокументирующими.
+
+Термин «волшебное число» относится не только к числам. Он распространяется на все лексемы, значения которых не являются самодокументирующимися.
+<details> 
+  <summary><b>Пример .java<b></summary>
 
 Пример:
 ```java
@@ -1012,6 +1046,7 @@ assertEquals(
  Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
 ```
 </details>
+
 </details>
 
 ---
@@ -1071,7 +1106,7 @@ if (timer.hasExpired() && !timer.isRecurrent())
   <summary><b>[G28]: Инкапсулируйте условные конструкции<b></summary>
 <hr>
 
-В булевской логике достаточно трудно разобраться и вне контекста команд **if** или **while**. Выделите в программе функции, объясняющие намерения условной конструкции. 
+В булевой логике достаточно трудно разобраться и вне контекста команд **if** или **while**. Выделите в программе функции, объясняющие намерения условной конструкции. 
 
 <details> 
   <summary><b>Пример .java</summary>
@@ -1091,7 +1126,10 @@ if (timer.hasExpired() && !timer.isRecurrent())
 ## G29: Avoid Negative Conditionals
 
 Negatives are just a bit harder to understand than positives. So, when possible, conditionals should be expressed as positives. 
-For example:
+
+ <details> 
+  <summary><b>Example .java</summary>
+
 ```java
 if (buffer.shouldCompact())
 ```
@@ -1099,13 +1137,17 @@ is preferable to
 ```java
 if (!buffer.shouldNotCompact())
 ```
+</details>
 
 <br>
 <details> 
   <summary><b>[G29]: Избегайте отрицательных условий<b></summary>
 <hr>
 
-   Отрицательные условия немного сложнее для понимания, чем положительные. Таким образом, по возможности старайтесь формулировать положительные условия. Например, запись
+   Отрицательные условия немного сложнее для понимания, чем положительные. Таким образом, по возможности старайтесь формулировать положительные условия.
+ <details> 
+  <summary><b>Пример .java</summary>
+
 ```java
 if (buffer.shouldCompact())
 ```
@@ -1113,6 +1155,7 @@ if (buffer.shouldCompact())
 ```java
 if (!buffer.shouldNotCompact())
 ```
+</details>
 </details>
 
 ---
@@ -1275,8 +1318,7 @@ public class MoogDiver {
 ```
 Временная привязка реализуется посредством создания «эстафеты». Каждая функция выдает результат, необходимый для работы следующей функции, и вызвать эти функции с нарушением порядка сколько-нибудь разумным способом уже не удастся.
 
-Пожалуй, кто-то сочтет, что это увеличивает сложность функций, и это действительно так. Однако дополнительные синтаксические сложности лишь выявляют реальную сложность ситуации, обусловленную необходимостью согласования
-по времени.
+Пожалуй, кто-то сочтет, что это увеличивает сложность функций, и это действительно так. Однако дополнительные синтаксические сложности лишь выявляют реальную сложность ситуации, обусловленную необходимостью согласования по времени.
 
 Обратите внимание: переменные экземпляров остались на своих местах. Предполагается, что они используются приватными методами класса. Использование
 их в аргументах лишь явно выражает факт существования временной привязки.
@@ -1323,7 +1365,7 @@ public class AliasLinkWidget extends ParentWidget
  ...
 }
 ```
-Проблема в том, что **VariableExpandingWidgetRoot** незачем находиться в облсти видимости **AliasLinkWidget**. Более того, класс **AliasLinkWidget.VariableExpandingWidgetRoot** использовался посторонними классами, которые не имели никакого отношения к **AliasLinkWidget**.
+Проблема в том, что **VariableExpandingWidgetRoot** незачем находиться в области видимости **AliasLinkWidget**. Более того, класс **AliasLinkWidget.VariableExpandingWidgetRoot** использовался посторонними классами, которые не имели никакого отношения к **AliasLinkWidget**.
 
 Возможно, программист разместил **VariableExpandingWidgetRoot** в **AliasWidget** по соображениям удобства, а может, он действительно полагал, что область видимости этого класса должна находиться внутри области видимости **AliasWidget**. Какими бы причинами он ни руководствовался, результат выглядит необоснованным. Открытые классы, не являющиеся вспомогательными по отношению к другому классу (то есть используемыми только в его внутренних операциях), не должны размещаться внутри других классов. По стандартным правилам такие классы объявляются на верхнем уровне своих пакетов.
 </details>
@@ -1464,11 +1506,11 @@ public String render() throws Exception
  return html.toString();
 }
 ```
-Разобраться в происходящем несложно. Функция конструирует тег HTML, который рисует на странице горизонтальную линию. Толщина линии задается переменной **size**.
+Разобраться в происходящем несложно. Функция конструирует тег **HTML**, который рисует на странице горизонтальную линию. Толщина линии задается переменной **size**.
 
-А теперь взгляните еще раз. В этом методе смешиваются минимум два уровня абстракции. Первый уровень — наличие толщины у горизонтальной линии. Второй уровень — синтаксис тега HR. Код позаимствован из модуля **HruleWidget** проекта FitNesse. Модуль распознает строку из четырех и более дефисов и преобразует ее в соответствующий тег HR. Чем больше дефисов, тем больше толщина.
+А теперь взгляните еще раз. В этом методе смешиваются минимум два уровня абстракции. Первый уровень — наличие толщины у горизонтальной линии. Второй уровень — синтаксис тега **HR**. Модуль распознает строку из четырех и более дефисов и преобразует ее в соответствующий тег **HR**. Чем больше дефисов, тем больше толщина.
 
-Я переработал этот фрагмент кода так, как показано ниже. Обратите внимание: имя поля size изменено в соответствии с его истинным назначением (в нем хранится количество дополнительных дефисов).
+Обратите внимание: имя поля **size** изменено в соответствии с его истинным назначением (в нем хранится количество дополнительных дефисов).
 ```java
 public String render() throws Exception
 {
@@ -1483,9 +1525,9 @@ private String hrSize(int height)
  return String.format("%d", hrSize);
 }
 ```
-Изменение разделяет два уровня абстракции. Функция render просто конструирует тег HR, ничего не зная о синтаксисе HTML этого тега. Модуль **HtmlTag** берет на себя все хлопоты с синтаксисом.
+Изменение разделяет два уровня абстракции. Функция **render** просто конструирует тег **HR**, ничего не зная о синтаксисе **HTML** этого тега. Модуль **HtmlTag** берет на себя все хлопоты с синтаксисом.
 
-Более того, при внесении этого изменения я обнаружил неприметную ошибку. Исходный код не закрывал тег HR косой чертой, как того требует стандарт XHTML (иначе говоря, он выдавал "**<hr>**" вместо "<**hr/**>"), хотя модуль **HtmlTag** был давно приведен в соответствие со стандартом XHTML.
+Исходный код не закрывал тег HR косой чертой, как того требует стандарт XHTML (иначе говоря, он выдавал "**<hr>**" вместо "<**hr/**>"), хотя модуль **HtmlTag** был давно приведен в соответствие со стандартом XHTML.
 
 Разделение уровней абстракции — одна из самых важных и одновременно самых сложных в реализации функций рефакторинга. В качестве примера возьмем следующий код — мою первую попытку разделения уровней абстракции в методе **HruleWidget.render**.
 
@@ -1528,7 +1570,7 @@ public class Arguments
 }
 ```
 
-The command-line arguments are parsed in the very first executable line of FitNesse. The default values of those arguments are specified at the top of the Argument class. You don’t have to go looking in low levels of the system for statements like this one:
+The command-line arguments are parsed in the very first executable line. The default values of those arguments are specified at the top of the Argument class. You don’t have to go looking in low levels of the system for statements like this one:
 
 ```java
 if (arguments.port == 0) // use 80 by default
@@ -1565,7 +1607,7 @@ public class Arguments
 
 </details>
 
-Аргументы командной строки разбираются в самой первой исполняемой строке FitNesse. Значения аргументов по умолчанию задаются в начале класса Argument. Читателю не приходится спускаться на нижние уровни системы за командами следующего вида: 
+Аргументы командной строки разбираются в самой первой исполняемой строке. Значения аргументов по умолчанию задаются в начале класса Argument. Читателю не приходится спускаться на нижние уровни системы за командами следующего вида: 
   
 ```java
 if (arguments.port == 0) // 80 по умолчанию
