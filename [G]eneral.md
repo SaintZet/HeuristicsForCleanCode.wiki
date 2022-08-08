@@ -12,21 +12,34 @@ Today’s modern programming environments make it possible to put many different
 
 ## [G2]: Obvious Behavior Is Unimplemented
 
-Following "The Principle of Least Surprise", any function or class should implement the behaviors that another programmer could reasonably expect. For example, consider a function that translates the name of a day to an **enum** that represents the day. 
+Following "The Principle of Least Surprise", any function or class should implement the behaviors that another programmer could reasonably expect.
+
+<details> 
+  <summary><b>Example .java<b></summary>
+
+A function that translates the name of a day to an **enum** that represents the day. 
 ```java
 Day day = DayDate.StringToDay(String dayName);
 ```
 We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We would also expect the common abbreviations to be translated, and we would expect the function to ignore case. When an obvious behavior is not implemented, readers and users of the code can no longer depend on their intuition about function names. They lose their trust in the original author and must fall back on reading the details of the code.
 
+</details>
+
 <details> 
   <summary><b>[G2]: Очевидное поведение не реализовано<b></summary>
 
-   Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. Допустим, имеется функция, которая преобразует название дня недели в элемент **перечисления**, представляющий этот день. 
+   Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. 
+
+<details> 
+  <summary><b>Пример .java<b></summary>
+Имеется функция, которая преобразует название дня недели в элемент **перечисления**, представляющий этот день.
 
 ```java
 Day day = DayDate.StringToDay(String dayName);
 ```
 Логично ожидать, что строка **"Monday"** будет преобразована в **Day.MONDAY**. Также можно ожидать, что будут поддерживаться стандартные сокращения дней недели,а регистр символов будет игнорироваться. Если очевидное поведение не реализовано, читатели и пользователи кода перестают полагаться на свою интуицию в отношении имен функций. Они теряют доверие к автору кода и им приходится разбираться во всех подробностях реализации.
+
+</details>
 
 </details>
 
@@ -59,8 +72,6 @@ It is risky to override safeties. Exerting manual control over **serialVersionUI
 
 ## [G5]: Duplication
 
-This is one of the most important rules, and you should take it very seriously. Virtually every author who writes about software design mentions this rule. Dave Thomas and Andy Hunt called it the DRY3 principle (Don’t Repeat Yourself). Kent Beck made it one of the core principles of Extreme Programming and called it: “Once, and only once.” Ron Jeffries ranks this rule second, just below getting all the tests to pass.
-
 Every time you see duplication in the code, it represents a missed opportunity for abstraction. That duplication could probably become a subroutine or perhaps another class outright. By folding the duplication into such an abstraction, you increase the vocabulary of the language of your design. Other programmers can use the abstract facilities you create. Coding becomes faster and less error prone because you have raised the abstraction level.
 
 The most obvious form of duplication is when you have clumps of identical code that look like some programmers went wild with the mouse, pasting the same code over and over again. These should be replaced with simple methods. 
@@ -71,15 +82,10 @@ Still more subtle are the modules that have similar algorithms, but that don’t
 
 Indeed, most of the design patterns that have appeared in the last fifteen years are simply well-known ways to eliminate duplication. So too the Codd Normal Forms are a strategy for eliminating duplication in database schemae. OO itself is a strategy for organizing modules and eliminating duplication. Not surprisingly, so is structured programming. 
 
-I think the point has been made. Find and eliminate duplication wherever you can.
+Find and eliminate duplication wherever you can.
 
 <details> 
   <summary><b>[G5]: Дублирование<b></summary>
-
-   Это одно из самых важных правил и к нему следует относиться очень серьезно. Практически каждый автор, пишущий о проектировании программного
-обеспечения, упоминает это правило. Дэйв Томас (Dave Thomas) и Энди Хант (Andy Hunt) назвали его принципом DRY («Don’t Repeat Yourself», то есть «не
-повторяйтесь») [PRAG]. Кент Бек сделал его одним из основных принципов экстремального программирования в формулировке «Один, и только один раз». Рон
-Джеффрис (Ron Jeffries) ставит это правило на второе место, после требования о прохождении всех тестов.
 
 Каждый раз, когда в программе встречается повторяющийся код, он указывает на упущенную возможность для абстракции. Возможно, дубликат мог бы стать
 функцией или даже отдельным классом. «Сворачивая» дублирование в подобные абстракции, вы расширяете лексикон языка программирования. Другие программисты могут воспользоваться созданными вами абстрактными концепциями. Повышение уровня абстракции ускоряет программирование и снижает вероятность ошибок.
@@ -93,14 +99,17 @@ I think the point has been made. Find and eliminate duplication wherever you can
 
 В сущности, большинство паттернов проектирования, появившихся за последние 15 лет, представляет собой хорошо известные способы борьбы с дублированием. Нормальные формы Кодда устраняют дублирование в схемах баз данных. Само объектно-ориентированное программирование может рассматриваться как стратегия модульной организации кода и устранения дубликатов. Естественно, это относится и к структурному программированию.
 
-Надеюсь, я достаточно четко выразил свою мысль. Ищите и устраняйте дубликаты повсюду, где это возможно.
+Ищите и устраняйте дубликаты повсюду, где это возможно.
 
 </details>
 
 ## [G6]: Code at Wrong Level of Abstraction
 It is important to create abstractions that separate higher level general concepts from lower level detailed concepts. Sometimes we do this by creating abstract classes to hold the higher level concepts and derivatives to hold the lower level concepts. When we do this, we need to make sure that the separation is complete. We want *all* the lower level concepts to be in the derivatives and *all* the higher level concepts to be in the base class.
 
-For example, constants, variables, or utility functions that pertain only to the detailed implementation should not be present in the base class. The base class should know nothing about them.
+<details> 
+  <summary><b>Example .java<b></summary>
+
+Constants, variables, or utility functions that pertain only to the detailed implementation should not be present in the base class. The base class should know nothing about them.
 
 This rule also pertains to source files, components, and modules. Good software design requires that we separate concepts at different levels and place them in different containers. Sometimes these containers are base classes or derivatives and sometimes they are source files, modules, or components. Whatever the case may be, the separation needs to be complete. We don’t want lower and higher level concepts mixed together. 
 
@@ -127,13 +136,17 @@ stack.percentFull() < 50.0.
 Implementing the function to return 0 would be telling a lie.
 
 The point is that you cannot lie or fake your way out of a misplaced abstraction. Isolating abstractions is one of the hardest things that software evelopers do, and there is no quick fix when you get it wrong.
+</details>
 
 <details> 
   <summary><b>[G6]: Код на неверном уровне абстракции<b></summary>
 
    В программировании важную роль играют абстракции, отделяющие высокоуровневые общие концепции от низкоуровневых подробностей. Иногда эта задача решается созданием абстрактных классов, содержащих высокоуровневые концепции, и производных классов, в которых хранятся низкоуровневые концепции. Действуя подобным образом, необходимо позаботиться о том, чтобы разделение было полным. Все низкоуровневые концепции должны быть сосредоточены в производных классах, а все высокоуровневые концепции объединяются в базовом классе.
 
-Например, константы, переменные и вспомогательные функции, относящиеся только к конкретной реализации, исключаются из базового класса. Базовый класс не должен ничего знать о них.
+<details> 
+  <summary><b>Пример .java<b></summary>
+
+Константы, переменные и вспомогательные функции, относящиеся только к конкретной реализации, исключаются из базового класса. Базовый класс не должен ничего знать о них.
 
 Правило также относится к исходным файлам, компонентам и модулям. Качественное проектирование требует, чтобы концепции разделялись на разных уровнях и размещались в разных контейнерах. Иногда такими контейнерами являются базовые и производные классы; в других случаях это могут быть исходные файлы, модули или компоненты. Но какое бы решение ни было выбрано в конкретном случае, разделение должно быть полным. Высокоуровневые и низкоуровневые концепции не должны смешиваться.
 
@@ -163,6 +176,8 @@ stack.percentFull() < 50.0.
 Суть в том, что ложь и фикции не способны компенсировать неверного размещения абстракций. Разделение абстракций — одна из самых сложных задач, решаемых разработчиками. Если выбор сделан неверно, не надейтесь, что вам удастся найти простое обходное решение.
 </details>
 
+</details>
+
 ## [G7]: Base Classes Depending on Their Derivatives
 The most common reason for partitioning concepts into base and derivative classes is so that the higher level base class concepts can be independent of the lower level derivative class concepts. Therefore, when we see base classes mentioning the names of their derivatives, we suspect a problem. In general, base classes should know nothing about their derivatives.
 
@@ -188,7 +203,7 @@ Deploying derivatives and bases in different _jar_ files and making sure the bas
 ## [G8]: Too Much Information
 Well-defined modules have very small interfaces that allow you to do a lot with a little. Poorly defined modules have wide and deep interfaces that force you to use many different gestures to get simple things done. A well-defined interface does not offer very many functions to depend upon, so coupling is low. A poorly defined interface provides lots of functions that you must call, so coupling is high.
 
-Good software developers learn to limit what they expose at the interfaces of their classes and modules. The fewer methods a class has, the better. The fewer variables a function knows about, the better. The fewer instance variables a class has, the better.
+Limit expose at the interfaces of their classes and modules. The fewer methods a class has, the better. The fewer variables a function knows about, the better. The fewer instance variables a class has, the better.
 
 Hide your data. Hide your utility functions. Hide your constants and your temporaries. Don’t create classes with lots of methods or lots of instance variables. Don’t create lots of protected variables and functions for your subclasses. Concentrate on keeping interfaces very tight and very small. Help keep coupling low by limiting information.
 
@@ -197,7 +212,7 @@ Hide your data. Hide your utility functions. Hide your constants and your tempor
 
    Хорошо определенные модули обладают компактными интерфейсами, позволяющими сделать много минимальными средствами. Для плохо определенных модулей характерны широкие, глубокие интерфейсы, которые заставляют пользователя выполнять много разных операций для решения простых задач. Хорошо определенный интерфейс предоставляет относительно небольшое количество функций, поэтому степень логической привязки при его использовании относительно невелика. Плохо определенный интерфейс предоставляет множество функций, которые необходимо вызывать, поэтому его использование сопряжено с высокой степенью логической привязки.
 
-Хорошие разработчики умеют ограничивать интерфейсы своих классов и модулей. Чем меньше методов содержит класс, тем лучше. Чем меньше переменных известно функции, тем лучше. Чем меньше переменных экземпляров содержит класс, тем лучше.
+Ограничивайте доступ к интерфейсам своих классов и модулей. Чем меньше методов содержит класс, тем лучше. Чем меньше переменных известно функции, тем лучше. Чем меньше переменных экземпляров содержит класс, тем лучше.
 
 Скрывайте свои данные. Скрывайте вспомогательные функции. Скрывайте константы и временные переменные. Не создавайте классы с большим количеством методов или переменных экземпляров. Не создавайте большого количества защищенных переменных и функций в субклассах. Сосредоточьтесь на создании очень компактных, концентрированных интерфейсов. Сокращайте логические привязки за счет ограничения информации.
 
@@ -256,10 +271,7 @@ Of what use is a default constructor with no implementation? All it serves to do
 <details> 
   <summary><b>[G12]: Балласт<b></summary>
 
-   Какой прок от конструктора по умолчанию, не имеющего реализации? Он только
-попусту загромождает код. Неиспользуемые переменные, невызываемые функции, бессодержательные комментарии — все это бесполезный балласт, который
-следует удалить. Поддерживайте чистоту в своих исходных файлах, следите за
-их структурой и не допускайте появления балласта.
+   Какой прок от конструктора по умолчанию, не имеющего реализации? Он только попусту загромождает код. Неиспользуемые переменные, невызываемые функции, бессодержательные комментарии — все это бесполезный балласт, который следует удалить. Поддерживайте чистоту в своих исходных файлах, следите за их структурой и не допускайте появления балласта.
 
 </details>
 
@@ -282,10 +294,10 @@ Take the time to figure out where functions, constants, and variables ought to b
 </details>
 
 ## G14: Feature Envy
-This is one of Martin Fowler’s code smells.6 The methods of a class should be interested in the variables and functions of the class they belong to, and not the variables and functions of other classes. When a method uses accessors and mutators of some other object to manipulate the data within that object, then it _envies_ the scope of the class of that other object. It wishes that it were inside that other class so that it could have direct access to the variables it is manipulating. 
+The methods of a class should be interested in the variables and functions of the class they belong to, and not the variables and functions of other classes. When a method uses accessors and mutators of some other object to manipulate the data within that object, then it _envies_ the scope of the class of that other object. It wishes that it were inside that other class so that it could have direct access to the variables it is manipulating. 
 
 <details> 
-  <summary><b>For example:<b></summary>
+  <summary><b>Example .java:<b></summary>
 
 ```java
 public class HourlyPayCalculator {
@@ -300,12 +312,10 @@ public class HourlyPayCalculator {
         }
 }
 ```
-</details>
+
 The **calculateWeeklyPay** method reaches into the **HourlyEmployee** object to get the data on which it operates. The **calculateWeeklyPay** method _envies_ the scope of **HourlyEmployee**. It “wishes” that it could be inside **HourlyEmployee**.
 
-All else being equal, we want to eliminate Feature Envy because it exposes the internals of one class to another. Sometimes, however, Feature Envy is a necessary evil.
-<details> 
-  <summary><b>Consider the following:<b></summary>
+All else being equal, we want to eliminate Feature Envy because it exposes the internals of one class to another. Sometimes, however, Feature Envy is a necessary evil.Consider the following:
 
 ```java
 public class HourlyEmployeeReport {
@@ -322,16 +332,16 @@ public class HourlyEmployeeReport {
          }
 }
 ```
-</details>
 Clearly, the **reportHours** method envies the **HourlyEmployee** class. On the other hand, we don’t want **HourlyEmployee** to have to know about the format of the report. Moving that format string into the **HourlyEmployee** class would violate several principles of object oriented design. It would couple **HourlyEmployee** to the format of the report, exposing it to changes in that format.
+</details>
 
 <details> 
   <summary><b>[G14]: Функциональная зависть<b></summary>
 
-   Это один из «запахов кода», описанных у Мартина Фаулера [Refactoring]. Для методов класса должны быть важны переменные и функции того класса, которому они принадлежат, а не переменные и функции других классов. Когда метод использует методы доступа другого объекта для манипуляций с его данными, то он _завидует_ области видимости класса этого объекта. Он словно мечтает находиться в другом классе, чтобы иметь прямой доступ к переменным, с которыми он работает.
+Для методов класса должны быть важны переменные и функции того класса, которому они принадлежат, а не переменные и функции других классов. Когда метод использует методы доступа другого объекта для манипуляций с его данными, то он _завидует_ области видимости класса этого объекта. Он словно мечтает находиться в другом классе, чтобы иметь прямой доступ к переменным, с которыми он работает.
 
 <details> 
-  <summary><b>Пример:<b></summary>
+  <summary><b>Пример .java:<b></summary>
 
 ```java
 public class HourlyPayCalculator {
@@ -346,12 +356,9 @@ public class HourlyPayCalculator {
  }
 }
 ```
-</details>
 
-Метод **calculateWeeklyPay** обращается к объекту **HourlyEmployee** за данными для обработки. Метод **calculateWeeklyPay** _завидует_ области видимости HourlyEmployee. Он «желает» получить доступ к внутренней реализации **HourlyEmployee**. В общем случае от функциональной зависти следует избавиться, потому что она предоставляет доступ к «внутренностям» класса другому классу. Впрочем, иногда функциональная зависть оказывается неизбежным злом. 
 
-<details> 
-  <summary><b>Рассмотрим следующий пример: <b></summary>
+Метод **calculateWeeklyPay** обращается к объекту **HourlyEmployee** за данными для обработки. Метод **calculateWeeklyPay** _завидует_ области видимости HourlyEmployee. Он «желает» получить доступ к внутренней реализации **HourlyEmployee**. В общем случае от функциональной зависти следует избавиться, потому что она предоставляет доступ к «внутренностям» класса другому классу. Впрочем, иногда функциональная зависть оказывается неизбежным злом. Следующий пример: 
 
 ```java
 public class HourlyEmployeeReport {
@@ -368,16 +375,17 @@ public class HourlyEmployeeReport {
  }
 }
 ```
-</details>
 
 Очевидно, метод **reportHours** _завидует_ классу **HourlyEmployee**. С другой стороны, мы не хотим, чтобы класс **HourlyEmployee** знал о формате отчета. Перемещение форматной строки в класс **HourlyEmployee** нарушает некоторые принципы объектно-ориентированного проектирования. Такое размещение привязывает **HourlyEmployee** к формату отчета и делает его уязвимым для изменений в этом формате.
+
+</details>
 
 </details>
 
 ## [G15]: Selector Arguments
 There is hardly anything more abominable than a dangling **false** argument at the end of a function call. What does it mean? What would it change if it were **true**? Not only is the purpose of a selector argument difficult to remember, each selector argument combines many functions into one. Selector arguments are just a lazy way to avoid splitting a large function into several smaller functions. 
 <details> 
-  <summary><b>Consider:<b></summary>
+  <summary><b>Example .java:<b></summary>
 
 ```java
  public int calculateWeeklyPay(boolean overtime) {
@@ -391,12 +399,8 @@ There is hardly anything more abominable than a dangling **false** argument at t
  return straightPay + overtimePay;
  }
 ```
-</details>
 
-You call this function with a **true** if overtime is paid as time and a half, and with a **false** if overtime is paid as straight time. It’s bad enough that you must remember what **calculateWeeklyPay(false)** means whenever you happen to stumble across it. But the real shame of a function like this is that the author missed the opportunity to write 
-
-<details> 
-  <summary><b>the following:<b></summary>
+You call this function with a **true** if overtime is paid as time and a half, and with a **false** if overtime is paid as straight time. It’s bad enough that you must remember what **calculateWeeklyPay(false)** means whenever you happen to stumble across it. But the real shame of a function like this is that the author missed the opportunity to write the following:
 
 ```java
  public int straightPay() {
@@ -412,9 +416,10 @@ You call this function with a **true** if overtime is paid as time and a half, a
  return (int) Math.round(bonus);
  }
 ```
-</details>
 
 Of course, selectors need not be **boolean**. They can be enums, integers, or any other type of argument that is used to select the behavior of the function. In general it is better to have many functions than to pass some code into a function to select the behavior.
+
+</details>
 
 <details> 
   <summary><b>[G15]: Аргументы-селекторы<b></summary>
@@ -422,7 +427,7 @@ Of course, selectors need not be **boolean**. They can be enums, integers, or an
    Ничто так не раздражает, как висящий в конце вызова функции аргумент **false**. Зачем он здесь? Что изменится, если этот аргумент будет равен **true**? Смысл селектора трудно запомнить, но дело не только в этом — селектор указывает на объединение нескольких функций в одну. Аргументы-селекторы помогают ленивому программисту избежать разбиения большой функции на несколько меньших. 
 
 <details> 
-  <summary><b>Пример:<b></summary>
+  <summary><b>Пример .java:<b></summary>
 
 ```java
 public int calculateWeeklyPay(boolean overtime) {
@@ -437,11 +442,7 @@ public int calculateWeeklyPay(boolean overtime) {
 }
 ```
 
-</details>
-
-Функция вызывается с аргументом **true** при оплате сверхурочной работы по полуторному тарифу или с аргументом **false** при оплате по стандартному тарифу. Каждый раз, когда вы встречаете вызов **calculateWeeklyPay(false)**, вам приходится вспоминать, что он означает, и это само по себе неприятно. Но по-настоящему плохо то, что автор поленился использовать решение 
-<details> 
-  <summary><b>следующего вида:<b></summary>
+Функция вызывается с аргументом **true** при оплате сверхурочной работы по полуторному тарифу или с аргументом **false** при оплате по стандартному тарифу. Каждый раз, когда вы встречаете вызов **calculateWeeklyPay(false)**, вам приходится вспоминать, что он означает, и это само по себе неприятно. Но по-настоящему плохо то, что автор поленился использовать решение следующего вида:
 
 ```java
 public int straightPay() {
@@ -458,13 +459,18 @@ private int overTimeBonus(int overTimeTenths) {
 }
 ```
 
-</details>
-
 Конечно, селекторы не обязаны быть логическими величинами. Это могут быть элементы перечислений, целые числа или любые другие типы аргументов, в зависимости от которых выбирается поведение функции. В общем случае лучше иметь несколько функций, чем передавать функции признак для выбора поведения.
 </details>
 
+</details>
+
 ## [G16]: Obscured Intent
-We want code to be as expressive as possible. Run-on expressions, Hungarian notation, and magic numbers all obscure the author’s intent. For example, here is the **overTimePay** function as it might have appeared:
+We want code to be as expressive as possible. Run-on expressions, Hungarian notation, and magic numbers all obscure the author’s intent.
+ 
+<details> 
+  <summary><b>Example.java <b></summary>
+
+Here is the **overTimePay** function as it might have appeared:
 
 ```java
  public int m_otCalc() {
@@ -474,12 +480,20 @@ We want code to be as expressive as possible. Run-on expressions, Hungarian nota
  );
  }
 ```
-Small and dense as this might appear, it’s also virtually impenetrable. It is worth taking the time to make the intent of our code visible to our readers.
+Small and dense as this might appear, it’s also virtually impenetrable. 
+</details>
+
+It is worth taking the time to make the intent of our code visible to our readers.
 
 <details> 
   <summary><b>[G16]: Непонятные намерения<b></summary>
 
-   Код должен быть как можно более выразительным. Слишком длинные выражения, венгерская запись, «волшебные числа» — все это скрывает намерения автора. Например, приводившаяся ранее функция **overTimePay** могла бы выглядеть и так:
+   Код должен быть как можно более выразительным. Слишком длинные выражения, венгерская запись, «волшебные числа» — все это скрывает намерения автора. 
+
+<details> 
+  <summary><b>Пример .java <b></summary>
+
+Приводившаяся ранее функция **overTimePay** могла бы выглядеть и так:
 
 ```java
 public int m_otCalc() {
@@ -489,7 +503,11 @@ public int m_otCalc() {
  );
 }
 ```
-Такая запись выглядит компактной и плотной, но разбираться в ней — сущее мучение. Не жалейте времени на то, чтобы сделать намерения своего кода максимально прозрачными для читателей.
+Такая запись выглядит компактной и плотной, но разбираться в ней — сущее мучение. 
+
+</details>
+
+Не жалейте времени на то, чтобы сделать намерения своего кода максимально прозрачными для читателей.
 
 </details>
 
@@ -547,7 +565,6 @@ HourlyPayCalculator.calculatePay(employee, overtimeRate)
 </details>
 
 ## [G19]: Use Explanatory Variables
-Kent Beck wrote about this in his great book _Smalltalk Best Practice Patterns_ and again more recently in his equally great book _Implementation Patterns_.
 One of the more powerful ways to make a program readable is to break the calculations up into intermediate values that are held in variables with meaningful names. 
 
 <details> 
@@ -571,7 +588,7 @@ It is hard to overdo this. More explanatory variables are generally better than 
 <details> 
   <summary><b>[G19]: Используйте пояснительные переменные<b></summary>
 
-   Кент Бек писал об этом в своей великой книге «Smalltalk Best Practice Patterns» [Beck97, p. 108], а затем позднее — в столь же великой книге «Implementation Patterns» [Beck07]. Один из самых эффективных способов улучшения удобочитаемости программы заключается в том, чтобы разбить обработку данных на промежуточные значения, хранящиеся в переменных с содержательными именами.
+Один из самых эффективных способов улучшения удобочитаемости программы заключается в том, чтобы разбить обработку данных на промежуточные значения, хранящиеся в переменных с содержательными именами.
 
 <details> 
   <summary><b>Возьмем следующий пример из FitNesse:<b></summary>
@@ -607,7 +624,7 @@ If you have to look at the implementation (or documentation) of the function to 
 <details> 
   <summary><b>[G20]: Имена функций должны описыватьвыполняемую операцию<b></summary>
 
-   Взгляните на следующий код:
+Взгляните на следующий код:
 ```java
 Date newDate = date.add(5);
 ```
@@ -646,7 +663,10 @@ Before you consider yourself to be done with a function, make sure you understan
 ## [G22]: Make Logical Dependencies Physical
 If one module depends upon another, that dependency should be physical, not just logical. The dependent module should not make assumptions (in other words, logical dependencies) about the module it depends upon. Rather it should explicitly ask that module for all the information it depends upon.
 
-For example, imagine that you are writing a function that prints a plain text report of hours worked by employees. One class named **HourlyReporter** gathers all the data into a convenient form and then passes it to **HourlyReportFormatter** to print it.
+<details> 
+  <summary><b>Example .java<b></summary>
+
+Imagine that you are writing a function that prints a plain text report of hours worked by employees. One class named **HourlyReporter** gathers all the data into a convenient form and then passes it to **HourlyReportFormatter** to print it.
 
 <details> 
   <summary><b>HourlyReporter.java<b></summary>
@@ -694,11 +714,15 @@ This code has a logical dependency that has not been physicalized. It is the con
 The fact that PAGE_SIZE is declared in **HourlyReporter** represents a misplaced responsibility [G17] that causes HourlyReporter to assume that it knows what the page size ought to be. Such an assumption is a logical dependency. **HourlyReporter** depends on the fact that **HourlyReportFormatter** can deal with page sizes of 55. If some implementation of **HourlyReportFormatter** could not deal with such sizes, then there would be an error.
 
 We can physicalize this dependency by creating a new method in **HourlyReportFormatter** named **getMaxPageSize()**. **HourlyReporter** will then call that function rather than using the **PAGE_SIZE** constant.
+</details>
 
 <details> 
   <summary><b>[G22]: Преобразование логических зависимостей в физические<b></summary>
 
    Если один модуль зависит от другого, зависимость должна быть не только логической, но и физической. Зависимый модуль не должен делать никаких редположений (иначе говоря, создавать логические зависимости) относительно того модуля, от которого он зависит. Вместо этого он должен явно запросить у этого модуля всю необходимую информацию.
+
+<details> 
+  <summary><b>Пример .java<b></summary>
 
 Допустим, вы пишете функцию, которая выводит текстовый отчет об отработанном времени. Класс с именем **HourlyReporter** собирает все данные в удобной форме и передает их классу **HourlyReportFormatter** для вывода.
 
@@ -748,6 +772,9 @@ public class HourlyReporter {
 Факт объявления **PAGE_SIZE** в **HourlyReporter** указывает на неверное размещение [G17]. Разработчик полагает, что классу **HourlyReporter** необходимо знать размер страницы. Такое предположение является логической зависимостью. Работа **HourlyReporter** зависит от того факта, что **HourlyReportFormatter** поддерживает размер страницы до 55. Если какая-то реализация **HourlyReportFormatter** не сможет работать с такими страницами, произойдет ошибка.
 
 Чтобы создать физическое представление этой зависимости, мы можем включить в **HourlyReportFormatter** новый метод с именем **getMaxPageSize()**. В дальнейшем **HourlyReporter** вызывает эту функцию вместо того, чтобы использовать константу **PAGE_SIZE**.
+
+</details>
+
 </details>
 
 ## [G23]: Prefer Polymorphism to If/Else or Switch/Case
