@@ -2,15 +2,22 @@
 
 ― C. MacConnell
 
+---
+
 ## [N1]: Choose Descriptive Names
 
 Don’t be too quick to choose a name. Make sure the name is descriptive. Remember that meanings tend to drift as software evolves, so frequently reevaluate the appropriateness of the names you choose.
 
 This is not just a “feel-good” recommendation. Names in software are 90 percent of what make software readable. You need to take the time to choose them wisely and keep them relevant. Names are too important to treat carelessly.
 
+The power of carefully chosen names is that they overload the structure of the code with description. That overloading sets the readers’ expectations about what the other functions in the module do.
+
+<details> 
+  <summary><b>Example .java<b></summary>
+
 Consider the code below. What does it do? If I show you the code with well-chosen names, it will make perfect sense to you, but like this it’s just a hodge-podge of symbols and magic numbers.
 
-```
+```java
  public int score() {
  int score = 0;
  int frame = 0;
@@ -29,17 +36,115 @@ Consider the code below. What does it do? If I show you the code with well-chose
  return score;
  }
 ```
-The power of carefully chosen names is that they overload the structure of the code with description. That overloading sets the readers’ expectations about what the other functions in the module do. You can infer the implementation of isStrike() by looking at the code above. When you read the isStrike method, it will be “pretty much what you expected.”
-
+Here is the code the way it should be written. This snippet is actually less complete than the one above. Yet you can infer immediately what it is trying to do, and you could very likely write the missing functions based on that inferred meaning. The magic numbers are no longer magic, and the structure of the algorithm is compellingly descriptive.
+```java
+ public int score() {
+ int score = 0;
+ int frame = 0;
+ for (int frameNumber = 0; frameNumber < 10; frameNumber++) {
+ if (isStrike(frame)) {
+ score += 10 + nextTwoBallsForStrike(frame);
+ frame += 1;
+ } else if (isSpare(frame)) {
+ score += 10 + nextBallForSpare(frame);
+ frame += 2;
+ } else {
+ score += twoBallsInFrame(frame);
+ frame += 2;
+ }
+ }
+ return score;
+ }
 ```
+
+ You can infer the implementation of **isStrike()** by looking at the code above. When you read the **isStrike** method, it will be “pretty much what you expected.”
+
+```java
 private boolean isStrike(int frame) {
  return rolls[frame] == 10;
  }
 ```
+
+<br>
+<details> 
+  <summary><b>[N1]: Используйте содержательные имена<b></summary>
+<hr>
+
+Не торопитесь с выбором имен. Позаботьтесь о том, чтобы имена были содержательными. Помните, что смысл может изменяться в ходе развития программного продукта; почаще переосмысливайте уместность выбранных вами имен.
+
+Не рассматривайте это как дополнительный «фактор комфортности». Имена в программных продуктах на 90% определяют удобочитаемость кода. Не жалейте времени на то, чтобы выбрать их осмысленно, и поддерживайте их актуальность. Имена слишком важны, чтобы относиться к ним легкомысленно.
+
+Сила хорошо выбранных имен заключается в том, что они дополняют структуру кода описаниями. На основании этих описаний у читателя формируются определенные предположения по поводу того, что делают другие функции модуля.
+
+<details> 
+  <summary><b>Пример .java<b></summary>
+
+Возьмем следующий код. Что он делает? Когда я представлю вам тот же код с нормально выбранными именами, вы моментально поймете его смысл, но в этом виде он представляет собой мешанину из символов и «волшебных чисел».
+
+```java
+public int x() {
+ int q = 0;
+ int z = 0;
+ for (int kk = 0; kk < 10; kk++) {
+ if (l[z] == 10)
+ {
+ q += 10 + (l[z + 1] + l[z + 2]);
+ z += 1;
+ }
+ else if (l[z] + l[z + 1] == 10)
+ {
+ q += 10 + l[z + 2];
+ z += 2;
+ } else {
+ q += l[z] + l[z + 1];
+ z += 2;
+ }
+ }
+ return q;
+ }
+```
+
+А вот как должен был выглядеть этот код. Вообще говоря, этот фрагмент чуть менее полон, чем приведенный выше. И все же вы сразу догадаетесь, что мы пытаемся сделать, и с большой вероятностью сможете написать отсутствующие функции, основываясь на своих предположениях. «Волшебные числа» перестали быть волшебными, а структура алгоритма радует своей очевидностью.
+```java
+public int score() {
+ int score = 0;
+ int frame = 0;
+ for (int frameNumber = 0; frameNumber < 10; frameNumber++) {
+ if (isStrike(frame)) {
+ score += 10 + nextTwoBallsForStrike(frame);
+ frame += 1;
+ } else if (isSpare(frame)) {
+ score += 10 + nextBallForSpare(frame);
+ frame += 2;
+ } else {
+ score += twoBallsInFrame(frame);
+frame += 2;
+ }
+ }
+ return score;
+}
+```
+Взглянув на приведенный код, вы сможете представить себе примерную реализацию **isStrike()**. А при чтении метода **isStrike()** становится очевидно, что
+он делает «примерно то, что предполагалось».
+```java
+private boolean isStrike(int frame) {
+ return rolls[frame] == 10;
+}
+```
+</details> 
+</details>
+
+---
+
 ## [N2]: Choose Names at the Appropriate Level of Abstraction
 
-Don’t pick names that communicate implementation; choose names the reflect the level of abstraction of the class or function you are working in. This is hard to do. Again, people are just too good at mixing levels of abstractions. Each time you make a pass over your code, you will likely find some variable that is named at too low a level. You should take the opportunity to change those names when you find them. Making code readable requires a dedication to continuous improvement. Consider the Modem interface below:
-```
+Don’t pick names that communicate implementation; choose names the reflect the level of abstraction of the class or function you are working in. This is hard to do. Again, people are just too good at mixing levels of abstractions. Each time you make a pass over your code, you will likely find some variable that is named at too low a level. You should take the opportunity to change those names when you find them. Making code readable requires a dedication to continuous improvement.
+
+<details> 
+  <summary><b>Example .java<b></summary>
+
+ Consider the Modem interface below:
+```java
 public interface Modem {
  boolean dial(String phoneNumber);
  boolean disconnect();
@@ -49,7 +154,7 @@ public interface Modem {
 }
 ```
 At first this looks fine. The functions all seem appropriate. Indeed, for many applications they are. But now consider an application in which some modems aren’t connected by dialling. Rather they are connected permanently by hard wiring them together (think of the cable modems that provide Internet access to most homes nowadays). Perhaps some are connected by sending a port number to a switch over a USB connection. Clearly the notion of phone numbers is at the wrong level of abstraction. A better naming strategy for this scenario might be:
-```
+```java
 public interface Modem {
  boolean connect(String connectionLocator);
  boolean disconnect();
@@ -59,17 +164,75 @@ public interface Modem {
 }
 ```
 Now the names don’t make any commitments about phone numbers. They can still be used for phone numbers, or they could be used for any other kind of connection strategy. 
+</details> 
+
+<br>
+<details> 
+  <summary><b>[N2]: Выбирайте имена на подходящем уровне абстракции<b></summary>
+<hr>
+
+Не используйте имена, передающие информацию о реализации. Имена должны отражать уровень абстракции, на котором работает класс или функция. Сделать это непросто — и снова потому, что люди слишком хорошо справляются со смешением разных уровней абстракции. При каждом просмотре кода вам с большой вероятностью попадется переменная, имя которой выбрано на слишком низком уровне. Воспользуйтесь случаем и измените его. Чтобы ваш код хорошо читался, вы должны серьезно относиться к его непрерывному совершенствованию. 
+
+<details> 
+  <summary><b>Пример .java<b></summary>
+
+Возьмем следующий интерфейс Modem:
+```java
+public interface Modem {
+ boolean dial(String phoneNumber);
+ boolean disconnect();
+ boolean send(char c);
+ char recv();
+ String getConnectedPhoneNumber();
+}
+```
+На первый взгляд все хорошо — имена функций выглядят разумно. В самом деле, во многих приложениях они точно соответствуют выполняемым операциям. А если для установления связи используется не коммутируемое подключение, а какой-то другой механизм? Например, модемы могут связываться на физическом уровне (как кабельные модемы, обеспечивающие доступ к Интернету во многих домах). А может быть, связь устанавливается посредством отправки номера порта коммутатору через интерфейс USB. Разумеется, концепция телефонных номеров в таких случаях относится к неверному уровню абстракции.
+
+Более правильная стратегия выбора имен в таких сценариях может выглядеть так:
+```java
+public interface Modem {
+ boolean connect(String connectionLocator);
+ boolean disconnect();
+ boolean send(char c);
+ char recv();
+ String getConnectedLocator();
+}
+```
+Теперь имена функций никак не ассоциируются с телефонными номерами. Они могут использоваться как для подключения по телефонной линии, так и для любой другой стратегии подключения.
+</details> 
+</details> 
+
+---
 
 ## [N3]: Use Standard Nomenclature Where Possible
-Names are easier to understand if they are based on existing convention or usage. For example, if you are using the DECORATOR pattern, you should use the word Decorator in the names of the decorating classes. For example, AutoHangupModemDecorator might be the name of a class that decorates a Modem with the ability to automatically hang up at the end of a session.
 
-Patterns are just one kind of standard. In Java, for example, functions that convert objects to string representations are often named toString. It is better to follow conventions like these than to invent your own.
+Names are easier to understand if they are based on existing convention or usage. For example, if you are using the DECORATOR pattern, you should use the word **Decorator** in the names of the decorating classes. For example, **AutoHangupModemDecorator** might be the name of a class that decorates a **Modem** with the ability to automatically hang up at the end of a session.
+
+Patterns are just one kind of standard. In Java, for example, functions that convert objects to string representations are often named **toString**. It is better to follow conventions like these than to invent your own.
 
 Teams will often invent their own standard system of names for a particular project. Eric Evans refers to this as a ubiquitous language for the project. Your code should use the terms from this language extensively. In short, the more you can use names that are overloaded with special meanings that are relevant to your project, the easier it will be for readers to know what your code is talking about.
 
+<br>
+<details> 
+  <summary><b>[N3]: По возможности используйте стандартную номенклатуру<b></summary>
+<hr>
+
+Имена проще понять, если они основаны на существующих конвенциях или стандартных обозначениях. Например, при использовании паттерна ДЕКОРАТОР можно включить в имена декорирующих классов слово **Decorator**. Например, имя **AutoHangupModemDecorator** может быть присвоено классу, который дополняет класс **Modem** возможностью автоматического разрыва связи в конце сеанса.
+
+Паттерны составляют лишь одну разновидность стандартов. Например, в языке Java функции, преобразующие объекты в строковые представления, часто называются **toString**. Лучше следовать подобным стандартным конвенциям, чем изобретать их заново.
+
+Группы часто разрабатывают собственные стандартные системы имен для конкретного проекта. Эрик Эванс (Eric Evans) называет их всеобщим языком проекта. Широко используйте термины этого языка в своем коде. Чем больше вы используете имена, переопределенные специальным смыслом, относящимся к вашему конкретному проекту, тем проще читателю понять, о чем идет речь в вашем коде.
+</details> 
+
+---
+
 ## [N4]: Unambiguous Names
-Choose names that make the workings of a function or variable unambiguous. Consider this example from FitNesse:
-```
+Choose names that make the workings of a function or variable unambiguous.
+
+<details> 
+  <summary><b>Example .java<b></summary>
+
+```java
 private String doRename() throws Exception
 {
  if(refactorReferences)
@@ -83,12 +246,50 @@ private String doRename() throws Exception
 The name of this function does not say what the function does except in broad and vague terms. This is emphasized by the fact that there is a function named renamePage inside the function named doRename! What do the names tell you about the difference between the two functions? Nothing.
 
 A better name for that function is renamePageAndOptionallyAllReferences. This may seem long, and it is, but it’s only called from one place in the module, so it’s explanatory value outweighs the length. 
+</details> 
+
+<br>
+<details> 
+  <summary><b>[N2]: Недвусмысленные имена<b></summary>
+<hr>
+
+Выбирайте имена, которые максимально недвусмысленно передают назначение функции или переменной.
+
+<details> 
+  <summary><b>Пример .java<b></summary>
+
+```java
+private String doRename() throws Exception
+{
+ if(refactorReferences)
+ renameReferences();
+ renamePage();
+ pathToRename.removeNameFromEnd();
+ pathToRename.addNameToEnd(newName);
+ return PathParser.render(pathToRename);
+}
+```
+Имя функции получилось слишком общим и расплывчатым; оно ничего не говорит о том, что делает функция. Ситуацию усугубляет тот факт, что в функции с именем doRename находится функция renamePage! Что можно сказать о различиях между этими функциями по их именам? Ничего.
+
+Функцию было бы правильнее назвать renamePageAndOptionallyAllReferences. На первый взгляд имя кажется слишком длинным, но функция вызывается только
+из одной точки модуля, поэтому ее документирующая ценность перевешивает длину.
+
+</details> 
+</details> 
+
+---
 
 ## [N5]: Use Long Names for Long Scopes
 
 The length of a name should be related to the length of the scope. You can use very short variable names for tiny scopes, but for big scopes you should use longer names. 
-Variable names like i and j are just fine if their scope is five lines long. Consider this snippet from the old standard “Bowling Game”:
-```
+
+Variable names like i and j are just fine if their scope is five lines long. 
+
+<details> 
+  <summary><b>Example .java<b></summary>
+
+Consider this snippet from the old standard “Bowling Game”:
+```java
 private void rollMany(int n, int pins)
 {
  for (int i=0; i<n; i++)
@@ -96,14 +297,57 @@ private void rollMany(int n, int pins)
 }
 ```
 This is perfectly clear and would be obfuscated if the variable i were replaced with something annoying like rollCount. On the other hand, variables and functions with short names lose their meaning over long distances. So the longer the scope of the name, the longer and more precise the name should be.
+</details> 
+
+<br>
+<details> 
+  <summary><b>[N5]: Используйте длинные имена для длинных областей видимости<b></summary>
+<hr>
+
+Длина имени должна соответствовать длине его области видимости. Переменным с крошечной областью видимости можно присваивать очень короткие имена, но у переменных с большей областью видимости имена должны быть длинными.
+
+Если область видимости переменной составляет всего пять строк, то переменной можно присвоить имя i или j.
+
+<details> 
+  <summary><b>Пример .java<b></summary>
+
+Возьмем следующий фрагмент из старой стандартной игры «Bowling»:
+```java
+private void rollMany(int n, int pins)
+{
+ for (int i=0; i<n; i++)
+ g.roll(pins);
+}
+```
+Смысл переменной **i** абсолютно очевиден. Какое-нибудь раздражающее имя вида **rollCount** только затемнило бы смысл этого тривиального кода. С другой стороны, смысл коротких имен переменных и функций рассеивается на длинных дистанциях. Таким образом, чем длиннее область видимости имени, тем более длинным и точным должно быть ее имя.
+
+</details> 
+</details> 
+
+---
 
 ## [N6]: Avoid Encodings
-Names should not be encoded with type or scope information. Prefixes such as m_ or f are useless in today’s environments. Also project and/or subsystem encodings such as vis_ (for visual imaging system) are distracting and redundant. Again, today’s environments provide all that information without having to mangle the names. Keep your names free of Hungarian pollution.
+Names should not be encoded with type or scope information. Prefixes such as **m_** or **f** are useless in today’s environments. Also project and/or subsystem encodings such as **vis_** (for visual imaging system) are distracting and redundant. Again, today’s environments provide all that information without having to mangle the names. Keep your names free of Hungarian pollution.
+
+<br>
+<details> 
+  <summary><b>[N6]: Избегайте кодирования<b></summary>
+<hr>
+
+Информация о типе или области видимости не должна кодироваться в именах. Префиксы вида **m_** или **f** бессмысленны в современных средах. Кроме того, информация о проекте и/или подсистеме (например, префикс **vis_** для подсистемы визуализации) также отвлекает читателя и является избыточной. Cовременные среды разработки позволяют получить всю необходимую информацию без уродования имен. Поддерживайте чистоту в своих именах, не загрязняйте их венгерской записью.
+
+</details> 
+
+---
 
 ## [N7]: Names Should Describe Side-Effects
 
-Names should describe everything that a function, variable, or class is or does. Don’t hide side effects with a name. Don’t use a simple verb to describe a function that does more than just that simple action. For example, consider this code from TestNG:
-```
+Names should describe everything that a function, variable, or class is or does. Don’t hide side effects with a name. Don’t use a simple verb to describe a function that does more than just that simple action. 
+
+<details> 
+  <summary><b>Example .java<b></summary>
+
+```java
 public ObjectOutputStream getOos() throws IOException {
 if (m_oos == null) {
 m_oos = new ObjectOutputStream(m_socket.getOutputStream());
@@ -112,6 +356,31 @@ return m_oos;
 }
 ```
 This function does a bit more than get an “oos”; it creates the “oos” if it hasn’t been created already. Thus, a better name might be createOrReturnOos.
+</details> 
+
+<br>
+<details> 
+  <summary><b>[N7]: Имена должны описывать побочные эффекты<b></summary>
+<hr>
+
+Имена должны описывать все, что делает функция, переменная или класс. Не скрывайте побочные эффекты за именами. Не используйте простые глаголы для
+описания функции, которая делает что-то помимо этой простой операции. 
+
+<details> 
+  <summary><b>Пример .java<b></summary>
+
+```java
+public ObjectOutputStream getOos() throws IOException {
+ if (m_oos == null) {
+ m_oos = new ObjectOutputStream(m_socket.getOutputStream());
+ }
+ return m_oos;
+}
+```
+
+Функция не ограничивается простым получением **m_oos**; она создает объект **m_oos**, если он не был создан ранее. Таким образом, эту функцию было бы правильнее назвать **createOrReturnOos**.
+</details> 
+</details> 
 
 
 
