@@ -245,9 +245,9 @@ private String doRename() throws Exception
  return PathParser.render(pathToRename);
 }
 ```
-The name of this function does not say what the function does except in broad and vague terms. This is emphasized by the fact that there is a function named renamePage inside the function named doRename! What do the names tell you about the difference between the two functions? Nothing.
+The name of this function does not say what the function does except in broad and vague terms. This is emphasized by the fact that there is a function named **renamePage** inside the function named **doRename**! What do the names tell you about the difference between the two functions? Nothing.
 
-A better name for that function is renamePageAndOptionallyAllReferences. This may seem long, and it is, but it’s only called from one place in the module, so it’s explanatory value outweighs the length. 
+A better name for that function is **renamePageAndOptionallyAllReferences**. This may seem long, and it is, but it’s only called from one place in the module, so it’s explanatory value outweighs the length. 
 </details> 
 
 <br>
@@ -271,9 +271,9 @@ private String doRename() throws Exception
  return PathParser.render(pathToRename);
 }
 ```
-Имя функции получилось слишком общим и расплывчатым; оно ничего не говорит о том, что делает функция. Ситуацию усугубляет тот факт, что в функции с именем doRename находится функция renamePage! Что можно сказать о различиях между этими функциями по их именам? Ничего.
+Имя функции получилось слишком общим и расплывчатым; оно ничего не говорит о том, что делает функция. Ситуацию усугубляет тот факт, что в функции с именем **doRename** находится функция **renamePage**! Что можно сказать о различиях между этими функциями по их именам? Ничего.
 
-Функцию было бы правильнее назвать renamePageAndOptionallyAllReferences. На первый взгляд имя кажется слишком длинным, но функция вызывается только
+Функцию было бы правильнее назвать **renamePageAndOptionallyAllReferences**. На первый взгляд имя кажется слишком длинным, но функция вызывается только
 из одной точки модуля, поэтому ее документирующая ценность перевешивает длину.
 
 </details> 
