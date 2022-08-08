@@ -1,14 +1,19 @@
+---
+
 ## [G1]: Multiple Languages in One Source File
 
 Today’s modern programming environments make it possible to put many different languages into a single source file. For example, a Java source file might contain snippets of XML, HTML, YAML, JavaDoc, English, JavaScript, and so on. For another example, in addition to HTML a JSP file might contain Java, a tag library syntax, English comments, Javadocs, XML, JavaScript, and so forth. This is confusing at best and carelessly sloppy at worst.The ideal is for a source file to contain one, and only one, language. Realistically, we will probably have to use more than one. But we should take pains to minimize both the number and extent of extra languages in our source files.
-
+<br>
+<br>
 <details> 
   <summary><b>[G1]: Несколько языков в одном исходном файле<b></summary>
-
+  <hr>
    Современные среды программирования позволяют объединять в одном исходном файле код, написанный на разных языках. Например, исходный файл на языке Java может содержать вставки XML, HTML, YAML, JavaDoc, English, JavaScript и т. д. Или, скажем, наряду с кодом HTML в файле JSP может присутствовать код Java, синтаксис библиотеки тегов, комментарии на английском языке, комментарии Javadoc, XML, JavaScript и т. д. В лучшем случае результат получается запутанным, а в худшем — неаккуратным и ненадежным.
 
 В идеале исходный файл должен содержать код на одном — и только одном! — языке. На практике без смешения языков обойтись, скорее всего, не удастся. Но по крайней мере следует свести к минимуму как количество, так и объем кода на дополнительных языках в исходных файлах.
 </details>
+
+---
 
 ## [G2]: Obvious Behavior Is Unimplemented
 
@@ -22,26 +27,27 @@ A function that translates the name of a day to an **enum** that represents the 
 Day day = DayDate.StringToDay(String dayName);
 ```
 We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We would also expect the common abbreviations to be translated, and we would expect the function to ignore case. When an obvious behavior is not implemented, readers and users of the code can no longer depend on their intuition about function names. They lose their trust in the original author and must fall back on reading the details of the code.
-
 </details>
 
+<br>
 <details> 
   <summary><b>[G2]: Очевидное поведение не реализовано<b></summary>
-
-   Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. 
+    <hr>
+Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. 
 
 <details> 
   <summary><b>Пример .java<b></summary>
+  <br>
 Имеется функция, которая преобразует название дня недели в элемент **перечисления**, представляющий этот день.
 
 ```java
 Day day = DayDate.StringToDay(String dayName);
 ```
-Логично ожидать, что строка **"Monday"** будет преобразована в **Day.MONDAY**. Также можно ожидать, что будут поддерживаться стандартные сокращения дней недели,а регистр символов будет игнорироваться. Если очевидное поведение не реализовано, читатели и пользователи кода перестают полагаться на свою интуицию в отношении имен функций. Они теряют доверие к автору кода и им приходится разбираться во всех подробностях реализации.
-
+Логично ожидать, что строка **"Monday"** будет преобразована в **Day.MONDAY**. Также можно ожидать, что будут поддерживаться стандартные сокращения дней недели, а регистр символов будет игнорироваться. Если очевидное поведение не реализовано, читатели и пользователи кода перестают полагаться на свою интуицию в отношении имен функций. Они теряют доверие к автору кода и им приходится разбираться во всех подробностях реализации.
+</details>
 </details>
 
-</details>
+---
 
 ## [G3]: Incorrect Behavior at the Boundaries
 
@@ -49,26 +55,30 @@ It seems obvious to say that code should behave correctly. The problem is that w
 
 There is no replacement for due diligence. Every boundary condition, every corner case, every quirk and exception represents something that can confound an elegant and intuitive algorithm. *Don’t rely on your intuition*. Look for every boundary condition and write a test for it.
 
+<br>
 <details> 
   <summary><b>[G3]: Некорректное граничное поведение<b></summary>
-
-   Код должен работать правильно — вроде бы очевидное утверждение. Беда в том, что мы редко понимаем, насколько сложным бывает правильное поведение. Разработчики часто пишут функции, которые в их представлении работают, а затем доверяются своей интуиции вместо того, чтобы тщательно проверить работоспособность своего кода во всех граничных и особых ситуациях.
+  <hr>
+Код должен работать правильно — вроде бы очевидное утверждение. Беда в том, что мы редко понимаем, насколько сложным бывает правильное поведение. Разработчики часто пишут функции, которые в их представлении работают, а затем доверяются своей интуиции вместо того, чтобы тщательно проверить работоспособность своего кода во всех граничных и особых ситуациях.
 
 Усердие и терпение ничем не заменить. Каждая граничная ситуация, каждый необычный и особый случай способны нарушить работу элегантного и интуитивного алгоритма. *Не полагайтесь на свою интуицию*. Найдите каждое граничное условие и напишите для него тест.
-
 </details>
+
+---
 
 ## [G4]: Overridden Safeties
 
 It is risky to override safeties. Exerting manual control over **serialVersionUID** may be necessary, but it is always risky. Turning off certain compiler warnings (or all warnings!) may help you get the build to succeed, but at the risk of endless debugging sessions. Turning off failing tests and telling yourself you’ll get them to pass later is as bad as pretending your credit cards are free money.
 
+<br>
 <details> 
   <summary><b>[G4]: Отключенные средства безопасности<b></summary>
-
+  <hr>
 Отключать средства безопасности рискованно. Ручное управление **serialVersionUID** бывает необходимо, но оно всегда сопряжено с риском. Иногда отключение
 некоторых (или всех!) предупреждений компилятора позволяет успешно построить программу, но при этом вы рискуете бесконечными отладочными сеансами. Не отключайте сбойные тесты, обещая себе, что вы заставите их проходить позднее, — это так же неразумно, как считать кредитную карту источником бесплатных денег.
-
 </details>
+
+---
 
 ## [G5]: Duplication
 
@@ -84,9 +94,10 @@ Indeed, most of the design patterns that have appeared in the last fifteen years
 
 Find and eliminate duplication wherever you can.
 
+<br>
 <details> 
   <summary><b>[G5]: Дублирование<b></summary>
-
+  <hr>
 Каждый раз, когда в программе встречается повторяющийся код, он указывает на упущенную возможность для абстракции. Возможно, дубликат мог бы стать
 функцией или даже отдельным классом. «Сворачивая» дублирование в подобные абстракции, вы расширяете лексикон языка программирования. Другие программисты могут воспользоваться созданными вами абстрактными концепциями. Повышение уровня абстракции ускоряет программирование и снижает вероятность ошибок.
 
@@ -103,6 +114,8 @@ Find and eliminate duplication wherever you can.
 
 </details>
 
+---
+
 ## [G6]: Code at Wrong Level of Abstraction
 It is important to create abstractions that separate higher level general concepts from lower level detailed concepts. Sometimes we do this by creating abstract classes to hold the higher level concepts and derivatives to hold the lower level concepts. When we do this, we need to make sure that the separation is complete. We want *all* the lower level concepts to be in the derivatives and *all* the higher level concepts to be in the base class.
 
@@ -113,8 +126,7 @@ Constants, variables, or utility functions that pertain only to the detailed imp
 
 This rule also pertains to source files, components, and modules. Good software design requires that we separate concepts at different levels and place them in different containers. Sometimes these containers are base classes or derivatives and sometimes they are source files, modules, or components. Whatever the case may be, the separation needs to be complete. We don’t want lower and higher level concepts mixed together. 
 
-<details> 
-  <summary><b>Consider the following code:<b></summary>
+Consider the following code:
 
 ```java
 public interface Stack {
@@ -125,7 +137,6 @@ public interface Stack {
  class FullException extends Exception {}
 }
 ```
-</details>
 
 The **percentFull** function is at the wrong level of abstraction. Although there are many implementations of **Stack** where the concept of _fullness_ is reasonable, there are other implementations that simply _could not know_ how full they are. So the function would be better placed in a derivative interface such as **BoundedStack**.
 
@@ -138,9 +149,10 @@ Implementing the function to return 0 would be telling a lie.
 The point is that you cannot lie or fake your way out of a misplaced abstraction. Isolating abstractions is one of the hardest things that software evelopers do, and there is no quick fix when you get it wrong.
 </details>
 
+<br>
 <details> 
   <summary><b>[G6]: Код на неверном уровне абстракции<b></summary>
-
+  <hr>
    В программировании важную роль играют абстракции, отделяющие высокоуровневые общие концепции от низкоуровневых подробностей. Иногда эта задача решается созданием абстрактных классов, содержащих высокоуровневые концепции, и производных классов, в которых хранятся низкоуровневые концепции. Действуя подобным образом, необходимо позаботиться о том, чтобы разделение было полным. Все низкоуровневые концепции должны быть сосредоточены в производных классах, а все высокоуровневые концепции объединяются в базовом классе.
 
 <details> 
@@ -150,9 +162,7 @@ The point is that you cannot lie or fake your way out of a misplaced abstraction
 
 Правило также относится к исходным файлам, компонентам и модулям. Качественное проектирование требует, чтобы концепции разделялись на разных уровнях и размещались в разных контейнерах. Иногда такими контейнерами являются базовые и производные классы; в других случаях это могут быть исходные файлы, модули или компоненты. Но какое бы решение ни было выбрано в конкретном случае, разделение должно быть полным. Высокоуровневые и низкоуровневые концепции не должны смешиваться.
 
-<details> 
-  <summary><b>Рассмотрим следующий фрагмент:<b></summary>
-
+Рассмотрим следующий фрагмент:
 ```java
 public interface Stack {
  Object pop() throws EmptyException;
@@ -175,8 +185,9 @@ stack.percentFull() < 50.0.
 
 Суть в том, что ложь и фикции не способны компенсировать неверного размещения абстракций. Разделение абстракций — одна из самых сложных задач, решаемых разработчиками. Если выбор сделан неверно, не надейтесь, что вам удастся найти простое обходное решение.
 </details>
-
 </details>
+
+---
 
 ## [G7]: Base Classes Depending on Their Derivatives
 The most common reason for partitioning concepts into base and derivative classes is so that the higher level base class concepts can be independent of the lower level derivative class concepts. Therefore, when we see base classes mentioning the names of their derivatives, we suspect a problem. In general, base classes should know nothing about their derivatives.
@@ -259,7 +270,7 @@ Simple consistency like this, when reliably applied, can make code much easier t
 
    Если некая операция выполняется определенным образом, то и все похожие операции должны выполняться так же. Это правило возвращает нас к «принципу наименьшего удивления». Ответственно подходите к выбору новых схем и обозначений, а если уж выбрали — продолжайте следовать им.
 
-Если в функцию включена переменная response для хранения данных **HttpServletResponse**, будьте последовательны и используйте такое же имя переменной в других функциях, работающих с объектами **HttpServletResponse**. Если метод называется **processVerificationRequest**, присваивайте похожие имена (например, **processDeletionRequest**) методам, обрабатывающим другие запросы. 
+Если в функцию включена переменная **response** для хранения данных **HttpServletResponse**, будьте последовательны и используйте такое же имя переменной в других функциях, работающих с объектами **HttpServletResponse**. Если метод называется **processVerificationRequest**, присваивайте похожие имена (например, **processDeletionRequest**) методам, обрабатывающим другие запросы. 
 
 Последовательное соблюдение подобных схем и правил существенно упрощает чтение и модификацию кода.
 
@@ -512,29 +523,52 @@ public int m_otCalc() {
 </details>
 
 ## [G17]: Misplaced Responsibility
-One of the most important decisions a software developer can make is where to put code. For example, where should the **PI** constant go? Should it be in the **Math** class? Perhaps it belongs in the **Trigonometry** class? Or maybe in the **Circle** class?
+One of the most important decisions a software developer can make is where to put code. The principle of least surprise comes into play here. 
 
-The principle of least surprise comes into play here. Code should be placed where a reader would naturally expect it to be. The **PI** constant should go where the trig functions are declared. The OVERTIME_RATE constant should be declared in the **HourlyPayCalculator** class. 
+<details> 
+  <summary><b>Example<b></summary>
+Where should the **PI** constant go? Should it be in the **Math** class? Perhaps it belongs in the **Trigonometry** class? Or maybe in the **Circle** class?
 
-Sometimes we get “clever” about where to put certain functionality. We’ll put it in a function that’s convenient for us, but not necessarily intuitive to the reader. For example, perhaps we need to print a report with the total of hours that an employee worked. We could sum up those hours in the code that prints the report, or we could try to keep a running total in the code that accepts time cards. 
+Code should be placed where a reader would naturally expect it to be. The **PI** constant should go where the trig functions are declared. The **OVERTIME_RATE** constant should be declared in the **HourlyPayCalculator** class. 
+</details>
+
+Sometimes we get “clever” about where to put certain functionality. We’ll put it in a function that’s convenient for us, but not necessarily intuitive to the reader. 
+
+<details> 
+  <summary><b>Example<b></summary>
+
+Perhaps we need to print a report with the total of hours that an employee worked. We could sum up those hours in the code that prints the report, or we could try to keep a running total in the code that accepts time cards. 
 
 One way to make this decision is to look at the names of the functions. Let’s say that our report module has a function named **getTotalHours**. Let’s also say that the module that accepts time cards has a **saveTimeCard** function. Which of these two functions, by it’s name, implies that it calculates the total? The answer should be obvious.
 
 Clearly, there are sometimes performance reasons why the total should be calculated as time cards are accepted rather than when the report is printed. That’s fine, but the names of the functions ought to reflect this. For example, there should be a **computeRunningTotalOfHours** function in the timecard module. 
 
+</details>
+
 <details> 
   <summary><b>[G17]: Неверное размещение<b></summary>
 
-Одно из самых важных решений, принимаемых разработчиком, — выбор места для размещения кода. Например, где следует объявить константу **PI**? В классе **Math**? А может, ей место в классе **Trigonometry**? Или в классе **Circle**?
+Одно из самых важных решений, принимаемых разработчиком, — выбор места для размещения кода. В игру вступает принцип наименьшего удивления. Код следует размещать там, где читатель ожидает его увидеть.
 
-В игру вступает принцип наименьшего удивления. Код следует размещать там, где читатель ожидает его увидеть. Константа PI должна находиться там, где 
-бъявляются тригонометрические функции. Константа OVERTIME_RATE объявляется в классе **HourlyPayCalculator**.
+<details> 
+  <summary><b>Пример<b></summary>
+Где следует объявить константу **PI**? В классе **Math**? А может, ей место в классе **Trigonometry**? Или в классе **Circle**?
 
-Иногда мы пытаемся «творчески» подойти к размещению функциональности. Мы размещаем ее в месте, удобном для нас, но это не всегда выглядит естественно для читателя кода. Предположим, потребовалось напечатать отчет с общим количеством отработанных часов. Мы можем просуммировать часы в коде, печатающем отчет, или же накапливать сумму в коде обработки учетных карточек рабочего времени.
+Константа PI должна находиться там, где объявляются тригонометрические функции. Константа **OVERTIME_RATE** объявляется в классе **HourlyPayCalculator**.
+</details>
+
+Иногда мы пытаемся «творчески» подойти к размещению функциональности. Мы размещаем ее в месте, удобном для нас, но это не всегда выглядит естественно для читателя кода. 
+
+<details> 
+  <summary><b>Пример<b></summary>
+
+Предположим, потребовалось напечатать отчет с общим количеством отработанных часов. Мы можем просуммировать часы в коде, печатающем отчет, или же накапливать сумму в коде обработки учетных карточек рабочего времени.
 
 Чтобы принять решение, можно посмотреть на имена функций. Допустим, в модуле отчетов присутствует функция с именем **getTotalHours**, а в модуле обработки учетных карточек присутствует функция **saveTimeCard**. Какая из этих двух функций, если судить по имени, наводит на мысль о вычислении суммы? Ответ очевиден.
 
-Очевидно, по соображениям производительности сумму правильнее вычислять при обработке карточек, а не при печати отчета. Все верно, но этот факт должен быть отражен в именах функций. Например, в модуле обработки учетных карточек должна присутствовать функция **computeRunningTotalOfHours**.
+Очевидно, по соображениям производительности сумму правильнее вычислять при обработке карточек, а не при печати отчета. Все верно, но этот факт должен быть отражен в именах функций. Например, в модуле обработки учетных карточек должна присутствовать функция **computeRunningTotalOfHours**..
+</details>
+
 </details>
 
 ## [G18]: Inappropriate Static
@@ -555,13 +589,16 @@ should be a nonstatic member function of **Employee**.
 
 In general you should prefer nonstatic methods to static methods. When in doubt, make the function nonstatic. If you really want a function to be static, make sure that there is no chance that you’ll want it to behave polymorphically.
 
+---
+
 <details> 
   <summary><b>[G18]: Неуместные статические методы<b></summary>
-
+<br>
    **Math.max(double a, double b)** — хороший статический метод. Он работает не с одним экземпляром; в самом деле, запись вида **new Math().max(a,b)** или **даже a.max(b)** выглядела бы довольно глупо. Все данные, используемые **max**, берутся из двух аргументов, а не из некоего объекта-«владельца». А главное, что метод **Math.max** почти наверняка не потребуется делать полиморфным.
 
 Но иногда мы пишем статические функции, которые статическими быть не должны. 
-details> 
+
+<details>
   <summary><b>Пример .java<b></summary>
 
 ```java
@@ -572,6 +609,7 @@ HourlyPayCalculator.calculatePay(employee, overtimeRate)
 </details>
 
 В общем случае отдавайте предпочтение нестатическим методам перед статическими. Если сомневаетесь, сделайте функцию нестатической. Если вы твердо верены, что функция должна быть статической, удостоверьтесь в том, что от нее не потребуется полиморфное поведение.
+
 </details>
 
 ## [G19]: Use Explanatory Variables
@@ -927,20 +965,34 @@ Enforce design decisions with structure over convention. Naming conventions are 
    Воплощайте архитектурные решения на уровне структуры кода; она важнее стандартов и конвенций. Содержательные имена полезны, но структура, заставляющая пользователя соблюдать установленные правила, важнее. Например, конструкции **switch/case** с хорошо выбранными именами элементов перечисления уступают базовым классам с абстрактными методами. Ничто не вынуждает пользователя применять одинаковую реализацию **switch/case** во всех случаях; с другой стороны, базовые классы заставляют его реализовать все абстрактные методы в конкретных классах.
 </details>
 
+---
+
 ## [G28]: Encapsulate Conditionals
+
 Boolean logic is hard enough to understand without having to see it in the context of an **if** or **while** statement. Extract functions that explain the intent of the conditional.
-For example:
+
+<details> 
+  <summary><b>Example .java</summary>
+
 ```java
 if (shouldBeDeleted(timer))
-```java
-is preferable to
 ```
+is preferable to
+```java
 if (timer.hasExpired() && !timer.isRecurrent())
 ```
+</details>
+
+<br>
 <details> 
   <summary><b>[G28]: Инкапсулируйте условные конструкции<b></summary>
+  <hr>
 
-   В булевской логике достаточно трудно разобраться и вне контекста команд **if** или **while**. Выделите в программе функции, объясняющие намерения условной конструкции. Например, команда 
+В булевской логике достаточно трудно разобраться и вне контекста команд **if** или **while**. Выделите в программе функции, объясняющие намерения условной конструкции. 
+
+<details> 
+  <summary><b>Пример .java</summary>
+
 ```java
 if (shouldBeDeleted(timer))
 ```
@@ -949,6 +1001,9 @@ if (shouldBeDeleted(timer))
 if (timer.hasExpired() && !timer.isRecurrent())
 ```
 </details>
+</details>
+
+---
 
 ## G29: Avoid Negative Conditionals
 Negatives are just a bit harder to understand than positives. So, when possible, conditionals should be expressed as positives. 
