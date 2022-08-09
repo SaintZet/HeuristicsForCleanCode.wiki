@@ -1,6 +1,6 @@
-> “Our main problem seems to be that we are improving methods, but we are confused about the goals.”
+> “Programming is about breaking something big and impossible into something small and quite real.”
 
-― Albert Einstein
+― Jazzwant
 
 ---
 
