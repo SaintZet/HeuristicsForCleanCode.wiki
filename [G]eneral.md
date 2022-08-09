@@ -340,7 +340,7 @@ Of what use is a default constructor with no implementation? All it serves to do
 
 ---
 
-## G13: Artificial Coupling
+## [G13]: Artificial Coupling
 
 Things that don’t depend upon each other should not be artificially coupled. For example, general **enums** should not be contained within more specific classes because this forces the whole application to know about these more specific classes. The same goes for general purpose **static** functions being declared in specific classes. 
 
@@ -362,7 +362,7 @@ Take the time to figure out where functions, constants, and variables ought to b
 
 ---
 
-## G14: Feature Envy
+## [G14]: Feature Envy
 
 The methods of a class should be interested in the variables and functions of the class they belong to, and not the variables and functions of other classes. When a method uses accessors and mutators of some other object to manipulate the data within that object, then it _envies_ the scope of the class of that other object. It wishes that it were inside that other class so that it could have direct access to the variables it is manipulating. 
 
