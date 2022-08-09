@@ -429,7 +429,7 @@ public class HourlyPayCalculator {
 }
 ```
 
-Метод **calculateWeeklyPay** обращается к объекту **HourlyEmployee** за данными для обработки. Метод **calculateWeeklyPay** _завидует_ области видимости HourlyEmployee. Он «желает» получить доступ к внутренней реализации **HourlyEmployee**. В общем случае от функциональной зависти следует избавиться, потому что она предоставляет доступ к «внутренностям» класса другому классу. Впрочем, иногда функциональная зависть оказывается неизбежным злом. Следующий пример: 
+Метод **calculateWeeklyPay** обращается к объекту **HourlyEmployee** за данными для обработки. Метод **calculateWeeklyPay** _завидует_ области видимости **HourlyEmployee**. Он «желает» получить доступ к внутренней реализации **HourlyEmployee**. В общем случае от функциональной зависти следует избавиться, потому что она предоставляет доступ к «внутренностям» класса другому классу. Впрочем, иногда функциональная зависть оказывается неизбежным злом. Следующий пример: 
 
 ```java
 public class HourlyEmployeeReport {
@@ -650,7 +650,7 @@ Clearly, there are sometimes performance reasons why the total should be calcula
 Sometimes, however, we write static functions that should not be static. 
 
 <details> 
-  <summary><b>[G18]:Example .java<b></summary>
+  <summary><b>Example .java<b></summary>
 
 ```java
 HourlyPayCalculator.calculatePay(employee, overtimeRate)
