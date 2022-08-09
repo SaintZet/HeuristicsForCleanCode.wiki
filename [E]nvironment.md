@@ -1,4 +1,4 @@
-> "You can't trust code that you haven't written entirely yourself."
+> “You can't trust code that you haven't written entirely yourself.”
 
 ― Ken Thompson
 
