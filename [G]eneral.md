@@ -139,11 +139,11 @@ Consider the following code:
 
 ```java
 public interface Stack {
- Object pop() throws EmptyException;
- void push(Object o) throws FullException;
- double percentFull();
- class EmptyException extends Exception {}
- class FullException extends Exception {}
+    Object pop() throws EmptyException;
+    void push(Object o) throws FullException;
+    double percentFull();
+    class EmptyException extends Exception {}
+    class FullException extends Exception {}
 }
 ```
 
@@ -175,11 +175,11 @@ The point is that you cannot lie or fake your way out of a misplaced abstraction
 Рассмотрим следующий фрагмент:
 ```java
 public interface Stack {
- Object pop() throws EmptyException;
- void push(Object o) throws FullException;
- double percentFull();
- class EmptyException extends Exception {}
- class FullException extends Exception {}
+    Object pop() throws EmptyException;
+    void push(Object o) throws FullException;
+    double percentFull();
+    class EmptyException extends Exception {}
+    class FullException extends Exception {}
 }
 ```
 </details>
@@ -371,15 +371,15 @@ The methods of a class should be interested in the variables and functions of th
 
 ```java
 public class HourlyPayCalculator {
-        public Money calculateWeeklyPay(HourlyEmployee e) {
-                int tenthRate = e.getTenthRate().getPennies();
-                int tenthsWorked = e.getTenthsWorked();
-                int straightTime = Math.min(400, tenthsWorked);
-                int overTime = Math.max(0, tenthsWorked - straightTime);
-                int straightPay = straightTime * tenthRate;
-                int overtimePay = (int)Math.round(overTime*tenthRate*1.5);
-                return new Money(straightPay + overtimePay);
-        }
+    public Money calculateWeeklyPay(HourlyEmployee e) {
+        int tenthRate = e.getTenthRate().getPennies();
+        int tenthsWorked = e.getTenthsWorked();
+        int straightTime = Math.min(400, tenthsWorked);
+        int overTime = Math.max(0, tenthsWorked - straightTime);
+        int straightPay = straightTime * tenthRate;
+        int overtimePay = (int)Math.round(overTime*tenthRate*1.5);
+        return new Money(straightPay + overtimePay);
+    }
 }
 ```
 
@@ -389,17 +389,17 @@ All else being equal, we want to eliminate Feature Envy because it exposes the i
 
 ```java
 public class HourlyEmployeeReport {
-        private HourlyEmployee employee ;
-        public HourlyEmployeeReport(HourlyEmployee e) {
-                this.employee = e;
-        }
-        String reportHours() {
-                return String.format(
-                        "Name: %s\tHours:%d.%1d\n",
-                         employee.getName(),
-                         employee.getTenthsWorked()/10,
-                         employee.getTenthsWorked()%10);
-         }
+    private HourlyEmployee employee ;
+    public HourlyEmployeeReport(HourlyEmployee e) {
+        this.employee = e;
+    }
+    String reportHours() {
+        return String.format(
+                "Name: %s\tHours:%d.%1d\n",
+                employee.getName(),
+                employee.getTenthsWorked()/10,
+                employee.getTenthsWorked()%10);
+    }
 }
 ```
 Clearly, the **reportHours** method envies the **HourlyEmployee** class. On the other hand, we don’t want **HourlyEmployee** to have to know about the format of the report. Moving that format string into the **HourlyEmployee** class would violate several principles of object oriented design. It would couple **HourlyEmployee** to the format of the report, exposing it to changes in that format.
@@ -417,15 +417,15 @@ Clearly, the **reportHours** method envies the **HourlyEmployee** class. On the 
 
 ```java
 public class HourlyPayCalculator {
- public Money calculateWeeklyPay(HourlyEmployee e) {
- int tenthRate = e.getTenthRate().getPennies();
- int tenthsWorked = e.getTenthsWorked();
- int straightTime = Math.min(400, tenthsWorked);
- int overTime = Math.max(0, tenthsWorked - straightTime);
- int straightPay = straightTime * tenthRate;
- int overtimePay = (int)Math.round(overTime*tenthRate*1.5);
- return new Money(straightPay + overtimePay);
- }
+    public Money calculateWeeklyPay(HourlyEmployee e) {
+        int tenthRate = e.getTenthRate().getPennies();
+        int tenthsWorked = e.getTenthsWorked();
+        int straightTime = Math.min(400, tenthsWorked);
+        int overTime = Math.max(0, tenthsWorked - straightTime);
+        int straightPay = straightTime * tenthRate;
+        int overtimePay = (int)Math.round(overTime*tenthRate*1.5);
+        return new Money(straightPay + overtimePay);
+    }
 }
 ```
 
@@ -433,17 +433,17 @@ public class HourlyPayCalculator {
 
 ```java
 public class HourlyEmployeeReport {
- private HourlyEmployee employee ;
- public HourlyEmployeeReport(HourlyEmployee e) {
- this.employee = e;
- }
- String reportHours() {
- return String.format(
- «Name: %s\tHours:%d.%1d\n»,
- employee.getName(),
- employee.getTenthsWorked()/10,
- employee.getTenthsWorked()%10);
- }
+    private HourlyEmployee employee ;
+    public HourlyEmployeeReport(HourlyEmployee e) {
+        this.employee = e;
+    }
+    String reportHours() {
+        return String.format(
+                "Name: %s\tHours:%d.%1d\n",
+                employee.getName(),
+                employee.getTenthsWorked()/10,
+                employee.getTenthsWorked()%10);
+    }
 }
 ```
 
@@ -460,33 +460,33 @@ There is hardly anything more abominable than a dangling **false** argument at t
   <summary><b>Example .java<b></summary>
 
 ```java
- public int calculateWeeklyPay(boolean overtime) {
- int tenthRate = getTenthRate();
- int tenthsWorked = getTenthsWorked();
- int straightTime = Math.min(400, tenthsWorked);
- int overTime = Math.max(0, tenthsWorked - straightTime);
- int straightPay = straightTime * tenthRate;
- double overtimeRate = overtime ? 1.5 : 1.0 * tenthRate;
- int overtimePay = (int)Math.round(overTime*overtimeRate);
- return straightPay + overtimePay;
- }
+public int calculateWeeklyPay(boolean overtime) {
+    int tenthRate = getTenthRate();
+    int tenthsWorked = getTenthsWorked();
+    int straightTime = Math.min(400, tenthsWorked);
+    int overTime = Math.max(0, tenthsWorked - straightTime);
+    int straightPay = straightTime * tenthRate;
+    double overtimeRate = overtime ? 1.5 : 1.0 * tenthRate;
+    int overtimePay = (int)Math.round(overTime*overtimeRate);
+    return straightPay + overtimePay;
+}
 ```
 
 You call this function with a **true** if overtime is paid as time and a half, and with a **false** if overtime is paid as straight time. It’s bad enough that you must remember what **calculateWeeklyPay(false)** means whenever you happen to stumble across it. But the real shame of a function like this is that the author missed the opportunity to write the following:
 
 ```java
- public int straightPay() {
- return getTenthsWorked() * getTenthRate();
- }
- public int overTimePay() {
- int overTimeTenths = Math.max(0, getTenthsWorked() - 400);
- int overTimePay = overTimeBonus(overTimeTenths);
- return straightPay() + overTimePay;
- }
- private int overTimeBonus(int overTimeTenths) {
- double bonus = 0.5 * getTenthRate() * overTimeTenths;
- return (int) Math.round(bonus);
- }
+public int straightPay() {
+    return getTenthsWorked() * getTenthRate();
+}
+public int overTimePay() {
+    int overTimeTenths = Math.max(0, getTenthsWorked() - 400);
+    int overTimePay = overTimeBonus(overTimeTenths);
+    return straightPay() + overTimePay;
+}
+private int overTimeBonus(int overTimeTenths) {
+    double bonus = 0.5 * getTenthRate() * overTimeTenths;
+    return (int) Math.round(bonus);
+}
 ```
 
 Of course, selectors need not be **boolean**. They can be enums, integers, or any other type of argument that is used to select the behavior of the function. In general it is better to have many functions than to pass some code into a function to select the behavior.
@@ -505,14 +505,14 @@ Of course, selectors need not be **boolean**. They can be enums, integers, or an
 
 ```java
 public int calculateWeeklyPay(boolean overtime) {
- int tenthRate = getTenthRate();
- int tenthsWorked = getTenthsWorked();
- int straightTime = Math.min(400, tenthsWorked);
- int overTime = Math.max(0, tenthsWorked - straightTime);
- int straightPay = straightTime * tenthRate;
- double overtimeRate = overtime ? 1.5 : 1.0 * tenthRate;
- int overtimePay = (int)Math.round(overTime*overtimeRate);
- return straightPay + overtimePay;
+    int tenthRate = getTenthRate();
+    int tenthsWorked = getTenthsWorked();
+    int straightTime = Math.min(400, tenthsWorked);
+    int overTime = Math.max(0, tenthsWorked - straightTime);
+    int straightPay = straightTime * tenthRate;
+    double overtimeRate = overtime ? 1.5 : 1.0 * tenthRate;
+    int overtimePay = (int)Math.round(overTime*overtimeRate);
+    return straightPay + overtimePay;
 }
 ```
 
@@ -520,16 +520,16 @@ public int calculateWeeklyPay(boolean overtime) {
 
 ```java
 public int straightPay() {
- return getTenthsWorked() * getTenthRate();
+    return getTenthsWorked() * getTenthRate();
 }
 public int overTimePay() {
- int overTimeTenths = Math.max(0, getTenthsWorked() - 400);
- int overTimePay = overTimeBonus(overTimeTenths);
- return straightPay() + overTimePay;
+    int overTimeTenths = Math.max(0, getTenthsWorked() - 400);
+    int overTimePay = overTimeBonus(overTimeTenths);
+    return straightPay() + overTimePay;
 }
 private int overTimeBonus(int overTimeTenths) {
- double bonus = 0.5 * getTenthRate() * overTimeTenths;
- return (int) Math.round(bonus);
+    double bonus = 0.5 * getTenthRate() * overTimeTenths;
+    return (int) Math.round(bonus);
 }
 ```
 
@@ -551,12 +551,12 @@ We want code to be as expressive as possible. Run-on expressions, Hungarian nota
 Here is the **overTimePay** function as it might have appeared:
 
 ```java
- public int m_otCalc() {
- return iThsWkd * iThsRte +
- (int) Math.round(0.5 * iThsRte *
- Math.max(0, iThsWkd - 400)
- );
- }
+public int m_otCalc() {
+    return iThsWkd * iThsRte +
+            (int) Math.round(0.5 * iThsRte *
+                    Math.max(0, iThsWkd - 400)
+            );
+}
 ```
 Small and dense as this might appear, it’s also virtually impenetrable. 
 </details>
@@ -577,10 +577,10 @@ It is worth taking the time to make the intent of our code visible to our reader
 
 ```java
 public int m_otCalc() {
- return iThsWkd * iThsRte +
- (int) Math.round(0.5 * iThsRte *
- Math.max(0, iThsWkd - 400)
- );
+    return iThsWkd * iThsRte +
+            (int) Math.round(0.5 * iThsRte *
+                    Math.max(0, iThsWkd - 400)
+            );
 }
 ```
 Такая запись выглядит компактной и плотной, но разбираться в ней — сущее мучение. 
@@ -697,9 +697,9 @@ One of the more powerful ways to make a program readable is to break the calcula
 Matcher match = headerPattern.matcher(line);
 if(match.find())
 {
- String key = match.group(1);
- String value = match.group(2);
- headers.put(key.toLowerCase(), value);
+    String key = match.group(1);
+    String value = match.group(2);
+    headers.put(key.toLowerCase(), value);
 }
 ```
 </details>
@@ -722,9 +722,9 @@ It is hard to overdo this. More explanatory variables are generally better than 
 Matcher match = headerPattern.matcher(line);
 if(match.find())
 {
- String key = match.group(1);
- String value = match.group(2);
- headers.put(key.toLowerCase(), value);
+    String key = match.group(1);
+    String value = match.group(2);
+    headers.put(key.toLowerCase(), value);
 }
 ```
 </details>
@@ -814,38 +814,38 @@ Imagine that you are writing a function that prints a plain text report of hours
 
 ```java
 public class HourlyReporter {
- private HourlyReportFormatter formatter;
- private List<LineItem> page;
- private final int PAGE_SIZE = 55;
- public HourlyReporter(HourlyReportFormatter formatter) {
- this.formatter = formatter;
- page = new ArrayList<LineItem>();
- }
- public void generateReport(List<HourlyEmployee> employees) {
- for (HourlyEmployee e : employees) {
- addLineItemToPage(e);
- if (page.size() == PAGE_SIZE)
- printAndClearItemList();
- }
- if (page.size() > 0)
- printAndClearItemList();
- }
- private void printAndClearItemList() {
- formatter.format(page);
- page.clear();
- }
- private void addLineItemToPage(HourlyEmployee e) {
- LineItem item = new LineItem();
- item.name = e.getName();
- item.hours = e.getTenthsWorked() / 10;
- item.tenths = e.getTenthsWorked() % 10;
- page.add(item);
- }
- public class LineItem {
- public String name;
- public int hours;
- public int tenths;
- }
+    private HourlyReportFormatter formatter;
+    private List<LineItem> page;
+    private final int PAGE_SIZE = 55;
+    public HourlyReporter(HourlyReportFormatter formatter) {
+        this.formatter = formatter;
+        page = new ArrayList<LineItem>();
+    }
+    public void generateReport(List<HourlyEmployee> employees) {
+        for (HourlyEmployee e : employees) {
+            addLineItemToPage(e);
+            if (page.size() == PAGE_SIZE)
+                printAndClearItemList();
+        }
+        if (page.size() > 0)
+            printAndClearItemList();
+    }
+    private void printAndClearItemList() {
+        formatter.format(page);
+        page.clear();
+    }
+    private void addLineItemToPage(HourlyEmployee e) {
+        LineItem item = new LineItem();
+        item.name = e.getName();
+        item.hours = e.getTenthsWorked() / 10;
+        item.tenths = e.getTenthsWorked() % 10;
+        page.add(item);
+    }
+    public class LineItem {
+        public String name;
+        public int hours;
+        public int tenths;
+    }
 }
 ```
 </details>
@@ -874,38 +874,38 @@ We can physicalize this dependency by creating a new method in **HourlyReportFor
 
 ```java
 public class HourlyReporter {
- private HourlyReportFormatter formatter;
- private List<LineItem> page;
- private final int PAGE_SIZE = 55;
- public HourlyReporter(HourlyReportFormatter formatter) {
- this.formatter = formatter;
- page = new ArrayList<LineItem>();
- }
- public void generateReport(List<HourlyEmployee> employees) {
- for (HourlyEmployee e : employees) {
- addLineItemToPage(e);
- if (page.size() == PAGE_SIZE)
- printAndClearItemList();
- }
- if (page.size() > 0)
- printAndClearItemList();
- }
- private void printAndClearItemList() {
- formatter.format(page);
- page.clear();
- }
- private void addLineItemToPage(HourlyEmployee e) {
- LineItem item = new LineItem();
- item.name = e.getName();
- item.hours = e.getTenthsWorked() / 10;
- item.tenths = e.getTenthsWorked() % 10;
- page.add(item);
- }
- public class LineItem {
- public String name;
- public int hours;
- public int tenths;
- }
+    private HourlyReportFormatter formatter;
+    private List<LineItem> page;
+    private final int PAGE_SIZE = 55;
+    public HourlyReporter(HourlyReportFormatter formatter) {
+        this.formatter = formatter;
+        page = new ArrayList<LineItem>();
+    }
+    public void generateReport(List<HourlyEmployee> employees) {
+        for (HourlyEmployee e : employees) {
+            addLineItemToPage(e);
+            if (page.size() == PAGE_SIZE)
+                printAndClearItemList();
+        }
+        if (page.size() > 0)
+            printAndClearItemList();
+    }
+    private void printAndClearItemList() {
+        formatter.format(page);
+        page.clear();
+    }
+    private void addLineItemToPage(HourlyEmployee e) {
+        LineItem item = new LineItem();
+        item.name = e.getName();
+        item.hours = e.getTenthsWorked() / 10;
+        item.tenths = e.getTenthsWorked() % 10;
+        page.add(item);
+    }
+    public class LineItem {
+        public String name;
+        public int hours;
+        public int tenths;
+    }
 }
 ```
 </details>
@@ -999,8 +999,8 @@ There are two magic numbers in this assertion. The first is obviously 7777, thou
 It turns out that "**John Doe**" is the name of employee #7777 in a well-known test database created by our team. Everyone in the team knows that when you connect to this database, it will have several employees already cooked into it with well-known values and attributes. It also turns out that "**John Doe**" represents the sole hourly employee in that test database. So this test should really read:
 ```java
 assertEquals(
- HOURLY_EMPLOYEE_ID,
- Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
+  HOURLY_EMPLOYEE_ID,
+  Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
 ```
 </details>
 
@@ -1172,29 +1172,29 @@ It is often tempting to create functions that have multiple sections that perfor
   <summary><b>Example .java<b></summary>
 
 ```java
- public void pay() {
- for (Employee e : employees) {
- if (e.isPayday()) {
- Money pay = e.calculatePay();
- e.deliverPay(pay);
- }
- }
- }
+public void pay() {
+    for (Employee e : employees) {
+        if (e.isPayday()) {
+            Money pay = e.calculatePay();
+            e.deliverPay(pay);
+        }
+    }
+}
 ```
 This bit of code does three things. It loops over all the employees, checks to see whether each employee ought to be paid, and then pays the employee. This code would be better written as:
 ```java
- public void pay() {
- for (Employee e : employees)
- payIfNecessary(e);
- }
- private void payIfNecessary(Employee e) {
- if (e.isPayday())
- calculateAndDeliverPay(e);
- }
- private void calculateAndDeliverPay(Employee e) {
- Money pay = e.calculatePay();
- e.deliverPay(pay);
- }
+public void pay() {
+    for (Employee e : employees)
+        payIfNecessary(e);
+}
+private void payIfNecessary(Employee e) {
+    if (e.isPayday())
+        calculateAndDeliverPay(e);
+}
+private void calculateAndDeliverPay(Employee e) {
+    Money pay = e.calculatePay();
+    e.deliverPay(pay);
+}
 ```
 Each of these functions does one thing.
 </details>
@@ -1211,28 +1211,28 @@ Each of these functions does one thing.
 
 ```java
 public void pay() {
- for (Employee e : employees) {
- if (e.isPayday()) {
- Money pay = e.calculatePay();
- e.deliverPay(pay);
- }
- }
+    for (Employee e : employees) {
+        if (e.isPayday()) {
+            Money pay = e.calculatePay();
+            e.deliverPay(pay);
+        }
+    }
 }
 ```
 Эта функция выполняет сразу три операции: она перебирает всех работников; проверяет, начислены ли работнику какие-то выплаты; и наконец, производит оплату. Код лучше записать в следующем виде:
 
 ```java
 public void pay() {
- for (Employee e : employees)
- payIfNecessary(e);
+    for (Employee e : employees)
+        payIfNecessary(e);
 }
 private void payIfNecessary(Employee e) {
- if (e.isPayday())
- calculateAndDeliverPay(e);
+    if (e.isPayday())
+        calculateAndDeliverPay(e);
 }
 private void calculateAndDeliverPay(Employee e) {
- Money pay = e.calculatePay();
- e.deliverPay(pay);
+    Money pay = e.calculatePay();
+    e.deliverPay(pay);
 }
 ```
 Каждая из этих функций выполняет только одну операцию.
@@ -1251,13 +1251,13 @@ Temporal couplings are often necessary, but you should not hide the coupling. St
 
 ```java
 public class MoogDiver {
- Gradient gradient;
- List<Spline> splines;
- public void dive(String reason) {
- saturateGradient();
- reticulateSplines();
- diveForMoog(reason);
- }
+    Gradient gradient;
+    List<Spline> splines;
+    public void dive(String reason) {
+        saturateGradient();
+        reticulateSplines();
+        diveForMoog(reason);
+    }
  ...
 }
 ```
@@ -1266,13 +1266,13 @@ The order of the three functions is important. You must saturate the gradient be
 A better solution is:
 ```java
 public class MoogDiver {
- Gradient gradient;
- List<Spline> splines;
- public void dive(String reason) {
- Gradient gradient = saturateGradient();
- List<Spline> splines = reticulateSplines(gradient);
- diveForMoog(splines, reason);
- }
+    Gradient gradient;
+    List<Spline> splines;
+    public void dive(String reason) {
+        Gradient gradient = saturateGradient();
+        List<Spline> splines = reticulateSplines(gradient);
+        diveForMoog(splines, reason);
+    }
  ...
 }
 ```
@@ -1295,13 +1295,13 @@ Note that I left the instance variables in place. I presume that they are needed
 
 ```java
 public class MoogDiver {
- Gradient gradient;
- List<Spline> splines;
- public void dive(String reason) {
- saturateGradient();
- reticulateSplines();
- diveForMoog(reason);
- }
+    Gradient gradient;
+    List<Spline> splines;
+    public void dive(String reason) {
+        saturateGradient();
+        reticulateSplines();
+        diveForMoog(reason);
+    }
  ...
 }
 ```
@@ -1310,13 +1310,13 @@ public class MoogDiver {
 Более правильное решение выглядит так:
 ```java
 public class MoogDiver {
- Gradient gradient;
- List<Spline> splines;
- public void dive(String reason) {
- Gradient gradient = saturateGradient();
- List<Spline> splines = reticulateSplines(gradient);
- diveForMoog(splines, reason);
- }
+    Gradient gradient;
+    List<Spline> splines;
+    public void dive(String reason) {
+        Gradient gradient = saturateGradient();
+        List<Spline> splines = reticulateSplines(gradient);
+        diveForMoog(splines, reason);
+    }
  ...
 }
 ```
@@ -1341,8 +1341,7 @@ Have a reason for the way you structure your code, and make sure that reason is 
 ```java
 public class AliasLinkWidget extends ParentWidget
 {
- public static class VariableExpandingWidgetRoot {
- ...
+    public static class VariableExpandingWidgetRoot {
  ...
 }
 ```
@@ -1364,8 +1363,7 @@ Perhaps the programmer had plopped the **VariableExpandingWidgetRoot** into **Al
 ```java
 public class AliasLinkWidget extends ParentWidget
 {
- public static class VariableExpandingWidgetRoot {
- ...
+    public static class VariableExpandingWidgetRoot {
  ...
 }
 ```
@@ -1387,8 +1385,8 @@ Boundary conditions are hard to keep track of. Put the processing for them in on
 ```java
 if(level + 1 < tags.length)
 {
- parts = new Parse(body, tags, level + 1, offset + endTag);
- body = null;
+    parts = new Parse(body, tags, level + 1, offset + endTag);
+    body = null;
 }
 ```
 Notice that **level+1** appears twice. This is a boundary condition that should be encapsulated within a variable named something like **nextLevel**.
@@ -1396,8 +1394,8 @@ Notice that **level+1** appears twice. This is a boundary condition that should 
 int nextLevel = level + 1;
 if(nextLevel < tags.length)
 {
-parts = new Parse(body, tags, nextLevel, offset + endTag);
-body = null;
+    parts = new Parse(body, tags, nextLevel, offset + endTag);
+    body = null;
 }
 ```
 </details>
@@ -1415,8 +1413,8 @@ body = null;
 ```java
 if(level + 1 < tags.length)
 {
- parts = new Parse(body, tags, level + 1, offset + endTag);
- body = null;
+    parts = new Parse(body, tags, level + 1, offset + endTag);
+    body = null;
 }
 ```
 Обратите внимание: **level+1** здесь встречается дважды. Это граничное условие, которое следует инкапсулировать в переменной — например, с именем **nextLevel**:
@@ -1424,8 +1422,8 @@ if(level + 1 < tags.length)
 int nextLevel = level + 1;
 if(nextLevel < tags.length)
 {
- parts = new Parse(body, tags, nextLevel, offset + endTag);
- body = null;
+    parts = new Parse(body, tags, nextLevel, offset + endTag);
+    body = null;
 }
 ```
 </details>
@@ -1443,11 +1441,11 @@ The statements within a function should all be written at the same level of abst
 ``java
 public String render() throws Exception
 {
-StringBuffer html = new StringBuffer("<hr");
-if(size > 0)
- html.append(" size=\"").append(size + 1).append("\"");
-html.append(">");
-return html.toString();
+    StringBuffer html = new StringBuffer("<hr");
+    if(size > 0)
+        html.append(" size=\"").append(size + 1).append("\"");
+    html.append(">");
+    return html.toString();
 }
 ```
 A moment’s study and you can see what’s going on. This function constructs the HTML tag that draws a horizontal rule across the page. The height of that rule is specified in the **size** variable. 
@@ -1459,15 +1457,15 @@ I refactored this bit of code as follows. Note that I changed the name of the si
 ```java
 public String render() throws Exception
 {
-HtmlTag hr = new HtmlTag("hr");
-if (extraDashes > 0)
-hr.addAttribute("size", hrSize(extraDashes));
-return hr.html();
+    HtmlTag hr = new HtmlTag("hr");
+    if (extraDashes > 0)
+        hr.addAttribute("size", hrSize(extraDashes));
+    return hr.html();
 }
 private String hrSize(int height)
 {
-int hrSize = height + 1;
-return String.format("%d", hrSize);
+    int hrSize = height + 1;
+    return String.format("%d", hrSize);
 }
 ```
 This change separates the two levels of abstraction nicely. The **render** function simply constructs an HR tag, without having to know anything about the HTML syntax of that tag. The **HtmlTag** module takes care of all the nasty syntax issues. 
@@ -1479,11 +1477,11 @@ Separating levels of abstraction is one of the most important functions of refac
 ```java
 public String render() throws Exception
 {
-HtmlTag hr = new HtmlTag("hr");
-if (size > 0) {
-hr.addAttribute("size", ""+(size+1));
-}
-return hr.html();
+    HtmlTag hr = new HtmlTag("hr");
+    if (size > 0) {
+        hr.addAttribute("size", ""+(size+1));
+    }
+    return hr.html();
 }
 ```
 My goal, at this point, was to create the necessary separation and get the tests to pass. I accomplished that goal easily, but the result was a function that _still_ had mixed levels of abstraction. In this case the mixed levels were the construction of the HR tag and the interpretation and formatting of the **size** variable. This points out that when you break a function along lines of abstraction, you often uncover new lines of abstraction that were
@@ -1503,11 +1501,11 @@ obscured by the previous structure.
 ```java
 public String render() throws Exception
 {
- StringBuffer html = new StringBuffer("<hr");
- if(size > 0)
- html.append(" size=\"").append(size + 1).append("\"");
- html.append(">");
- return html.toString();
+    StringBuffer html = new StringBuffer("<hr");
+    if(size > 0)
+        html.append(" size=\"").append(size + 1).append("\"");
+    html.append(">");
+    return html.toString();
 }
 ```
 Разобраться в происходящем несложно. Функция конструирует тег **HTML**, который рисует на странице горизонтальную линию. Толщина линии задается переменной **size**.
@@ -1518,15 +1516,15 @@ public String render() throws Exception
 ```java
 public String render() throws Exception
 {
- HtmlTag hr = new HtmlTag("hr");
- if (extraDashes > 0)
-hr.addAttribute("size", hrSize(extraDashes));
- return hr.html();
+    HtmlTag hr = new HtmlTag("hr");
+    if (extraDashes > 0)
+        hr.addAttribute("size", hrSize(extraDashes));
+    return hr.html();
 }
 private String hrSize(int height)
 {
- int hrSize = height + 1;
- return String.format("%d", hrSize);
+    int hrSize = height + 1;
+    return String.format("%d", hrSize);
 }
 ```
 Изменение разделяет два уровня абстракции. Функция **render** просто конструирует тег **HR**, ничего не зная о синтаксисе **HTML** этого тега. Модуль **HtmlTag** берет на себя все хлопоты с синтаксисом.
@@ -1538,11 +1536,11 @@ private String hrSize(int height)
 ```java
 public String render() throws Exception
 {
- HtmlTag hr = new HtmlTag("hr");
- if (size > 0) {
- hr.addAttribute("size", ""+(size+1));
- }
- return hr.html();
+    HtmlTag hr = new HtmlTag("hr");
+    if (size > 0) {
+        hr.addAttribute("size", ""+(size+1));
+    }
+    return hr.html();
 }
 ```
 На этой стадии я стремился к тому, чтобы создать необходимое разделение, и обеспечить прохождение тестов. Мне удалось легко добиться этой цели, но в созданной функции по-прежнему смешивались разные уровни абстракции — на этот раз конструирование тега HR и интерпретация/форматирование переменной **size**. Таким образом, при разбиении функции по уровням абстракции иногда обнаруживаются новые уровни, скрытые прежней структурой.
@@ -1561,16 +1559,16 @@ If you have a constant such as a default or configuration value that is known an
 ```java
 public static void main(String[] args) throws Exception
 {
- Arguments arguments = parseCommandLine(args);
- ...
+    Arguments arguments = parseCommandLine(args);
+...
 }
 public class Arguments
 {
- public static final String DEFAULT_PATH = ".";
- public static final String DEFAULT_ROOT = "FitNesseRoot";
- public static final int DEFAULT_PORT = 80;
- public static final int DEFAULT_VERSION_DAYS = 14;
- ...
+    public static final String DEFAULT_PATH = ".";
+    public static final String DEFAULT_ROOT = "FitNesseRoot";
+    public static final int DEFAULT_PORT = 80;
+    public static final int DEFAULT_VERSION_DAYS = 14;
+...
 }
 ```
 
@@ -1595,17 +1593,17 @@ The configuration constants reside at a very high level and are easy to change. 
 
 ```java
 public static void main(String[] args) throws Exception
- {
- Arguments arguments = parseCommandLine(args);
- ...
- }
+{
+    Arguments arguments = parseCommandLine(args);
+...
+}
 public class Arguments
 {
- public static final String DEFAULT_PATH = ".";
- public static final String DEFAULT_ROOT = "FitNesseRoot";
- public static final int DEFAULT_PORT = 80;
- public static final int DEFAULT_VERSION_DAYS = 14;
- ...
+    public static final String DEFAULT_PATH = ".";
+    public static final String DEFAULT_ROOT = "FitNesseRoot";
+    public static final int DEFAULT_PORT = 80;
+    public static final int DEFAULT_VERSION_DAYS = 14;
+...
 }
 ```
 
