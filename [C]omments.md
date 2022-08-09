@@ -39,11 +39,11 @@ A comment is redundant if it describes something that adequately describes itsel
 <details> 
   <summary><b>Example .java</b></summary>
 
-```
+```java
  i++; // increment i
 ```
 Another example is a Javadoc that says nothing more than (or even less than) the function signature:
-```
+```java
  /**
  * @param sellRequest
  * @return
@@ -64,12 +64,12 @@ Another example is a Javadoc that says nothing more than (or even less than) the
 <details> 
   <summary><b>Пример .java<b></summary>
 
-```
+```java
 i++; // Увеличение переменной i
 ```
 Или другой пример — комментарий Javadoc, который содержит не больше (а вернее, меньше) полезной информации, чем простая сигнатура функции:
 
-```
+```java
 /**
  * @param sellRequest
  * @return
