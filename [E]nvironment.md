@@ -1,4 +1,6 @@
-> "Program environment" refers to the features and physical setting of the program, which affect the interactions and relationships families and staff experience.
+> "You can't trust code that you haven't written entirely yourself."
+
+― Ken Thompson
 
 ---
 
