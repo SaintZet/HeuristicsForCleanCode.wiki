@@ -47,46 +47,46 @@ constants in an interface and then gains access to those constants by inheriting
 
 ```java
 public class HourlyEmployee extends Employee {
- private int tenthsWorked;
- private double hourlyRate;
- public Money calculatePay() {
- int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
- int overTime = tenthsWorked - straightTime;
- return new Money(
- hourlyRate * (tenthsWorked + OVERTIME_RATE * overTime)
- );
- }
+    private int tenthsWorked;
+    private double hourlyRate;
+    public Money calculatePay() {
+        int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
+        int overTime = tenthsWorked - straightTime;
+        return new Money(
+                hourlyRate * (tenthsWorked + OVERTIME_RATE * overTime)
+        );
+    }
  ...
 }
 ```
 Where did the constants **TENTHS_PER_WEEK** and **OVERTIME_RATE** come from? They might have come from class **Employee**; so let’s take a look at that: 
 ```java
 public abstract class Employee implements PayrollConstants {
- public abstract boolean isPayday();
- public abstract Money calculatePay();
- public abstract void deliverPay(Money pay);
+    public abstract boolean isPayday();
+    public abstract Money calculatePay();
+    public abstract void deliverPay(Money pay);
 }
 ```
 Nope, not there. But then where? Look closely at class **Employee**. It implements **PayrollConstants**.
 ```java
 public interface PayrollConstants {
- public static final int TENTHS_PER_WEEK = 400;
- public static final double OVERTIME_RATE = 1.5;
+    public static final int TENTHS_PER_WEEK = 400;
+    public static final double OVERTIME_RATE = 1.5;
 }
 ```
 This is a hideous practice! The constants are hidden at the top of the inheritance hierarchy. Ick! Don’t use inheritance as a way to cheat the scoping rules of the language. Use a static import instead.
 ```java
 import static PayrollConstants.*;
 public class HourlyEmployee extends Employee {
- private int tenthsWorked;
- private double hourlyRate;
- public Money calculatePay() {
- int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
- int overTime = tenthsWorked - straightTime;
- return new Money(
- hourlyRate * (tenthsWorked + OVERTIME_RATE * overTime)
- );
- }
+    private int tenthsWorked;
+    private double hourlyRate;
+    public Money calculatePay() {
+        int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
+        int overTime = tenthsWorked - straightTime;
+        return new Money(
+                hourlyRate * (tenthsWorked + OVERTIME_RATE * overTime)
+        );
+    }
  ...
 }
 ```
@@ -104,31 +104,31 @@ public class HourlyEmployee extends Employee {
 
 ```java
 public class HourlyEmployee extends Employee {
- private int tenthsWorked;
- private double hourlyRate;
- public Money calculatePay() {
- int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
- int overTime = tenthsWorked - straightTime;
- return new Money(
- hourlyRate * (tenthsWorked + OVERTIME_RATE * overTime)
- );
- }
+    private int tenthsWorked;
+    private double hourlyRate;
+    public Money calculatePay() {
+        int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
+        int overTime = tenthsWorked - straightTime;
+        return new Money(
+                hourlyRate * (tenthsWorked + OVERTIME_RATE * overTime)
+        );
+    }
  ...
 }
 ```
 Где определяются константы **TENTHS_PER_WEEK** и **OVERTIME_RATE**? Возможно, в классе **Employee**; давайте посмотрим:  
 ```java
 public abstract class Employee implements PayrollConstants {
- public abstract boolean isPayday();
- public abstract Money calculatePay();
- public abstract void deliverPay(Money pay);
+    public abstract boolean isPayday();
+    public abstract Money calculatePay();
+    public abstract void deliverPay(Money pay);
 }
 ```
 Нет, не здесь. А где тогда? Присмотритесь повнимательнее к классу **Employee**. Он реализует интерфейс **PayrollConstants**.
 ```java
 public interface PayrollConstants {
- public static final int TENTHS_PER_WEEK = 400;
- public static final double OVERTIME_RATE = 1.5;
+    public static final int TENTHS_PER_WEEK = 400;
+    public static final double OVERTIME_RATE = 1.5;
 }
 ```
 Совершенно отвратительная привычка! Константы скрыты на верхнем уровне иерархии наследования. Брр! Наследование не должно применяться для того, чтобы
@@ -136,15 +136,15 @@ public interface PayrollConstants {
 ```java
 import static PayrollConstants.*;
 public class HourlyEmployee extends Employee {
- private int tenthsWorked;
- private double hourlyRate;
- public Money calculatePay() {
- int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
- int overTime = tenthsWorked - straightTime;
- return new Money(
- hourlyRate * (tenthsWorked + OVERTIME_RATE * overTime)
- );
- }
+    private int tenthsWorked;
+    private double hourlyRate;
+    public Money calculatePay() {
+        int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
+        int overTime = tenthsWorked - straightTime;
+        return new Money(
+                hourlyRate * (tenthsWorked + OVERTIME_RATE * overTime)
+        );
+    }
  ...
 }
 ```
@@ -163,43 +163,43 @@ What’s more, study the syntax for **enum**s carefully. They can have methods a
   <summary><b>Example .java</b></summary>
 
 ```java
- public class HourlyEmployee extends Employee {
- private int tenthsWorked;
-HourlyPayGrade grade;
- public Money calculatePay() {
- int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
- int overTime = tenthsWorked - straightTime;
- return new Money(
-grade.rate() * (tenthsWorked + OVERTIME_RATE * overTime)
- );
- }
+public class HourlyEmployee extends Employee {
+    private int tenthsWorked;
+    HourlyPayGrade grade;
+    public Money calculatePay() {
+        int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
+        int overTime = tenthsWorked - straightTime;
+        return new Money(
+                grade.rate() * (tenthsWorked + OVERTIME_RATE * overTime)
+        );
+    }
  ...
 }
 ```
 
 ```java
 public enum HourlyPayGrade {
- APPRENTICE {
- public double rate() {
- return 1.0;
- }
- },
- LEUTENANT_JOURNEYMAN {
- public double rate() {
- return 1.2;
- }
- },
- JOURNEYMAN {
- public double rate() {
- return 1.5;
- }
- },
- MASTER {
- public double rate() {
- return 2.0;
- }
- };
- public abstract double rate();
+    APPRENTICE {
+        public double rate() {
+            return 1.0;
+        }
+    },
+    LEUTENANT_JOURNEYMAN {
+        public double rate() {
+            return 1.2;
+        }
+    },
+    JOURNEYMAN {
+        public double rate() {
+            return 1.5;
+        }
+    },
+    MASTER {
+        public double rate() {
+            return 2.0;
+        }
+    };
+    public abstract double rate();
 }
 ```
 </details>
@@ -218,42 +218,42 @@ public enum HourlyPayGrade {
 
 ```java
 public class HourlyEmployee extends Employee {
- private int tenthsWorked;
- HourlyPayGrade grade;
- public Money calculatePay() {
- int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
- int overTime = tenthsWorked - straightTime;
- return new Money(
- grade.rate() * (tenthsWorked + OVERTIME_RATE * overTime)
- );
- }
+    private int tenthsWorked;
+    HourlyPayGrade grade;
+    public Money calculatePay() {
+        int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
+        int overTime = tenthsWorked - straightTime;
+        return new Money(
+                grade.rate() * (tenthsWorked + OVERTIME_RATE * overTime)
+        );
+    }
  ...
 }
 ```
 
 ```java
 public enum HourlyPayGrade {
- APPRENTICE {
- public double rate() {
- return 1.0;
- }
- },
- LEUTENANT_JOURNEYMAN {
- public double rate() {
- return 1.2;
- }
- },
- JOURNEYMAN {
- public double rate() {
- return 1.5;
- }
- },
- MASTER {
- public double rate() {
- return 2.0;
- }
- };
- public abstract double rate();
+    APPRENTICE {
+        public double rate() {
+            return 1.0;
+        }
+    },
+    LEUTENANT_JOURNEYMAN {
+        public double rate() {
+            return 1.2;
+        }
+    },
+    JOURNEYMAN {
+        public double rate() {
+            return 1.5;
+        }
+    },
+    MASTER {
+        public double rate() {
+            return 2.0;
+        }
+    };
+    public abstract double rate();
 }
 ```
 </details>
