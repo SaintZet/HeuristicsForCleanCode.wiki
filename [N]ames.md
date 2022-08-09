@@ -18,52 +18,52 @@ The power of carefully chosen names is that they overload the structure of the c
 Consider the code below. What does it do? If I show you the code with well-chosen names, it will make perfect sense to you, but like this it’s just a hodge-podge of symbols and magic numbers.
 
 ```java
- public int score() {
- int score = 0;
- int frame = 0;
- for (int frameNumber = 0; frameNumber < 10; frameNumber++) {
- if (isStrike(frame)) {
- score += 10 + nextTwoBallsForStrike(frame);
- frame += 1;
- } else if (isSpare(frame)) {
- score += 10 + nextBallForSpare(frame);
- frame += 2;
- } else {
- score += twoBallsInFrame(frame);
- frame += 2;
- }
- }
- return score;
- }
+public int score() {
+    int score = 0;
+    int frame = 0;
+    for (int frameNumber = 0; frameNumber < 10; frameNumber++) {
+        if (isStrike(frame)) {
+            score += 10 + nextTwoBallsForStrike(frame);
+            frame += 1;
+        } else if (isSpare(frame)) {
+            score += 10 + nextBallForSpare(frame);
+            frame += 2;
+        } else {
+            score += twoBallsInFrame(frame);
+            frame += 2;
+        }
+    }
+    return score;
+}
 ```
 Here is the code the way it should be written. This snippet is actually less complete than the one above. Yet you can infer immediately what it is trying to do, and you could very likely write the missing functions based on that inferred meaning. The magic numbers are no longer magic, and the structure of the algorithm is compellingly descriptive.
 
 ```java
- public int score() {
- int score = 0;
- int frame = 0;
- for (int frameNumber = 0; frameNumber < 10; frameNumber++) {
- if (isStrike(frame)) {
- score += 10 + nextTwoBallsForStrike(frame);
- frame += 1;
- } else if (isSpare(frame)) {
- score += 10 + nextBallForSpare(frame);
- frame += 2;
- } else {
- score += twoBallsInFrame(frame);
- frame += 2;
- }
- }
- return score;
- }
+public int score() {
+    int score = 0;
+    int frame = 0;
+    for (int frameNumber = 0; frameNumber < 10; frameNumber++) {
+        if (isStrike(frame)) {
+            score += 10 + nextTwoBallsForStrike(frame);
+            frame += 1;
+        } else if (isSpare(frame)) {
+            score += 10 + nextBallForSpare(frame);
+            frame += 2;
+        } else {
+            score += twoBallsInFrame(frame);
+            frame += 2;
+        }
+    }
+    return score;
+}
 ```
 
  You can infer the implementation of **isStrike()** by looking at the code above. When you read the **isStrike** method, it will be “pretty much what you expected.”
 
 ```java
 private boolean isStrike(int frame) {
- return rolls[frame] == 10;
- }
+    return rolls[frame] == 10;
+}
 ```
 </details> 
 
@@ -85,52 +85,52 @@ private boolean isStrike(int frame) {
 
 ```java
 public int x() {
- int q = 0;
- int z = 0;
- for (int kk = 0; kk < 10; kk++) {
- if (l[z] == 10)
- {
- q += 10 + (l[z + 1] + l[z + 2]);
- z += 1;
- }
- else if (l[z] + l[z + 1] == 10)
- {
- q += 10 + l[z + 2];
- z += 2;
- } else {
- q += l[z] + l[z + 1];
- z += 2;
- }
- }
- return q;
- }
+    int q = 0;
+    int z = 0;
+    for (int kk = 0; kk < 10; kk++) {
+        if (l[z] == 10)
+        {
+            q += 10 + (l[z + 1] + l[z + 2]);
+            z += 1;
+        }
+        else if (l[z] + l[z + 1] == 10)
+        {
+            q += 10 + l[z + 2];
+            z += 2;
+        } else {
+            q += l[z] + l[z + 1];
+            z += 2;
+        }
+    }
+    return q;
+}
 ```
 
 А вот как должен был выглядеть этот код. Вообще говоря, этот фрагмент чуть менее полон, чем приведенный выше. И все же вы сразу догадаетесь, что мы пытаемся сделать, и с большой вероятностью сможете написать отсутствующие функции, основываясь на своих предположениях. «Волшебные числа» перестали быть волшебными, а структура алгоритма радует своей очевидностью.
 ```java
 public int score() {
- int score = 0;
- int frame = 0;
- for (int frameNumber = 0; frameNumber < 10; frameNumber++) {
- if (isStrike(frame)) {
- score += 10 + nextTwoBallsForStrike(frame);
- frame += 1;
- } else if (isSpare(frame)) {
- score += 10 + nextBallForSpare(frame);
- frame += 2;
- } else {
- score += twoBallsInFrame(frame);
-frame += 2;
- }
- }
- return score;
+    int score = 0;
+    int frame = 0;
+    for (int frameNumber = 0; frameNumber < 10; frameNumber++) {
+        if (isStrike(frame)) {
+            score += 10 + nextTwoBallsForStrike(frame);
+            frame += 1;
+        } else if (isSpare(frame)) {
+            score += 10 + nextBallForSpare(frame);
+            frame += 2;
+        } else {
+            score += twoBallsInFrame(frame);
+            frame += 2;
+        }
+    }
+    return score;
 }
 ```
 Взглянув на приведенный код, вы сможете представить себе примерную реализацию **isStrike()**. А при чтении метода **isStrike()** становится очевидно, что
 он делает «примерно то, что предполагалось».
 ```java
 private boolean isStrike(int frame) {
- return rolls[frame] == 10;
+    return rolls[frame] == 10;
 }
 ```
 </details> 
@@ -148,21 +148,21 @@ Don’t pick names that communicate implementation; choose names the reflect the
  Consider the Modem interface below:
 ```java
 public interface Modem {
- boolean dial(String phoneNumber);
- boolean disconnect();
- boolean send(char c);
- char recv();
- String getConnectedPhoneNumber();
+    boolean dial(String phoneNumber);
+    boolean disconnect();
+    boolean send(char c);
+    char recv();
+    String getConnectedPhoneNumber();
 }
 ```
 At first this looks fine. The functions all seem appropriate. Indeed, for many applications they are. But now consider an application in which some modems aren’t connected by dialling. Rather they are connected permanently by hard wiring them together (think of the cable modems that provide Internet access to most homes nowadays). Perhaps some are connected by sending a port number to a switch over a USB connection. Clearly the notion of phone numbers is at the wrong level of abstraction. A better naming strategy for this scenario might be:
 ```java
 public interface Modem {
- boolean connect(String connectionLocator);
- boolean disconnect();
- boolean send(char c);
- char recv();
- String getConnectedLocator();
+    boolean connect(String connectionLocator);
+    boolean disconnect();
+    boolean send(char c);
+    char recv();
+    String getConnectedLocator();
 }
 ```
 Now the names don’t make any commitments about phone numbers. They can still be used for phone numbers, or they could be used for any other kind of connection strategy. 
@@ -181,11 +181,11 @@ Now the names don’t make any commitments about phone numbers. They can still b
 Возьмем следующий интерфейс Modem:
 ```java
 public interface Modem {
- boolean dial(String phoneNumber);
- boolean disconnect();
- boolean send(char c);
- char recv();
- String getConnectedPhoneNumber();
+    boolean dial(String phoneNumber);
+    boolean disconnect();
+    boolean send(char c);
+    char recv();
+    String getConnectedPhoneNumber();
 }
 ```
 На первый взгляд все хорошо — имена функций выглядят разумно. В самом деле, во многих приложениях они точно соответствуют выполняемым операциям. А если для установления связи используется не коммутируемое подключение, а какой-то другой механизм? Например, модемы могут связываться на физическом уровне (как кабельные модемы, обеспечивающие доступ к Интернету во многих домах). А может быть, связь устанавливается посредством отправки номера порта коммутатору через интерфейс USB. Разумеется, концепция телефонных номеров в таких случаях относится к неверному уровню абстракции.
@@ -193,11 +193,11 @@ public interface Modem {
 Более правильная стратегия выбора имен в таких сценариях может выглядеть так:
 ```java
 public interface Modem {
- boolean connect(String connectionLocator);
- boolean disconnect();
- boolean send(char c);
- char recv();
- String getConnectedLocator();
+    boolean connect(String connectionLocator);
+    boolean disconnect();
+    boolean send(char c);
+    char recv();
+    String getConnectedLocator();
 }
 ```
 Теперь имена функций никак не ассоциируются с телефонными номерами. Они могут использоваться как для подключения по телефонной линии, так и для любой другой стратегии подключения.
@@ -237,12 +237,12 @@ Choose names that make the workings of a function or variable unambiguous.
 ```java
 private String doRename() throws Exception
 {
- if(refactorReferences)
- renameReferences();
- renamePage();
- pathToRename.removeNameFromEnd();
- pathToRename.addNameToEnd(newName);
- return PathParser.render(pathToRename);
+    if(refactorReferences)
+        renameReferences();
+    renamePage();
+    pathToRename.removeNameFromEnd();
+    pathToRename.addNameToEnd(newName);
+    return PathParser.render(pathToRename);
 }
 ```
 The name of this function does not say what the function does except in broad and vague terms. This is emphasized by the fact that there is a function named **renamePage** inside the function named **doRename**! What do the names tell you about the difference between the two functions? Nothing.
@@ -263,12 +263,12 @@ A better name for that function is **renamePageAndOptionallyAllReferences**. Thi
 ```java
 private String doRename() throws Exception
 {
- if(refactorReferences)
- renameReferences();
- renamePage();
- pathToRename.removeNameFromEnd();
- pathToRename.addNameToEnd(newName);
- return PathParser.render(pathToRename);
+    if(refactorReferences)
+        renameReferences();
+    renamePage();
+    pathToRename.removeNameFromEnd();
+    pathToRename.addNameToEnd(newName);
+    return PathParser.render(pathToRename);
 }
 ```
 Имя функции получилось слишком общим и расплывчатым; оно ничего не говорит о том, что делает функция. Ситуацию усугубляет тот факт, что в функции с именем **doRename** находится функция **renamePage**! Что можно сказать о различиях между этими функциями по их именам? Ничего.
@@ -294,8 +294,8 @@ Consider this snippet from the old standard “Bowling Game”:
 ```java
 private void rollMany(int n, int pins)
 {
- for (int i=0; i<n; i++)
- g.roll(pins);
+    for (int i=0; i<n; i++)
+        g.roll(pins);
 }
 ```
 This is perfectly clear and would be obfuscated if the variable i were replaced with something annoying like rollCount. On the other hand, variables and functions with short names lose their meaning over long distances. So the longer the scope of the name, the longer and more precise the name should be.
@@ -317,8 +317,8 @@ This is perfectly clear and would be obfuscated if the variable i were replaced 
 ```java
 private void rollMany(int n, int pins)
 {
- for (int i=0; i<n; i++)
- g.roll(pins);
+    for (int i=0; i<n; i++)
+        g.roll(pins);
 }
 ```
 Смысл переменной **i** абсолютно очевиден. Какое-нибудь раздражающее имя вида **rollCount** только затемнило бы смысл этого тривиального кода. С другой стороны, смысл коротких имен переменных и функций рассеивается на длинных дистанциях. Таким образом, чем длиннее область видимости имени, тем более длинным и точным должно быть ее имя.
@@ -351,10 +351,10 @@ Names should describe everything that a function, variable, or class is or does.
 
 ```java
 public ObjectOutputStream getOos() throws IOException {
-if (m_oos == null) {
-m_oos = new ObjectOutputStream(m_socket.getOutputStream());
-}
-return m_oos;
+    if (m_oos == null) {
+        m_oos = new ObjectOutputStream(m_socket.getOutputStream());
+    }
+    return m_oos;
 }
 ```
 This function does a bit more than get an “oos”; it creates the “oos” if it hasn’t been created already. Thus, a better name might be **createOrReturnOos**.
@@ -373,10 +373,10 @@ This function does a bit more than get an “oos”; it creates the “oos” if
 
 ```java
 public ObjectOutputStream getOos() throws IOException {
- if (m_oos == null) {
- m_oos = new ObjectOutputStream(m_socket.getOutputStream());
- }
- return m_oos;
+    if (m_oos == null) {
+        m_oos = new ObjectOutputStream(m_socket.getOutputStream());
+    }
+    return m_oos;
 }
 ```
 
