@@ -1623,7 +1623,7 @@ if (arguments.port == 0) // 80 по умолчанию
 
 In general we don’t want a single module to know much about its collaborators. More specifically, if A collaborates with B, and B collaborates with C, we don’t want modules that use A to know about C. (For example, we don’t want **a.getB().getC().doSomething();**).
 
-This is sometimes called the Law of Demeter. The Pragmatic Programmers call it “Writing Shy Code.”12 In either case it comes down to making sure that modules know only about their immediate collaborators and do not know the navigation map of the whole system.
+This is sometimes called the Law of Demeter. The Pragmatic Programmers call it “Writing Shy Code.” In either case it comes down to making sure that modules know only about their immediate collaborators and do not know the navigation map of the whole system.
 
 If many modules used some form of the statement **a.getB().getC()**, then it would be difficult to change the design and architecture to interpose a Q between B and C. You’d have to find every instance of **a.getB().getC()** and convert it to **a.getB().getQ().getC()**. This is how architectures become rigid. Too many modules know too much about the architecture.
 
@@ -1638,9 +1638,9 @@ myCollaborator.doSomething().
   <summary><b>[G36]: Избегайте транзитивных обращений<b></summary>
 <hr>
 
-В общем случае модуль не должен обладать слишком полной информацией о тех компонентах, с которыми он взаимодействует. Точнее, если A взаимодействует с B, а B взаимодействует с C, то модули, использующие A, не должны знать о C (то есть нежелательны конструкции вида **a.getB().getC().doSomething();**). Иногда это называется «законом Деметры». Прагматичные программисты используют термин «умеренный код» [PRAG, с. 138].
+В общем случае модуль не должен обладать слишком полной информацией о тех компонентах, с которыми он взаимодействует. Точнее, если A взаимодействует с B, а B взаимодействует с C, то модули, использующие A, не должны знать о C (то есть нежелательны конструкции вида **a.getB().getC().doSomething();**). 
 
-В любом случае все сводится к тому, что модули должны обладать информацией только о тех модулях, с которыми они непосредственно взаимодействуют, а не располагать навигационной картой всей системы.   
+Иногда это называется «законом Деметры». Прагматичные программисты используют термин «умеренный код». В любом случае все сводится к тому, что модули должны обладать информацией только о тех модулях, с которыми они непосредственно взаимодействуют, а не располагать навигационной картой всей системы.   
 
 Если в нескольких модулях используется та или иная форма команды **a.getB(). getC()**, то в дальнейшем вам будет трудно изменить архитектуру системы, вставив между B и C промежуточный компонент Q. Придется найти каждое вхождение **a.getB().getC()** и преобразовать его в **a.getB().getQ().getC()**. Так образуются жесткие, закостеневшие архитектуры. Слишком многие модули располагают слишком подробной информацией о системе.
 
