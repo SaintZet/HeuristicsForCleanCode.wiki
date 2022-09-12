@@ -1433,7 +1433,7 @@ if(nextLevel < tags.length)
 
 ## [G34]: Functions Should Descend Only One Level of Abstraction
 
-The statements within a function should all be written at the same level of abstraction, which should be one level below the operation described by the name of the function. This may be the hardest of these heuristics to interpret and follow. Though the idea is plain enough, humans are just far too good at seamlessly mixing levels of abstraction.
+The statements within a function should all be written at the same level of abstraction, which should be one level below the operation described by the name of the function.
 
 <details> 
   <summary><b>Example .java<b></summary>
@@ -1470,8 +1470,7 @@ private String hrSize(int height)
 ```
 This change separates the two levels of abstraction nicely. The **render** function simply constructs an HR tag, without having to know anything about the HTML syntax of that tag. The **HtmlTag** module takes care of all the nasty syntax issues. 
 
-Indeed, by making this change I caught a subtle error. The original code did not put the closing slash on the HR tag, as the XHTML standard would have it. (In other words, it emitted "**<hr>**" instead of "**<hr/>**".) The **HtmlTag** module had been changed to conform to
-XHTML long ago.
+Indeed, by making this change I caught a subtle error. The original code did not put the closing slash on the HR tag, as the XHTML standard would have it. The **HtmlTag** module had been changed to conform to XHTML long ago.
 
 Separating levels of abstraction is one of the most important functions of refactoring, and it’s one of the hardest to do well. As an example, look at the code below. This was my first attempt at separating the abstraction levels in the **HruleWidget.render method**.
 ```java
@@ -1493,7 +1492,7 @@ obscured by the previous structure.
   <summary><b>[G34]: Функции должны быть написаны на одном уровне абстракции<b></summary>
 <hr>
 
-Все команды функции должны быть сформулированы на одном уровне абстракции, который расположен одним уровнем ниже операции, описываемой именем функции. Возможно, это эвристическое правило сложнее всего правильно интерпретировать и соблюдать. Идея достаточно тривиальна, но люди слишком хорошо справляются со смешением разных уровней абстракции.
+Все команды функции должны быть сформулированы на одном уровне абстракции, который расположен одним уровнем ниже операции, описываемой именем функции.
 
 <details> 
   <summary><b>Пример .java<b></summary>
@@ -1529,7 +1528,7 @@ private String hrSize(int height)
 ```
 Изменение разделяет два уровня абстракции. Функция **render** просто конструирует тег **HR**, ничего не зная о синтаксисе **HTML** этого тега. Модуль **HtmlTag** берет на себя все хлопоты с синтаксисом.
 
-Исходный код не закрывал тег HR косой чертой, как того требует стандарт XHTML (иначе говоря, он выдавал "**<hr>**" вместо "<**hr/**>"), хотя модуль **HtmlTag** был давно приведен в соответствие со стандартом XHTML.
+Исходный код не закрывал тег HR косой чертой, как того требует стандарт XHTML, хотя модуль **HtmlTag** был давно приведен в соответствие со стандартом XHTML.
 
 Разделение уровней абстракции — одна из самых важных и одновременно самых сложных в реализации функций рефакторинга. В качестве примера возьмем следующий код — мою первую попытку разделения уровней абстракции в методе **HruleWidget.render**.
 
