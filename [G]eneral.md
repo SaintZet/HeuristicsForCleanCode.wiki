@@ -597,6 +597,7 @@ One of the most important decisions a software developer can make is where to pu
 
 <details> 
   <summary><b>Example<b></summary>
+
 Where should the **PI** constant go? Should it be in the **Math** class? Perhaps it belongs in the **Trigonometry** class? Or maybe in the **Circle** class?
 
 Code should be placed where a reader would naturally expect it to be. The **PI** constant should go where the trig functions are declared. The **OVERTIME_RATE** constant should be declared in the **HourlyPayCalculator** class. 
@@ -623,6 +624,7 @@ Clearly, there are sometimes performance reasons why the total should be calcula
 
 <details> 
   <summary><b>Пример<b></summary>
+
 Где следует объявить константу **PI**? В классе **Math**? А может, ей место в классе **Trigonometry**? Или в классе **Circle**?
 
 Константа PI должна находиться там, где объявляются тригонометрические функции. Константа **OVERTIME_RATE** объявляется в классе **HourlyPayCalculator**.
