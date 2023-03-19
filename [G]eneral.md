@@ -22,7 +22,7 @@ Today’s modern programming environments make it possible to put many different
 
 ## [G2]: Obvious Behavior Is Unimplemented
 
-Following "The Principle of Least Surprise", any function or class should implement the behaviors that another programmer could reasonably expect.
+Following "The Principle of Least Surprise", any function or class should implement the behaviors that another programmer could reasonably expect.  When an obvious behavior is not implemented, readers and users of the code can no longer depend on their intuition about function names. They lose their trust in the original author and must fall back on reading the details of the code.
 
 <details> 
   <summary><b>Example .java<b></summary>
@@ -31,7 +31,7 @@ A function that translates the name of a day to an **enum** that represents the 
 ```java
 Day day = DayDate.StringToDay(String dayName);
 ```
-We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We would also expect the common abbreviations to be translated, and we would expect the function to ignore case. When an obvious behavior is not implemented, readers and users of the code can no longer depend on their intuition about function names. They lose their trust in the original author and must fall back on reading the details of the code.
+We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We would also expect the common abbreviations to be translated, and we would expect the function to ignore case.
 </details>
 
 <br>
@@ -39,7 +39,7 @@ We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We w
   <summary><b>[G2]: Очевидное поведение не реализовано<b></summary>
 <hr>
 
-Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. 
+Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. Если очевидное поведение не реализовано, читатели и пользователи кода перестают полагаться на свою интуицию в отношении имен функций. Они теряют доверие к автору кода и им приходится разбираться во всех подробностях реализации.
 
 <details> 
   <summary><b>Пример .java<b></summary>
@@ -49,7 +49,7 @@ We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We w
 ```java
 Day day = DayDate.StringToDay(String dayName);
 ```
-Логично ожидать, что строка **"Monday"** будет преобразована в **Day.MONDAY**. Также можно ожидать, что будут поддерживаться стандартные сокращения дней недели, а регистр символов будет игнорироваться. Если очевидное поведение не реализовано, читатели и пользователи кода перестают полагаться на свою интуицию в отношении имен функций. Они теряют доверие к автору кода и им приходится разбираться во всех подробностях реализации.
+Логично ожидать, что строка **"Monday"** будет преобразована в **Day.MONDAY**. Также можно ожидать, что будут поддерживаться стандартные сокращения дней недели, а регистр символов будет игнорироваться.
 </details>
 </details>
 
