@@ -128,14 +128,12 @@ Find and eliminate duplication wherever you can.
 
 It is important to create abstractions that separate higher level general concepts from lower level detailed concepts. Sometimes we do this by creating abstract classes to hold the higher level concepts and derivatives to hold the lower level concepts. When we do this, we need to make sure that the separation is complete. We want *all* the lower level concepts to be in the derivatives and *all* the higher level concepts to be in the base class.
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
 Constants, variables, or utility functions that pertain only to the detailed implementation should not be present in the base class. The base class should know nothing about them.
 
 This rule also pertains to source files, components, and modules. Good software design requires that we separate concepts at different levels and place them in different containers. Sometimes these containers are base classes or derivatives and sometimes they are source files, modules, or components. Whatever the case may be, the separation needs to be complete. We don’t want lower and higher level concepts mixed together. 
 
-Consider the following code:
+<details> 
+  <summary><b>Example .java<b></summary>
 
 ```java
 public interface Stack {
@@ -154,9 +152,9 @@ Perhaps you are thinking that the implementation could just return zero if the s
 stack.percentFull() < 50.0.
 ```
 Implementing the function to return 0 would be telling a lie.
+</details>
 
 The point is that you cannot lie or fake your way out of a misplaced abstraction. Isolating abstractions is one of the hardest things that software evelopers do, and there is no quick fix when you get it wrong.
-</details>
 
 <br>
 <details> 
@@ -165,14 +163,13 @@ The point is that you cannot lie or fake your way out of a misplaced abstraction
 
    В программировании важную роль играют абстракции, отделяющие высокоуровневые общие концепции от низкоуровневых подробностей. Иногда эта задача решается созданием абстрактных классов, содержащих высокоуровневые концепции, и производных классов, в которых хранятся низкоуровневые концепции. Действуя подобным образом, необходимо позаботиться о том, чтобы разделение было полным. Все низкоуровневые концепции должны быть сосредоточены в производных классах, а все высокоуровневые концепции объединяются в базовом классе.
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
 Константы, переменные и вспомогательные функции, относящиеся только к конкретной реализации, исключаются из базового класса. Базовый класс не должен ничего знать о них.
 
 Правило также относится к исходным файлам, компонентам и модулям. Качественное проектирование требует, чтобы концепции разделялись на разных уровнях и размещались в разных контейнерах. Иногда такими контейнерами являются базовые и производные классы; в других случаях это могут быть исходные файлы, модули или компоненты. Но какое бы решение ни было выбрано в конкретном случае, разделение должно быть полным. Высокоуровневые и низкоуровневые концепции не должны смешиваться.
 
-Рассмотрим следующий фрагмент:
+<details> 
+  <summary><b>Пример .java<b></summary>
+
 ```java
 public interface Stack {
     Object pop() throws EmptyException;
@@ -182,7 +179,6 @@ public interface Stack {
     class FullException extends Exception {}
 }
 ```
-</details>
 
 Функция **percentFull** находится на неверном уровне абстракции. Существует много реализаций стека, в которых концепция заполнения выглядит разумно, однако другие реализации могут _не знать_, до какой степени заполнен стек. Следовательно, эта функция должна располагаться в производном интерфейсе — например, **BoundedStack**.
 
@@ -192,6 +188,7 @@ public interface Stack {
 stack.percentFull() < 50.0.
 ```
 Если ваша реализация функции возвращает 0, то она попросту врет.
+</details>
 
 Суть в том, что ложь и фикции не способны компенсировать неверного размещения абстракций. Разделение абстракций — одна из самых сложных задач, решаемых разработчиками. Если выбор сделан неверно, не надейтесь, что вам удастся найти простое обходное решение.
 </details>
