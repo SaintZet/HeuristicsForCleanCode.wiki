@@ -36,6 +36,25 @@ import package.*;
 
 </details>
 
+<br>
+<details>
+   <summary><b>[J1]: Використовуйте узагальнені директиви імпорту<b></summary>
+<hr>
+
+Якщо ви використовуєте два та більше класи з пакета, імпортуйте весь пакет командою
+``java
+import package.*;
+````
+Довгі списки імпорту лякають читача коду. Початок модуля не повинен захаращуватися 80-рядковим списком директив імпорту. Список імпорту має бути точною та лаконічною конструкцією, яка показує, з якими пакетами ми збираємося працювати.
+
+Конкретні директиви імпорту визначають жорсткі залежності, узагальнені директиви імпорту – ні. Якщо ви імпортуєте конкретний клас, цей клас обов'язково повинен існувати. Але пакет, що імпортується узагальненою директивою, може не містити жодного класу. Директива імпорту просто додає пакет до пошуку імен. Отже, узагальнені директиви імпорту створюють реальних залежностей, отже, сприяють пом'якшенню логічних прив'язок між модулями.
+
+У деяких ситуаціях довгі списки конкретних директив імпорту є корисними. Наприклад, якщо ви працюєте з успадкованим кодом і хочете дізнатися, для яких класів необхідно створити заглушки та імітації, можна пройтися за конкретними списками імпорту, дізнатися повні імена класів та написати для них відповідні заглушки. Однак таке використання конкретних директив імпорту трапляється вкрай рідко. Більше того, багато сучасних IDE дозволяють перетворити узагальнений список імпорту на список конкретних директив однією командою. Таким чином, навіть у успадкованому коді краще застосовувати узагальнений імпорт.
+
+Узагальнені директиви імпорту іноді стають причиною конфліктів імен та неоднозначностей. Два класи з однаковими іменами, що знаходяться в різних пакетах, повинні імпортуватись конкретними директивами (або принаймні їхні імена повинні бути уточнені під час використання). Це створює певні незручності, проте ситуація зустрічається досить рідко, так що в загальному випадку узагальнені директиви імпорту все одно кращі за конкретні.
+
+</details>
+
 ---
 
 ## [J2]: Don’t Inherit Constants
@@ -151,9 +170,68 @@ public class HourlyEmployee extends Employee {
 </details>
 </details>
 
+<br>
+<details>
+   <summary><b>[J2]: Не успадковуйте від констант<b></summary>
+<hr>
+
+Я вже неодноразово зустрічався з цим явищем, і щоразу воно змушувало мене невдоволено скривитися. Програміст розміщує константи в інтерфейсі, а потім успадковує від цього інтерфейсу для отримання доступу до константів. Погляньте на наступний код:
+
+<details>
+   <summary><b>Приклад .java<b></summary>
+
+``java
+public class HourlyEmployee extends Employee {
+     private int tenthsWorked;
+     private double hourlyRate;
+     public Money calculatePay() {
+         int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
+         int overTime = tenthsWorked - straightTime;
+         return new Money(
+                 hourlyRate * (tenthsWorked + OVERTIME_RATE * overTime)
+         );
+     }
+  ...
+}
+````
+Де визначаються константи **TENTHS_PER_WEEK** та **OVERTIME_RATE**? Можливо, у класі **Employee**; Давайте подивимося:
+``java
+public abstract class Employee implements PayrollConstants {
+     public abstract boolean isPayday();
+     public abstract Money calculatePay();
+     public abstract void deliverPay(Money pay);
+}
+````
+Ні, не тут. А де ж тоді? Придивіться уважніше до класу **Employee**. Він реалізує інтерфейс PayrollConstants.
+``java
+public interface PayrollConstants {
+     public static final int TENTHS_PER_WEEK = 400;
+     public static final double OVERTIME_RATE = 1.5;
+}
+````
+Цілком огидна звичка! Константи приховані верхньому рівні ієрархії успадкування. Брр! Спадкування не повинно застосовуватися для того, щоб
+обійти мовні правила видимості. Використовуйте статичне імпортування.
+``java
+import static PayrollConstants.*;
+public class HourlyEmployee extends Employee {
+     private int tenthsWorked;
+     private double hourlyRate;
+     public Money calculatePay() {
+         int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
+         int overTime = tenthsWorked - straightTime;
+         return new Money(
+                 hourlyRate * (tenthsWorked + OVERTIME_RATE * overTime)
+         );
+     }
+  ...
+}
+````
+</details>
+</details>
+
 ---
 
-## J3: Constants versus Enums
+## [J3]: Constants versus Enums
 
 Now that **enum**s have been added to the language (Java 5), use them! Don’t keep using the old trick of **public static final int**s. The meaning of **int**s can get lost. The meaning of enums cannot, because they belong to an enumeration that is named.
 
@@ -258,3 +336,60 @@ public enum HourlyPayGrade {
 ```
 </details>
 </details>
+
+<br>
+<details>
+   <summary><b>[J3]: Константи проти перерахувань<b></summary>
+<hr>
+
+У мові з'явилися перерахування (Java 5) - користуйтеся ними! Не використовуйте старий трюк із **public static final int**. Сенс **int** може загубитися; сенс перерахувань загубитися неспроможна, оскільки вони належать зазначеному перерахунку.
+
+Ретельно вивчіть синтаксис перерахувань. Не забудьте, що переліки можуть містити методи та поля. Це дуже потужні синтаксичні інструменти, що значно перевершують **int** за гнучкістю та виразністю. Розглянемо наступний різновид коду нарахування зарплати:
+
+<details>
+   <summary><b>Приклад .java<b></summary>
+
+``java
+public class HourlyEmployee extends Employee {
+     private int tenthsWorked;
+     HourlyPayGrade grade;
+     public Money calculatePay() {
+         int straightTime = Math.min(tenthsWorked, TENTHS_PER_WEEK);
+         int overTime = tenthsWorked - straightTime;
+         return new Money(
+                 grade.rate() * (tenthsWorked + OVERTIME_RATE * overTime)
+         );
+     }
+  ...
+}
+````
+
+``java
+public enum HourlyPayGrade {
+     APPRENTICE {
+         public double rate() {
+             return 1.0;
+         }
+     },
+     LEUTENANT_JOURNEYMAN {
+         public double rate() {
+             return 1.2;
+         }
+     },
+     JOURNEYMAN {
+         public double rate() {
+             return 1.5;
+         }
+     },
+     MASTER {
+         public double rate() {
+             return 2.0;
+         }
+     };
+     public abstract double rate();
+}
+````
+</details>
+</details>
+
+---
