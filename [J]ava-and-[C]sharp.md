@@ -4,7 +4,7 @@
 
 ---
 
-## [J1]: Avoid Long Import Lists by Using Wildcards
+## [J01]: Avoid Long Import Lists by Using Wildcards
 If you use two or more classes from a package, then import the whole package with
 ```java
 import package.*;
@@ -19,7 +19,7 @@ Wildcard imports can sometimes cause name conflicts and ambiguities. Two classes
 
 <br>
 <details> 
-  <summary><b>[J1]: Используйте обобщенные директивы импорта<b></summary>
+  <summary><b>[J01]: Используйте обобщенные директивы импорта<b></summary>
 <hr>
 
 Если вы используете два и более класса из пакета, импортируйте весь пакет командой
@@ -38,7 +38,7 @@ import package.*;
 
 <br>
 <details>
-   <summary><b>[J1]: Використовуйте узагальнені директиви імпорту<b></summary>
+   <summary><b>[J01]: Використовуйте узагальнені директиви імпорту<b></summary>
 <hr>
 
 Якщо ви використовуєте два та більше класи з пакета, імпортуйте весь пакет командою
@@ -57,7 +57,7 @@ import package.*;
 
 ---
 
-## [J2]: Don’t Inherit Constants
+## [J02]: Don’t Inherit Constants
 
 I have seen this several times and it always makes me grimace. A programmer puts some
 constants in an interface and then gains access to those constants by inheriting that interface. Take a look at the following code:
@@ -113,7 +113,7 @@ public class HourlyEmployee extends Employee {
 
 <br>
 <details> 
-  <summary><b>[J2]: Не наследуйте от констант<b></summary>
+  <summary><b>[J02]: Не наследуйте от констант<b></summary>
 <hr>
 
 Я уже неоднократно встречался с этим явлением, и каждый раз оно заставляло меня недовольно поморщиться. Программист размещает константы в интерфейсе, а затем наследует от этого интерфейса для получения доступа к константам. Взгляните на следующий код:
@@ -172,7 +172,7 @@ public class HourlyEmployee extends Employee {
 
 <br>
 <details>
-   <summary><b>[J2]: Не успадковуйте від констант<b></summary>
+   <summary><b>[J02]: Не успадковуйте від констант<b></summary>
 <hr>
 
 Я вже неодноразово зустрічався з цим явищем, і щоразу воно змушувало мене невдоволено скривитися. Програміст розміщує константи в інтерфейсі, а потім успадковує від цього інтерфейсу для отримання доступу до константів. Погляньте на наступний код:
@@ -231,7 +231,7 @@ public class HourlyEmployee extends Employee {
 
 ---
 
-## [J3]: Constants versus Enums
+## [J03]: Constants versus Enums
 
 Now that **enum**s have been added to the language (Java 5), use them! Don’t keep using the old trick of **public static final int**s. The meaning of **int**s can get lost. The meaning of enums cannot, because they belong to an enumeration that is named.
 
@@ -284,7 +284,7 @@ public enum HourlyPayGrade {
 
 <br>
 <details> 
-  <summary><b>[J3]: Константы против перечислений<b></summary>
+  <summary><b>[J03]: Константы против перечислений<b></summary>
 <hr>
 
 В языке появились перечисления ( Java 5) — пользуйтесь ими! Не используйте старый трюк с **public static final int**. Смысл **int** может потеряться; смысл перечислений потеряться не может, потому что они принадлежат указанному перечислению.
@@ -339,7 +339,7 @@ public enum HourlyPayGrade {
 
 <br>
 <details>
-   <summary><b>[J3]: Константи проти перерахувань<b></summary>
+   <summary><b>[J03]: Константи проти перерахувань<b></summary>
 <hr>
 
 У мові з'явилися перерахування (Java 5) - користуйтеся ними! Не використовуйте старий трюк із **public static final int**. Сенс **int** може загубитися; сенс перерахувань загубитися неспроможна, оскільки вони належать зазначеному перерахунку.
