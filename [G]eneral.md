@@ -4,13 +4,13 @@
 
 ---
 
-## [G1]: Multiple Languages in One Source File
+## [G01]: Multiple Languages in One Source File
 
 Today’s modern programming environments make it possible to put many different languages into a single source file. For example, a Java source file might contain snippets of XML, HTML, YAML, JavaDoc, English, JavaScript, and so on. For another example, in addition to HTML a JSP file might contain Java, a tag library syntax, English comments, Javadocs, XML, JavaScript, and so forth. This is confusing at best and carelessly sloppy at worst.The ideal is for a source file to contain one, and only one, language. Realistically, we will probably have to use more than one. But we should take pains to minimize both the number and extent of extra languages in our source files.
 
 <br>
 <details> 
-  <summary><b>[G1]: Несколько языков в одном исходном файле<b></summary>
+  <summary><b>[G01]: Несколько языков в одном исходном файле<b></summary>
 <hr>
 
    Современные среды программирования позволяют объединять в одном исходном файле код, написанный на разных языках. Например, исходный файл на языке Java может содержать вставки XML, HTML, YAML, JavaDoc, English, JavaScript и т. д. Или, скажем, наряду с кодом HTML в файле JSP может присутствовать код Java, синтаксис библиотеки тегов, комментарии на английском языке, комментарии Javadoc, XML, JavaScript и т. д. В лучшем случае результат получается запутанным, а в худшем — неаккуратным и ненадежным.
@@ -20,7 +20,7 @@ Today’s modern programming environments make it possible to put many different
 
 <br>
 <details> 
-  <summary><b>[G1]: Декілька мов в одному вихідному файлі<b></summary>
+  <summary><b>[G01]: Декілька мов в одному вихідному файлі<b></summary>
 <hr>
 
    Сучасні середовища програмування дозволяють об'єднувати в одному вихідному файлі код, написаний різними мовами. Наприклад, вихідний файл на мові Java може містити вставки XML, HTML, YAML, JavaDoc, English, JavaScript тощо. Або, скажімо, поряд з кодом HTML у файлі JSP може бути код Java, синтаксис бібліотеки тегів, коментарі англійською мовою , коментарі Javadoc, XML, JavaScript і т. д. У кращому випадку результат виходить заплутаним, а в гіршому – неакуратним та ненадійним.
@@ -30,7 +30,7 @@ Today’s modern programming environments make it possible to put many different
 
 ---
 
-## [G2]: Obvious Behavior Is Unimplemented
+## [G02]: Obvious Behavior Is Unimplemented
 
 Following "The Principle of Least Surprise", any function or class should implement the behaviors that another programmer could reasonably expect.  When an obvious behavior is not implemented, readers and users of the code can no longer depend on their intuition about function names. They lose their trust in the original author and must fall back on reading the details of the code.
 
@@ -46,7 +46,7 @@ We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We w
 
 <br>
 <details> 
-  <summary><b>[G2]: Очевидное поведение не реализовано<b></summary>
+  <summary><b>[G02]: Очевидное поведение не реализовано<b></summary>
 <hr>
 
 Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. Если очевидное поведение не реализовано, читатели и пользователи кода перестают полагаться на свою интуицию в отношении имен функций. Они теряют доверие к автору кода и им приходится разбираться во всех подробностях реализации.
@@ -65,7 +65,7 @@ Day day = DayDate.StringToDay(String dayName);
 
 <br>
 <details> 
-  <summary><b>[G2]: Очевидна поведінка не реалізована<b></summary>
+  <summary><b>[G02]: Очевидна поведінка не реалізована<b></summary>
 <hr>
 
 Згідно з "принципом найменшого подиву", будь-яка функція або клас повинні реалізувати ту поведінку, на яку від них вправі чекати програміст. Якщо очевидна поведінка не реалізована, читачі та користувачі коду перестають покладатися на свою інтуїцію щодо імен функцій. Вони втрачають довіру до автора коду і їм доводиться розумітися на всіх подробицях реалізації.
@@ -84,7 +84,7 @@ Day day = DayDate.StringToDay(String dayName);
 
 ---
 
-## [G3]: Incorrect Behavior at the Boundaries
+## [G03]: Incorrect Behavior at the Boundaries
 
 It seems obvious to say that code should behave correctly. The problem is that we seldom realize just how complicated correct behavior is. Developers often write functions that they think will work, and then trust their intuition rather than going to the effort to prove that their code works in all the corner and boundary cases.
 
@@ -92,7 +92,7 @@ There is no replacement for due diligence. Every boundary condition, every corne
 
 <br>
 <details> 
-  <summary><b>[G3]: Некорректное граничное поведение<b></summary>
+  <summary><b>[G03]: Некорректное граничное поведение<b></summary>
 <hr>
 
 Код должен работать правильно — вроде бы очевидное утверждение. Беда в том, что мы редко понимаем, насколько сложным бывает правильное поведение. Разработчики часто пишут функции, которые в их представлении работают, а затем доверяются своей интуиции вместо того, чтобы тщательно проверить работоспособность своего кода во всех граничных и особых ситуациях.
@@ -102,7 +102,7 @@ There is no replacement for due diligence. Every boundary condition, every corne
 
 <br>
 <details> 
-  <summary><b>[G3]: Некоректна гранична поведінка<b></summary>
+  <summary><b>[G03]: Некоректна гранична поведінка<b></summary>
 <hr>
 
 Код має працювати правильно — начебто очевидне твердження. Погано те, що ми рідко розуміємо, наскільки складною буває правильна поведінка. Розробники часто пишуть функції, які у їхньому поданні працюють, а потім довіряються своїй інтуїції замість того, щоб ретельно перевірити працездатність свого коду у всіх граничних та особливих ситуаціях.
@@ -112,13 +112,13 @@ There is no replacement for due diligence. Every boundary condition, every corne
 
 ---
 
-## [G4]: Overridden Safeties
+## [G04]: Overridden Safeties
 
 It is risky to override safeties. Exerting manual control over **serialVersionUID** may be necessary, but it is always risky. Turning off certain compiler warnings (or all warnings!) may help you get the build to succeed, but at the risk of endless debugging sessions. Turning off failing tests and telling yourself you’ll get them to pass later is as bad as pretending your credit cards are free money.
 
 <br>
 <details> 
-  <summary><b>[G4]: Отключенные средства безопасности<b></summary>
+  <summary><b>[G04]: Отключенные средства безопасности<b></summary>
 <hr>
 
 Отключать средства безопасности рискованно. Ручное управление **serialVersionUID** бывает необходимо, но оно всегда сопряжено с риском. Иногда отключение
@@ -127,7 +127,7 @@ It is risky to override safeties. Exerting manual control over **serialVersionUI
 
 <br>
 <details> 
-  <summary><b>[G4]: Відключені засоби безпеки<b></summary>
+  <summary><b>[G04]: Відключені засоби безпеки<b></summary>
 <hr>
 
 Вимикати засоби безпеки ризиковано. Ручне керування **serialVersionUID** буває необхідним, але воно завжди пов'язане з ризиком. Іноді вимкнення
@@ -136,7 +136,7 @@ It is risky to override safeties. Exerting manual control over **serialVersionUI
 
 ---
 
-## [G5]: Duplication
+## [G05]: Duplication
 
 Every time you see duplication in the code, it represents a missed opportunity for abstraction. That duplication could probably become a subroutine or perhaps another class outright. By folding the duplication into such an abstraction, you increase the vocabulary of the language of your design. Other programmers can use the abstract facilities you create. Coding becomes faster and less error prone because you have raised the abstraction level.
 
@@ -152,7 +152,7 @@ Find and eliminate duplication wherever you can.
 
 <br>
 <details> 
-  <summary><b>[G5]: Дублирование<b></summary>
+  <summary><b>[G05]: Дублирование<b></summary>
 <hr>
 
 Каждый раз, когда в программе встречается повторяющийся код, он указывает на упущенную возможность для абстракции. Возможно, дубликат мог бы стать
@@ -172,7 +172,7 @@ Find and eliminate duplication wherever you can.
 
 <br>
 <details> 
-  <summary><b>[G5]: Дублювання<b></summary>
+  <summary><b>[G05]: Дублювання<b></summary>
 <hr>
 
 Щоразу, коли в програмі зустрічається код, що повторюється, він вказує на втрачену можливість для абстракції. Можливо, дублікат міг би стати
@@ -192,7 +192,7 @@ Find and eliminate duplication wherever you can.
 
 ---
 
-## [G6]: Code at Wrong Level of Abstraction
+## [G06]: Code at Wrong Level of Abstraction
 
 It is important to create abstractions that separate higher level general concepts from lower level detailed concepts. Sometimes we do this by creating abstract classes to hold the higher level concepts and derivatives to hold the lower level concepts. When we do this, we need to make sure that the separation is complete. We want *all* the lower level concepts to be in the derivatives and *all* the higher level concepts to be in the base class.
 
@@ -226,7 +226,7 @@ The point is that you cannot lie or fake your way out of a misplaced abstraction
 
 <br>
 <details> 
-  <summary><b>[G6]: Код на неверном уровне абстракции<b></summary>
+  <summary><b>[G06]: Код на неверном уровне абстракции<b></summary>
   <hr>
 
    В программировании важную роль играют абстракции, отделяющие высокоуровневые общие концепции от низкоуровневых подробностей. Иногда эта задача решается созданием абстрактных классов, содержащих высокоуровневые концепции, и производных классов, в которых хранятся низкоуровневые концепции. Действуя подобным образом, необходимо позаботиться о том, чтобы разделение было полным. Все низкоуровневые концепции должны быть сосредоточены в производных классах, а все высокоуровневые концепции объединяются в базовом классе.
@@ -264,7 +264,7 @@ stack.percentFull() < 50.0.
 
 <br>
 <details> 
-  <summary><b>[G6]: Код на неправильному рівні абстракції<b></summary>
+  <summary><b>[G06]: Код на неправильному рівні абстракції<b></summary>
   <hr>
 
    У програмуванні важливу роль відіграють абстракції, що відокремлюють загальні високорівневі концепції від низькорівневих подробиць. Іноді це завдання вирішується створенням абстрактних класів, що містять високорівневі концепції, та похідних класів, у яких зберігаються низькорівневі концепції. Діючи таким чином, необхідно подбати про те, щоб поділ був повним. Усі низькорівневі концепції мають бути зосереджені у похідних класах, проте високорівневі концепції об'єднуються у базовому класі.
@@ -302,7 +302,7 @@ stack.percentFull() < 50.0.
 
 ---
 
-## [G7]: Base Classes Depending on Their Derivatives
+## [G07]: Base Classes Depending on Their Derivatives
 
 The most common reason for partitioning concepts into base and derivative classes is so that the higher level base class concepts can be independent of the lower level derivative class concepts. Therefore, when we see base classes mentioning the names of their derivatives, we suspect a problem. In general, base classes should know nothing about their derivatives.
 
@@ -316,7 +316,7 @@ Deploying derivatives and bases in different _jar_ files and making sure the bas
 
 <br>
 <details> 
-  <summary><b>[G7]: Базовые классы, зависящие от производных<b></summary>
+  <summary><b>[G07]: Базовые классы, зависящие от производных<b></summary>
 <hr>
 
    Самая распространенная причина для разбиения концепций на базовые и производные классы состоит в том, чтобы концепции базового класса, относящиеся
@@ -336,7 +336,7 @@ Deploying derivatives and bases in different _jar_ files and making sure the bas
 
 <br>
 <details> 
-  <summary><b>[G7]: Базові класи, що залежать від похідних<b></summary>
+  <summary><b>[G07]: Базові класи, що залежать від похідних<b></summary>
 <hr>
 
    Найпоширеніша причина для розбиття концепцій на базові та похідні класи полягає в тому, щоб концепції базового класу, що стосуються
@@ -356,7 +356,7 @@ Deploying derivatives and bases in different _jar_ files and making sure the bas
 
 ---
 
-## [G8]: Too Much Information
+## [G08]: Too Much Information
 
 Well-defined modules have very small interfaces that allow you to do a lot with a little. Poorly defined modules have wide and deep interfaces that force you to use many different gestures to get simple things done. A well-defined interface does not offer very many functions to depend upon, so coupling is low. A poorly defined interface provides lots of functions that you must call, so coupling is high.
 
@@ -366,7 +366,7 @@ Hide your data. Hide your utility functions. Hide your constants and your tempor
 
 <br>
 <details> 
-  <summary><b>[G8]: Слишком много информации<b></summary>
+  <summary><b>[G08]: Слишком много информации<b></summary>
 <hr>
 
    Хорошо определенные модули обладают компактными интерфейсами, позволяющими сделать много минимальными средствами. Для плохо определенных модулей характерны широкие, глубокие интерфейсы, которые заставляют пользователя выполнять много разных операций для решения простых задач. Хорошо определенный интерфейс предоставляет относительно небольшое количество функций, поэтому степень логической привязки при его использовании относительно невелика. Плохо определенный интерфейс предоставляет множество функций, которые необходимо вызывать, поэтому его использование сопряжено с высокой степенью логической привязки.
@@ -379,7 +379,7 @@ Hide your data. Hide your utility functions. Hide your constants and your tempor
 
 <br>
 <details> 
-  <summary><b>[G8]: Занадто багато інформації<b></summary>
+  <summary><b>[G08]: Занадто багато інформації<b></summary>
 <hr>
 
    Добре певні модулі мають компактні інтерфейси, що дозволяють зробити багато мінімальними засобами. Для погано визначених модулів характерні широкі, глибокі інтерфейси, які змушують користувача виконувати багато різних операцій на вирішення простих завдань. Добре певний інтерфейс надає відносно невелику кількість функцій, тому ступінь логічної прив'язки при використанні відносно невелика. Погано певний інтерфейс надає безліч функцій, які необхідно викликати, тому його використання пов'язане з високим рівнем логічної прив'язки.
@@ -392,7 +392,7 @@ Hide your data. Hide your utility functions. Hide your constants and your tempor
 
 ---
 
-## [G9]: Dead Code
+## [G09]: Dead Code
 
 Dead code is code that isn’t executed. You find it in the body of an **if** statement that checks for a condition that can’t happen. You find it in the **catch** block of a **try** that never **throws**. You find it in little utility methods that are never called or **switch/case** conditions that never occur.
 
@@ -400,7 +400,7 @@ The problem with dead code is that after awhile it starts to smell. The older it
 
 <br>
 <details> 
-  <summary><b>[G9]: Мертвый код<b></summary>
+  <summary><b>[G09]: Мертвый код<b></summary>
 <hr>
 
    Мертвым кодом называется код, не выполняемый в ходе работы программы. Он содержится в теле команды **if**, проверяющей невозможное условие. Он содержится в секции **catch** для блока **try**, никогда не инициирующего **исключения**. Он содержится в маленьких вспомогательных методах, которые никогда не вызываются, или в никогда не встречающихся условиях **switch/case**.
@@ -411,7 +411,7 @@ The problem with dead code is that after awhile it starts to smell. The older it
 
 <br>
 <details> 
-  <summary><b>[G9]: Мертвий код<b></summary>
+  <summary><b>[G09]: Мертвий код<b></summary>
 <hr>
 
    Мертвим кодом називається код, який виконується під час роботи програми. Він міститься в тілі команди **if**, яка перевіряє неможливу умову. Він міститься в секції catch для блоку try, ніколи не ініціюючого виключення. Він міститься в маленьких допоміжних методах, які ніколи не викликаються, або в умовах, що ніколи не зустрічаються **switch/case**.
