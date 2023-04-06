@@ -4,13 +4,13 @@
 
 ---
 
-## [T1]: Insufficient Tests
+## [T01]: Insufficient Tests
 
 How many tests should be in a test suite? Unfortunately, the metric many programmers use is “That seems like enough.” A test suite should test everything that could possibly break. The tests are insufficient so long as there are conditions that have not been explored by the tests or calculations that have not been validated.
 
 <br>
 <details> 
-  <summary><b>[T1]: Нехватка тестов<b></summary>
+  <summary><b>[T01]: Нехватка тестов<b></summary>
 <hr>
 
 Сколько тестов должен включать тестовый пакет? К сожалению, многие программисты руководствуются принципом «Пожалуй, этого хватит». Тестовый пакет должен тестировать все, что может сломаться. Если в системе остались условия, не проверенные тестами, или вычисления, правильность которых не подтверждена, значит, количество тестов недостаточно.
@@ -19,7 +19,7 @@ How many tests should be in a test suite? Unfortunately, the metric many program
 
 <br>
 <details>
-   <summary><b>[T1]: Нестача тестів<b></summary>
+   <summary><b>[T01]: Нестача тестів<b></summary>
 <hr>
 
 Скільки тестів має містити тестовий пакет? На жаль, багато програмістів керуються принципом «Мабуть цього вистачить». Тестовий пакет має тестувати все, що може зламатися. Якщо в системі залишилися умови, не перевірені тестами, або обчислення, правильність яких не підтверджена, то кількість тестів недостатня.
@@ -28,13 +28,13 @@ How many tests should be in a test suite? Unfortunately, the metric many program
 
 ---
 
-## [T2]: Use a Coverage Tool
+## [T02]: Use a Coverage Tool
 
 Coverage tools reports gaps in your testing strategy. They make it easy to find modules, classes, and functions that are insufficiently tested. Most IDEs give you a visual indication, marking lines that are covered in green and those that are uncovered in red. This makes it quick and easy to find if or catch statements whose bodies haven’t been checked.
 
 <br>
 <details> 
-  <summary><b>[T2]: Используйте средства анализа покрытия кода<b></summary>
+  <summary><b>[T02]: Используйте средства анализа покрытия кода<b></summary>
 <hr>
 
 Средства анализа покрытия сообщают о пробелах в вашей стратегии тестирования. Они упрощают поиск модулей, классов и функций с недостаточно полным тестированием. Во многих IDE используются визуальные обозначения: строки, покрытые тестами, выделяются зеленым цветом, а непокрытые — красным. Это позволяет легко и быстро обнаружить команды if или catch, тело которых не проверяется тестами.
@@ -43,7 +43,7 @@ Coverage tools reports gaps in your testing strategy. They make it easy to find 
 
 <br>
 <details>
-   <summary><b>[T2]: Використовуйте засоби аналізу покриття коду<b></summary>
+   <summary><b>[T02]: Використовуйте засоби аналізу покриття коду<b></summary>
 <hr>
 
 Засоби аналізу покриття повідомляють про прогалини у вашій стратегії тестування. Вони спрощують пошук модулів, класів та функцій з недостатньо повним тестуванням. Багато IDE використовують візуальні позначення: рядки, вкриті тестами, виділяються зеленим кольором, а непокриті — червоним. Це дозволяє легко та швидко виявити команди if або catch, тіло яких не перевіряється тестами.
@@ -52,13 +52,13 @@ Coverage tools reports gaps in your testing strategy. They make it easy to find 
 
 ---
 
-## [T3]: Don’t Skip Trivial Tests
+## [T03]: Don’t Skip Trivial Tests
 
 They are easy to write and their documentary value is higher than the cost to produce them. 
 
 <br>
 <details> 
-  <summary><b>[T3]: Не пропускайте тривиальные тесты<b></summary>
+  <summary><b>[T03]: Не пропускайте тривиальные тесты<b></summary>
 <hr>
 
 Тривиальные тесты пишутся легко, а их информативная ценность превышает
@@ -68,7 +68,7 @@ They are easy to write and their documentary value is higher than the cost to pr
 
 <br>
 <details>
-   <summary><b>[T3]: Не пропускайте тривіальні тести<b></summary>
+   <summary><b>[T03]: Не пропускайте тривіальні тести<b></summary>
 <hr>
 
 Тривіальні тести пишуться легко, а їхня інформативна цінність перевищує
@@ -78,13 +78,13 @@ They are easy to write and their documentary value is higher than the cost to pr
 
 ---
 
-## [T4]: An Ignored Test Is a Question about an Ambiguity
+## [T04]: An Ignored Test Is a Question about an Ambiguity
 
 Sometimes we are uncertain about a behavioral detail because the requirements are unclear. We can express our question about the requirements as a test that is commented out, or as a test that annotated with @Ignore. Which you choose depends upon whether the ambiguity is about something that would compile or not.
 
 <br>
 <details> 
-  <summary><b>[T4]: Отключенный тест как вопрос<b></summary>
+  <summary><b>[T04]: Отключенный тест как вопрос<b></summary>
 <hr>
 
 Иногда мы не уверены в подробностях поведения системы, потому что неясны сами требования к программе. Вопрос о требованиях можно выразить в виде теста — закомментированного или помеченного аннотацией @Ignore. Выбор зависит от того, компилируется или нет код, к которому относится неопределенность.
@@ -93,7 +93,7 @@ Sometimes we are uncertain about a behavioral detail because the requirements ar
 
 <br>
 <details>
-   <summary><b>[T4]: Вимкнений тест як питання<b></summary>
+   <summary><b>[T04]: Вимкнений тест як питання<b></summary>
 <hr>
 
 Іноді ми не впевнені у подробицях поведінки системи, тому що неясні самі вимоги до програми. Питання про вимоги можна висловити у вигляді тесту — закоментованого або позначеного інструкцією @Ignore. Вибір залежить від того, чи компілюється код, до якого належить невизначеність.
@@ -102,13 +102,13 @@ Sometimes we are uncertain about a behavioral detail because the requirements ar
 
 ---
 
-## [T5]: Test Boundary Conditions
+## [T05]: Test Boundary Conditions
 
 Take special care to test boundary conditions. We often get the middle of an algorithm right but misjudge the boundaries.
 
 <br>
 <details> 
-  <summary><b>[T5]: Тестируйте граничные условия<b></summary>
+  <summary><b>[T05]: Тестируйте граничные условия<b></summary>
 <hr>
 
 Особенно тщательно тестируйте граничные условия. Программисты часто правильно реализуют основную часть алгоритма, забывая о граничных ситуациях.
@@ -117,7 +117,7 @@ Take special care to test boundary conditions. We often get the middle of an alg
 
 <br>
 <details>
-   <summary><b>[T5]: Тестуйте граничні умови<b></summary>
+   <summary><b>[T05]: Тестуйте граничні умови<b></summary>
 <hr>
 
 Особливо ретельно тестуйте граничні умови. Програмісти часто правильно реалізують основну частину алгоритму, забуваючи про граничні ситуації.
@@ -126,13 +126,13 @@ Take special care to test boundary conditions. We often get the middle of an alg
 
 ---
 
-## [T6]: Exhaustively Test Near Bugs
+## [T06]: Exhaustively Test Near Bugs
 
 Bugs tend to congregate. When you find a bug in a function, it is wise to do an exhaustive test of that function. You’ll probably find that the bug was not alone.
 
 <br>
 <details> 
-  <summary><b>[T6]: Тщательно тестируйте код рядом с ошибками<b></summary>
+  <summary><b>[T06]: Тщательно тестируйте код рядом с ошибками<b></summary>
 <hr>
 
 Ошибки часто собираются группами. Если вы обнаружили ошибку в функции, особенно тщательно протестируйте эту функцию. Может оказаться, что ошибка была не одна.
@@ -141,7 +141,7 @@ Bugs tend to congregate. When you find a bug in a function, it is wise to do an 
 
 <br>
 <details>
-   <summary><b>[T6]: Ретельно тестуйте код поруч із помилками<b></summary>
+   <summary><b>[T06]: Ретельно тестуйте код поруч із помилками<b></summary>
 <hr>
 
 Помилки часто збираються групами. Якщо ви виявили помилку у функції, особливо ретельно протестуйте цю функцію. Може виявитись, що помилка була не одна.
@@ -150,7 +150,7 @@ Bugs tend to congregate. When you find a bug in a function, it is wise to do an 
 
 ---
 
-## [T7]: Patterns of Failure Are Revealing
+## [T07]: Patterns of Failure Are Revealing
 
 Sometimes you can diagnose a problem by finding patterns in the way the test cases fail. This is another argument for making the test cases as complete as possible. Complete test cases, ordered in a reasonable way, expose patterns.
 
@@ -158,7 +158,7 @@ As a simple example, suppose you noticed that all tests with an input larger tha
 
 <br>
 <details> 
-  <summary><b>[T7]: Закономерности сбоев часто несут полезную информацию<b></summary>
+  <summary><b>[T07]: Закономерности сбоев часто несут полезную информацию<b></summary>
 <hr>
 
 Иногда анализ закономерностей в сбоях тестовых сценариев помогает выявить причины возникших проблем. Это еще один аргумент в пользу максимальной полноты тестовых сценариев. Всесторонние наборы тестовых сценариев, упорядоченные логичным образом, выявляют закономерности. 
@@ -169,7 +169,7 @@ As a simple example, suppose you noticed that all tests with an input larger tha
 
 <br>
 <details>
-   <summary><b>[T7]: Закономірності збоїв часто несуть корисну інформацію<b></summary>
+   <summary><b>[T07]: Закономірності збоїв часто несуть корисну інформацію<b></summary>
 <hr>
 
 Іноді аналіз закономірностей у збоях тестових сценаріїв допомагає виявити причини проблем. Це ще один аргумент на користь максимальної повноти тестових сценаріїв. Всебічні набори тестових сценаріїв, упорядковані логічно, виявляють закономірності.
@@ -180,13 +180,13 @@ As a simple example, suppose you noticed that all tests with an input larger tha
 
 ---
 
-## [T8]: Test Coverage Patterns Can Be Revealing
+## [T08]: Test Coverage Patterns Can Be Revealing
 
 Looking at the code that is or is not executed by the passing tests gives clues to why the failing tests fail.
 
 <br>
 <details> 
-  <summary><b>[T8]: Закономерности покрытия кода часто несут полезную информацию<b></summary>
+  <summary><b>[T08]: Закономерности покрытия кода часто несут полезную информацию<b></summary>
 <hr>
 
 Анализ того, какой код выполняется или не выполняется в ходе тестирования, иногда подсказывает причины возможных сбоев в ходе тестирования.
@@ -195,7 +195,7 @@ Looking at the code that is or is not executed by the passing tests gives clues 
 
 <br>
 <details>
-   <summary><b>[T8]: Закономірності покриття коду часто несуть корисну інформацію<b></summary>
+   <summary><b>[T08]: Закономірності покриття коду часто несуть корисну інформацію<b></summary>
 <hr>
 
 Аналіз того, який код виконується або не виконується в ході тестування, іноді нагадує причини можливих збоїв в ході тестування.
@@ -204,13 +204,13 @@ Looking at the code that is or is not executed by the passing tests gives clues 
 
 ---
 
-## [T9]: Tests Should Be Fast
+## [T09]: Tests Should Be Fast
 
 A slow test is a test that won’t get run. When things get tight, it’s the slow tests that will be dropped from the suite. So do what you must to keep your tests fast.
 
 <br>
 <details> 
-  <summary><b>[T9]: Тесты должны работать быстро<b></summary>
+  <summary><b>[T09]: Тесты должны работать быстро<b></summary>
 <hr>
 
 Медленный тест не выполняется за разумное время. Если время поджимает, из тестового пакета первыми будут удалены медленные тесты. Сделайте все необходимое для того, чтобы ваши тесты работали быстро.
@@ -219,7 +219,7 @@ A slow test is a test that won’t get run. When things get tight, it’s the sl
 
 <br>
 <details>
-   <summary><b>[T9]: Тести повинні працювати швидко<b></summary>
+   <summary><b>[T09]: Тести повинні працювати швидко<b></summary>
 <hr>
 
 Повільний тест не виконується за розумний час. Якщо час стискає, з тестового пакета першими будуть видалені повільні тести. Зробіть все необхідне, щоб ваші тести працювали швидко.
