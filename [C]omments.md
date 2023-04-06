@@ -4,7 +4,7 @@
 
 ---
 
-## [C1]: Inappropriate Information
+## [C01]: Inappropriate Information
 
 It is inappropriate for a comment to hold information better held in a different kind of system such as your source code control system, your issue tracking system, or any other record-keeping system. Change histories, for example, just clutter up source files with volumes of historical and uninteresting text. In general, meta-data such as authors, lastmodified-date, SPR number, and so on should not appear in comments. Comments should be reserved for technical notes about the code and design.
 
@@ -13,7 +13,7 @@ It is inappropriate for a comment to hold information better held in a different
 
 <br>
 <details> 
-  <summary><b>[C1]: Неуместная информация<b></summary>
+  <summary><b>[C01]: Неуместная информация<b></summary>
 <hr>
 
    В комментариях неуместно размещать информацию, которую удобнее хранить в других источниках: в системах управления исходным кодом, в системах контроля версий и в других системах протоколирования. Например, история изменений только загромождает исходные файлы длинным историческим и малоинтересным текстом. Метаданные (авторы, дата последней модификации и т. д.) в общем случае также неуместны в комментариях. Комментарии должны быть зарезервированы для технической информации о коде и его архитектуре.
@@ -22,7 +22,7 @@ It is inappropriate for a comment to hold information better held in a different
 
 <br>
 <details> 
-  <summary><b>[C1]: Недоречна інформація<b></summary>
+  <summary><b>[C01]: Недоречна інформація<b></summary>
 <hr>
 
    У коментарях неприйнятно розміщувати інформацію, яка краще зберігається в інших джерелах, таких як системи управління вихідним кодом, системи контролю версій та інші системи журналювання. Наприклад, історія змін лише завантажує вихідні файли довгою історичною та малоцікавою інформацією. Метадані (автори, дата останньої модифікації тощо) також в загальному випадку не підходять для коментарів. Коментарі мають бути зарезервовані для технічної інформації про код та його архітектуру.
@@ -31,7 +31,7 @@ It is inappropriate for a comment to hold information better held in a different
 
 ---
 
-## [C2]: Obsolete Comment 
+## [C02]: Obsolete Comment 
 
 A comment that has gotten old, irrelevant, and incorrect is obsolete. Comments get old quickly. It is best not to write a comment that will become obsolete. If you find an obsolete comment, it is best to update it or get rid of it as quickly as possible. Obsolete comments tend to migrate away from the code they once described. They become floating islands of irrelevance and misdirection in the code.
 
@@ -40,7 +40,7 @@ A comment that has gotten old, irrelevant, and incorrect is obsolete. Comments g
 
 <br>
 <details> 
-  <summary><b>[C2] Устаревший комментарий<b></summary>
+  <summary><b>[C02] Устаревший комментарий<b></summary>
 <hr>
 
    Комментарий, содержимое которого потеряло актуальность, считается устаревшим. Комментарии стареют довольно быстро. Не пишите комментарии, которые с течением времени устареют. Обнаружив устаревший комментарий, обновите его или избавьтесь от него как можно быстрее. Устаревшие комментарии часто «отрываются» от кода, который они когда-то описывали. Так в вашем коде появляются плавучие островки недостоверности и бесполезности.
@@ -49,7 +49,7 @@ A comment that has gotten old, irrelevant, and incorrect is obsolete. Comments g
 
 <br>
 <details> 
-  <summary><b>[C2] Застарілий коментар<b></summary>
+  <summary><b>[C02] Застарілий коментар<b></summary>
 <hr>
 
    Коментар, зміст якого втратив актуальність, вважається застарілим. Коментарі застарівають досить швидко. Не пишіть коментарі, які з часом застаріють. Якщо ви виявили застарілий коментар, оновіть його або відмовтесь від нього якомога швидше. Застарілі коментарі часто "відпливають" від коду, який вони колись описували. Так у вашому коді з'являються плавучі острови недостовірності та некорисності.
@@ -58,7 +58,7 @@ A comment that has gotten old, irrelevant, and incorrect is obsolete. Comments g
 
 ---
 
-## [C3]: Redundant Comment
+## [C03]: Redundant Comment
 
 A comment is redundant if it describes something that adequately describes itself. Comments should say things that the code cannot say for itself.
 
@@ -67,7 +67,7 @@ A comment is redundant if it describes something that adequately describes itsel
 
 <br>
 <details> 
-  <summary><b>[C3]: Избыточный комментарий<b></summary>
+  <summary><b>[C03]: Избыточный комментарий<b></summary>
 <hr>
 
 Избыточным считается комментарий, описывающий то, что и так очевидно. Комментарии должны говорить то, что не может сказать сам код.
@@ -76,7 +76,7 @@ A comment is redundant if it describes something that adequately describes itsel
 
 <br>
 <details> 
-  <summary><b>[C3]: Зайвий коментар<b></summary>
+  <summary><b>[C03]: Зайвий коментар<b></summary>
 <hr>
 
 Зайвим вважається коментар, що описує очевидну річ. Коментарі мають повідомляти про те, що код не може сказати сам за себе.
@@ -85,7 +85,7 @@ A comment is redundant if it describes something that adequately describes itsel
 
 ---
 
-## [C4]: Poorly Written Comment
+## [C04]: Poorly Written Comment
 
 A comment worth writing is worth writing well. If you are going to write a comment, take the time to make sure it is the best comment you can write. Choose your words carefully. Use correct grammar and punctuation. Don’t ramble. Don’t state the obvious. Be brief.
 
@@ -94,7 +94,7 @@ A comment worth writing is worth writing well. If you are going to write a comme
 
 <br>
 <details> 
-  <summary><b>[C4]: Плохо написанный комментарий<b></summary>
+  <summary><b>[C04]: Плохо написанный комментарий<b></summary>
 <hr>
 
 Если уж вы беретесь за написание комментария, напишите его хорошо. Не жалейте времени и позаботьтесь о том, чтобы это был лучший комментарий, который вы способны создать. Тщательно выбирайте слова. Следите за правильностью орфографии и пунктуации. Не пишите сумбурно. Не объясняйте очевидное. Будьте лаконичны.
@@ -103,7 +103,7 @@ A comment worth writing is worth writing well. If you are going to write a comme
 
 <br>
 <details> 
-  <summary><b>[C4]: Погано написаний коментар<b></summary>
+  <summary><b>[C04]: Погано написаний коментар<b></summary>
 <hr>
 
 Якщо ви беретеся за написання коментаря, напишіть його добре. Не шкодуйте часу та подбайте про те, щоб це був найкращий коментар, який ви здатні створити. Ретельно вибирайте слова. Слідкуйте за правильністю орфографії та пунктуації. Не пишіть сумбурно. Чи не пояснюйте очевидне. Будьте лаконічні.
@@ -112,7 +112,7 @@ A comment worth writing is worth writing well. If you are going to write a comme
 
 ---
 
-## [C5]: Commented-Out Code
+## [C05]: Commented-Out Code
 
 It makes me crazy to see stretches of code that are commented out. Who knows how old it is? Who knows whether or not it’s meaningful? Yet no one will delete it because everyone assumes someone else needs it or has plans for it.
 
@@ -125,7 +125,7 @@ When you see commented-out code, _delete it_! Don’t worry, the source code con
 
 <br>
 <details> 
-  <summary><b>[C5]: Закомментированный код<b></summary>
+  <summary><b>[C05]: Закомментированный код<b></summary>
 <hr>
 
 Фрагменты закомментированного кода выводят меня из себя. Кто знает, когда был написан этот код? Кто знает, есть от него какая-нибудь польза или нет? Однако никто не удаляет закомментированный код — все считают, что он понадобится кому-то другому. 
@@ -138,7 +138,7 @@ When you see commented-out code, _delete it_! Don’t worry, the source code con
 
 <br>
 <details> 
-  <summary><b>[C5]: Закоментований код<b></summary>
+  <summary><b>[C05]: Закоментований код<b></summary>
 <hr>
 
 Фрагменти закоментованого коду виводять мене із себе. Хто знає, коли було написано цей код? Хто знає, чи є від нього якась користь чи ні? Однак ніхто не видаляє закоментований код – усі вважають, що він знадобиться комусь іншому.
