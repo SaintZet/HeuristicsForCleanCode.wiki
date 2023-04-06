@@ -4,7 +4,7 @@
 
 ---
 
-## [N1]: Choose Descriptive Names
+## [N01]: Choose Descriptive Names
 
 Don’t be too quick to choose a name. Make sure the name is descriptive. Remember that meanings tend to drift as software evolves, so frequently reevaluate the appropriateness of the names you choose.
 
@@ -69,7 +69,7 @@ private boolean isStrike(int frame) {
 
 <br>
 <details> 
-  <summary><b>[N1]: Используйте содержательные имена<b></summary>
+  <summary><b>[N01]: Используйте содержательные имена<b></summary>
 <hr>
 
 Не торопитесь с выбором имен. Позаботьтесь о том, чтобы имена были содержательными. Помните, что смысл может изменяться в ходе развития программного продукта; почаще переосмысливайте уместность выбранных вами имен.
@@ -138,7 +138,7 @@ private boolean isStrike(int frame) {
 
 <br>
 <details>
-   <summary><b>[N1]: Використовуйте змістовні імена<b></summary>
+   <summary><b>[N01]: Використовуйте змістовні імена<b></summary>
 <hr>
 
 Не поспішайте із вибором імен. Подбайте про те, щоб імена були змістовними. Пам'ятайте, що сенс може змінюватися під час розвитку програмного продукту; частіше переосмислюйте доречність вибраних вами імен.
@@ -207,7 +207,7 @@ private boolean isStrike(int frame) {
 
 ---
 
-## [N2]: Choose Names at the Appropriate Level of Abstraction
+## [N02]: Choose Names at the Appropriate Level of Abstraction
 
 Don’t pick names that communicate implementation; choose names the reflect the level of abstraction of the class or function you are working in. This is hard to do. Again, people are just too good at mixing levels of abstractions. Each time you make a pass over your code, you will likely find some variable that is named at too low a level. You should take the opportunity to change those names when you find them. Making code readable requires a dedication to continuous improvement.
 
@@ -239,7 +239,7 @@ Now the names don’t make any commitments about phone numbers. They can still b
 
 <br>
 <details> 
-  <summary><b>[N2]: Выбирайте имена на подходящем уровне абстракции<b></summary>
+  <summary><b>[N02]: Выбирайте имена на подходящем уровне абстракции<b></summary>
 <hr>
 
 Не используйте имена, передающие информацию о реализации. Имена должны отражать уровень абстракции, на котором работает класс или функция. Сделать это непросто — и снова потому, что люди слишком хорошо справляются со смешением разных уровней абстракции. При каждом просмотре кода вам с большой вероятностью попадется переменная, имя которой выбрано на слишком низком уровне. Воспользуйтесь случаем и измените его. Чтобы ваш код хорошо читался, вы должны серьезно относиться к его непрерывному совершенствованию. 
@@ -275,7 +275,7 @@ public interface Modem {
 
 <br>
 <details>
-   <summary><b>[N2]: Вибирайте імена на відповідному рівні абстракції<b></summary>
+   <summary><b>[N02]: Вибирайте імена на відповідному рівні абстракції<b></summary>
 <hr>
 
 Не використовуйте імена, які передають інформацію про реалізацію. Імена повинні відображати рівень абстракції, на якому працює клас чи функція. Зробити це непросто — і знову тому, що люди надто добре впораються зі змішуванням різних рівнів абстракції. При кожному перегляді коду вам з великою ймовірністю трапиться змінна, ім'я якої вибрано надто низькому рівні. Скористайтеся нагодою та змініть його. Щоб ваш код добре читався, ви повинні серйозно ставитись до його безперервного вдосконалення.
@@ -311,7 +311,7 @@ public interface Modem {
 
 ---
 
-## [N3]: Use Standard Nomenclature Where Possible
+## [N03]: Use Standard Nomenclature Where Possible
 
 Names are easier to understand if they are based on existing convention or usage. For example, if you are using the DECORATOR pattern, you should use the word **Decorator** in the names of the decorating classes. For example, **AutoHangupModemDecorator** might be the name of a class that decorates a **Modem** with the ability to automatically hang up at the end of a session.
 
@@ -321,7 +321,7 @@ Teams will often invent their own standard system of names for a particular proj
 
 <br>
 <details> 
-  <summary><b>[N3]: По возможности используйте стандартную номенклатуру<b></summary>
+  <summary><b>[N03]: По возможности используйте стандартную номенклатуру<b></summary>
 <hr>
 
 Имена проще понять, если они основаны на существующих конвенциях или стандартных обозначениях. Например, при использовании паттерна ДЕКОРАТОР можно включить в имена декорирующих классов слово **Decorator**. Например, имя **AutoHangupModemDecorator** может быть присвоено классу, который дополняет класс **Modem** возможностью автоматического разрыва связи в конце сеанса.
@@ -333,7 +333,7 @@ Teams will often invent their own standard system of names for a particular proj
 
 <br>
 <details>
-   <summary><b>[N3]: По можливості використовуйте стандартну номенклатуру<b></summary>
+   <summary><b>[N03]: По можливості використовуйте стандартну номенклатуру<b></summary>
 <hr>
 
 Імена простіше зрозуміти, якщо вони ґрунтуються на існуючих конвенціях або стандартних позначеннях. Наприклад, при використанні патерна ДЕКОРАТОР можна включити в імена класів декоруючих слово **Decorator**. Наприклад, ім'я **AutoHangupModemDecorator** може бути надано класу, який доповнює клас **Modem** можливістю автоматичного розриву зв'язку в кінці сеансу.
@@ -345,7 +345,7 @@ Teams will often invent their own standard system of names for a particular proj
 
 ---
 
-## [N4]: Unambiguous Names
+## [N04]: Unambiguous Names
 Choose names that make the workings of a function or variable unambiguous.
 
 <details> 
@@ -369,7 +369,7 @@ A better name for that function is **renamePageAndOptionallyAllReferences**. Thi
 
 <br>
 <details> 
-  <summary><b>[N4]: Недвусмысленные имена<b></summary>
+  <summary><b>[N04]: Недвусмысленные имена<b></summary>
 <hr>
 
 Выбирайте имена, которые максимально недвусмысленно передают назначение функции или переменной.
@@ -398,7 +398,7 @@ private String doRename() throws Exception
 
 <br>
 <details>
-   <summary><b>[N4]: Недвозначні імена<b></summary>
+   <summary><b>[N04]: Недвозначні імена<b></summary>
 <hr>
 
 Вибирайте імена, які максимально недвозначно передають призначення функції або змінної.
@@ -426,7 +426,7 @@ private String doRename() throws Exception
 
 ---
 
-## [N5]: Use Long Names for Long Scopes
+## [N05]: Use Long Names for Long Scopes
 
 The length of a name should be related to the length of the scope. You can use very short variable names for tiny scopes, but for big scopes you should use longer names. 
 
@@ -448,7 +448,7 @@ This is perfectly clear and would be obfuscated if the variable i were replaced 
 
 <br>
 <details> 
-  <summary><b>[N5]: Используйте длинные имена для длинных областей видимости<b></summary>
+  <summary><b>[N05]: Используйте длинные имена для длинных областей видимости<b></summary>
 <hr>
 
 Длина имени должна соответствовать длине его области видимости. Переменным с крошечной областью видимости можно присваивать очень короткие имена, но у переменных с большей областью видимости имена должны быть длинными.
@@ -473,7 +473,7 @@ private void rollMany(int n, int pins)
 
 <br>
 <details>
-   <summary><b>[N5]: Використовуйте довгі імена для довгих областей видимості<b></summary>
+   <summary><b>[N05]: Використовуйте довгі імена для довгих областей видимості<b></summary>
 <hr>
 
 Довжина імені має відповідати довжині його області видимості. Змінним з крихітною областю видимості можна надавати дуже короткі імена, але у змінних з більшою областю видимості імена мають бути довгими.
@@ -498,12 +498,12 @@ private void rollMany(int n, int pins)
 
 ---
 
-## [N6]: Avoid Encodings
+## [N06]: Avoid Encodings
 Names should not be encoded with type or scope information. Prefixes such as **m_** or **f** are useless in today’s environments. Also project and/or subsystem encodings such as **vis_** (for visual imaging system) are distracting and redundant. Again, today’s environments provide all that information without having to mangle the names. Keep your names free of Hungarian pollution.
 
 <br>
 <details> 
-  <summary><b>[N6]: Избегайте кодирования<b></summary>
+  <summary><b>[N06]: Избегайте кодирования<b></summary>
 <hr>
 
 Информация о типе или области видимости не должна кодироваться в именах. Префиксы вида **m_** или **f** бессмысленны в современных средах. Кроме того, информация о проекте и/или подсистеме (например, префикс **vis_** для подсистемы визуализации) также отвлекает читателя и является избыточной. Cовременные среды разработки позволяют получить всю необходимую информацию без уродования имен. Поддерживайте чистоту в своих именах, не загрязняйте их венгерской записью.
@@ -512,7 +512,7 @@ Names should not be encoded with type or scope information. Prefixes such as **m
 
 <br>
 <details>
-   <summary><b>[N6]: Уникайте кодування<b></summary>
+   <summary><b>[N06]: Уникайте кодування<b></summary>
 <hr>
 
 Інформація про тип або область видимості не повинна кодуватись в іменах. Префікси виду m_** або **f** безглузді в сучасних середовищах. Крім того, інформація про проект та/або підсистему (наприклад, префікс **vis_** для підсистеми візуалізації) також відволікає читача та є надмірною. Сучасні середовища розробки дозволяють отримати всю необхідну інформацію без спотворень імен. Підтримуйте чистоту у своїх іменах, не забруднюйте їх угорським записом.
@@ -521,7 +521,7 @@ Names should not be encoded with type or scope information. Prefixes such as **m
 
 ---
 
-## [N7]: Names Should Describe Side-Effects
+## [N07]: Names Should Describe Side-Effects
 
 Names should describe everything that a function, variable, or class is or does. Don’t hide side effects with a name. Don’t use a simple verb to describe a function that does more than just that simple action. 
 
@@ -541,7 +541,7 @@ This function does a bit more than get an “oos”; it creates the “oos” if
 
 <br>
 <details> 
-  <summary><b>[N7]: Имена должны описывать побочные эффекты<b></summary>
+  <summary><b>[N07]: Имена должны описывать побочные эффекты<b></summary>
 <hr>
 
 Имена должны описывать все, что делает функция, переменная или класс. Не скрывайте побочные эффекты за именами. Не используйте простые глаголы для
@@ -565,7 +565,7 @@ public ObjectOutputStream getOos() throws IOException {
 
 <br>
 <details>
-   <summary><b>[N7]: Імена повинні описувати побічні ефекти<b></summary>
+   <summary><b>[N07]: Імена повинні описувати побічні ефекти<b></summary>
 <hr>
 
 Імена повинні описувати все, що робить функція, змінна чи клас. Не приховуйте побічні ефекти за іменами. Не використовуйте прості дієслова для
