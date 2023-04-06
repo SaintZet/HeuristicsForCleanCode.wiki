@@ -4,13 +4,13 @@
 
 ---
 
-## [F1]: Too Many Arguments
+## [F01]: Too Many Arguments
 
 Functions should have a small number of arguments. No argument is best, followed by one, two, and three. More than three is very questionable and should be avoided with prejudice.
 
 <br>
 <details> 
-  <summary><b>[F1]: Слишком много аргументов<b></summary>
+  <summary><b>[F01]: Слишком много аргументов<b></summary>
 <hr>
 
    Функции должны иметь небольшое количество аргументов. Лучше всего, когда аргументов вообще нет; далее следуют функции с одним, двумя и тремя аргументами. Функции с четырьмя и более аргументами весьма сомнительны; старайтесь не использовать их в своих программах.
@@ -18,7 +18,7 @@ Functions should have a small number of arguments. No argument is best, followed
 
 <br>
 <details> 
-  <summary><b>[F1]: Занадто багато аргументів<b></summary>
+  <summary><b>[F01]: Занадто багато аргументів<b></summary>
 <hr>
 
    Функції повинні мати невелику кількість аргументів. Найкраще, коли аргументів взагалі немає; далі йдуть функції з одним, двома та трьома аргументами. Функції з чотирма та більше аргументами дуже сумнівні; намагайтеся не використовувати їх у своїх програмах.
@@ -26,13 +26,13 @@ Functions should have a small number of arguments. No argument is best, followed
 
 ---
 
-## [F2]: Output Arguments
+## [F02]: Output Arguments
 
 Output arguments are counterintuitive. Readers expect arguments to be inputs, not outputs. If your function must change the state of something, have it change the state of the object it is called on.
 
 <br>
 <details> 
-  <summary><b>[F2]: Выходные аргументы<b></summary>
+  <summary><b>[F02]: Выходные аргументы<b></summary>
 <hr>
 
    Выходные аргументы противоестественны. Читатель кода ожидает, что аргументы используются для передачи входной, а не выходной информации. Если ваша функция должна изменять чье-либо состояние, пусть она изменяет состояние объекта, для которого она вызывалась.
@@ -40,40 +40,40 @@ Output arguments are counterintuitive. Readers expect arguments to be inputs, no
 
 <br>
 <details> 
-  <summary><b>[F2]: Вихідні аргументи<b></summary>
+  <summary><b>[F02]: Вихідні аргументи<b></summary>
 <hr>
     Вихідні аргументи є протиприродними. Читач коду очікує, що аргументи використовуються передачі вхідний, а чи не вихідний інформації. Якщо ваша функція повинна змінювати стан, нехай вона змінює стан об'єкта, для якого вона викликалася.
 </details>
 
 ---
 
-## [F3]: Flag Arguments
+## [F03]: Flag Arguments
 
 Boolean arguments loudly declare that the function does more than one thing. They are confusing and should be eliminated.
 
 <br>
 <details> 
-  <summary><b>[F3]: Флаги в аргументах<b></summary>
+  <summary><b>[F03]: Флаги в аргументах<b></summary>
 <hr>
    Логические аргументы явно указывают на то, что функция выполняет более одной операции. Они сильно запутывают код. Исключите их из своих программ.
 </details>
 
 <br>
 <details> 
-  <summary><b>[F3]: Прапори в аргументах<b></summary>
+  <summary><b>[F03]: Прапори в аргументах<b></summary>
 <hr>
    Логічні аргументи явно вказують на те, що функція виконує більше однієї операції. Вони сильно заплутують код. Виключіть їх зі своїх програм.
 </details>
 
 ---
 
-## [F4]: Dead Function
+## [F04]: Dead Function
 
 Methods that are never called should be discarded. Keeping dead code around is wasteful. Don’t be afraid to delete the function. Remember, your source code control system still remembers it.
 
 <br>
 <details> 
-  <summary><b> [F4]: Мертвые функции<b></summary>
+  <summary><b> [F04]: Мертвые функции<b></summary>
 <hr>
 
    Если метод ни разу не вызывается в программе, то его следует удалить. Хранить «мертвый код» расточительно. Не бойтесь удалять мертвые функции. Не забудьте, что система управления исходным кодом позволит восстановить их в случае необходимости.
@@ -81,7 +81,7 @@ Methods that are never called should be discarded. Keeping dead code around is w
 
 <br>
 <details> 
-  <summary><b> [F4]: Мертві функції<b></summary>
+  <summary><b> [F04]: Мертві функції<b></summary>
 <hr>
    Якщо метод жодного разу не викликається у програмі, його слід видалити. Зберігати «мертвий код» марнотратно. Не бійтеся видаляти мертві функції. Не забудьте, що система керування вихідним кодом дозволить відновити їх у разі потреби.
 </details>
