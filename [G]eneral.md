@@ -1720,7 +1720,7 @@ if (timer.hasExpired() && !timer.isRecurrent())
 
 ---
 
-## G29: Avoid Negative Conditionals
+## [G29]: Avoid Negative Conditionals
 
 Negatives are just a bit harder to understand than positives. So, when possible, conditionals should be expressed as positives. 
 
