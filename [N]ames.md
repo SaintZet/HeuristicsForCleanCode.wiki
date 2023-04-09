@@ -12,8 +12,7 @@ This is not just a “feel-good” recommendation. Names in software are 90 perc
 
 The power of carefully chosen names is that they overload the structure of the code with description. That overloading sets the readers’ expectations about what the other functions in the module do.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN01%5D%20Choose%20Descriptive%20Names.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN01%5D%20Choose%20Descriptive%20Names.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN01%5D%20Choose%20Descriptive%20Names.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN01%5D%20Choose%20Descriptive%20Names.java)
 
 <br>
 <details> 
@@ -25,6 +24,8 @@ The power of carefully chosen names is that they overload the structure of the c
 Не рассматривайте это как дополнительный «фактор комфортности». Имена в программных продуктах на 90% определяют удобочитаемость кода. Не жалейте времени на то, чтобы выбрать их осмысленно, и поддерживайте их актуальность. Имена слишком важны, чтобы относиться к ним легкомысленно.
 
 Сила хорошо выбранных имен заключается в том, что они дополняют структуру кода описаниями. На основании этих описаний у читателя формируются определенные предположения по поводу того, что делают другие функции модуля.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN01%5D%20Choose%20Descriptive%20Names.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN01%5D%20Choose%20Descriptive%20Names.java)
 
 </details>
 
@@ -39,6 +40,8 @@ The power of carefully chosen names is that they overload the structure of the c
 
 Сила добре вибраних імен у тому, що вони доповнюють структуру коду описами. На підставі цих описів у читача формуються певні припущення щодо того, що роблять інші функції модуля.
 
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN01%5D%20Choose%20Descriptive%20Names.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN01%5D%20Choose%20Descriptive%20Names.java)
+
 </details>
 
 ---
@@ -47,8 +50,7 @@ The power of carefully chosen names is that they overload the structure of the c
 
 Don’t pick names that communicate implementation; choose names the reflect the level of abstraction of the class or function you are working in. This is hard to do. Again, people are just too good at mixing levels of abstractions. Each time you make a pass over your code, you will likely find some variable that is named at too low a level. You should take the opportunity to change those names when you find them. Making code readable requires a dedication to continuous improvement.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN02%5D%20Choose%20Names%20at%20the%20Appropriate%20Level%20of%20Abstraction.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN02%5D%20Choose%20Names%20at%20the%20Appropriate%20Level%20of%20Abstraction.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN02%5D%20Choose%20Names%20at%20the%20Appropriate%20Level%20of%20Abstraction.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN02%5D%20Choose%20Names%20at%20the%20Appropriate%20Level%20of%20Abstraction.java)
 
 <br>
 <details> 
@@ -56,6 +58,8 @@ Don’t pick names that communicate implementation; choose names the reflect the
 <hr>
 
 Не используйте имена, передающие информацию о реализации. Имена должны отражать уровень абстракции, на котором работает класс или функция. Сделать это непросто — и снова потому, что люди слишком хорошо справляются со смешением разных уровней абстракции. При каждом просмотре кода вам с большой вероятностью попадется переменная, имя которой выбрано на слишком низком уровне. Воспользуйтесь случаем и измените его. Чтобы ваш код хорошо читался, вы должны серьезно относиться к его непрерывному совершенствованию. 
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN02%5D%20Choose%20Names%20at%20the%20Appropriate%20Level%20of%20Abstraction.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN02%5D%20Choose%20Names%20at%20the%20Appropriate%20Level%20of%20Abstraction.java)
 
 </details> 
 
@@ -66,6 +70,7 @@ Don’t pick names that communicate implementation; choose names the reflect the
 
 Не використовуйте імена, які передають інформацію про реалізацію. Імена повинні відображати рівень абстракції, на якому працює клас чи функція. Зробити це непросто — і знову тому, що люди надто добре впораються зі змішуванням різних рівнів абстракції. При кожному перегляді коду вам з великою ймовірністю трапиться змінна, ім'я якої вибрано надто низькому рівні. Скористайтеся нагодою та змініть його. Щоб ваш код добре читався, ви повинні серйозно ставитись до його безперервного вдосконалення.
 
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN02%5D%20Choose%20Names%20at%20the%20Appropriate%20Level%20of%20Abstraction.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN02%5D%20Choose%20Names%20at%20the%20Appropriate%20Level%20of%20Abstraction.java)
 
 </details>
 
@@ -108,8 +113,7 @@ Teams will often invent their own standard system of names for a particular proj
 ## [N04]: Unambiguous Names
 Choose names that make the workings of a function or variable unambiguous.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN04%5D%20Unambiguous%20Names.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN04%5D%20Unambiguous%20Names.java)
+Example [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN04%5D%20Unambiguous%20Names.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN04%5D%20Unambiguous%20Names.java)
 
 <br>
 <details> 
@@ -117,6 +121,8 @@ Choose names that make the workings of a function or variable unambiguous.
 <hr>
 
 Выбирайте имена, которые максимально недвусмысленно передают назначение функции или переменной.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN04%5D%20Unambiguous%20Names.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN04%5D%20Unambiguous%20Names.java)
 
 </details> 
 
@@ -126,6 +132,8 @@ Choose names that make the workings of a function or variable unambiguous.
 <hr>
 
 Вибирайте імена, які максимально недвозначно передають призначення функції або змінної.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN04%5D%20Unambiguous%20Names.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN04%5D%20Unambiguous%20Names.java)
 
 </details>
 
@@ -137,8 +145,7 @@ The length of a name should be related to the length of the scope. You can use v
 
 Variable names like i and j are just fine if their scope is five lines long. 
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN05%5D%20Use%20Long%20Names%20for%20Long%20Scopes.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN05%5D%20Use%20Long%20Names%20for%20Long%20Scopes.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN05%5D%20Use%20Long%20Names%20for%20Long%20Scopes.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN05%5D%20Use%20Long%20Names%20for%20Long%20Scopes.java)
 
 <br>
 <details> 
@@ -148,6 +155,8 @@ Variable names like i and j are just fine if their scope is five lines long.
 Длина имени должна соответствовать длине его области видимости. Переменным с крошечной областью видимости можно присваивать очень короткие имена, но у переменных с большей областью видимости имена должны быть длинными.
 
 Если область видимости переменной составляет всего пять строк, то переменной можно присвоить имя i или j.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN05%5D%20Use%20Long%20Names%20for%20Long%20Scopes.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN05%5D%20Use%20Long%20Names%20for%20Long%20Scopes.java)
 
 </details> 
 
@@ -159,6 +168,8 @@ Variable names like i and j are just fine if their scope is five lines long.
 Довжина імені має відповідати довжині його області видимості. Змінним з крихітною областю видимості можна надавати дуже короткі імена, але у змінних з більшою областю видимості імена мають бути довгими.
 
 Якщо область видимості змінної становить лише п'ять рядків, то змінній можна присвоїти ім'я i або j.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN05%5D%20Use%20Long%20Names%20for%20Long%20Scopes.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN05%5D%20Use%20Long%20Names%20for%20Long%20Scopes.java)
 
 </details>
 
@@ -191,8 +202,7 @@ Names should not be encoded with type or scope information. Prefixes such as **m
 
 Names should describe everything that a function, variable, or class is or does. Don’t hide side effects with a name. Don’t use a simple verb to describe a function that does more than just that simple action. 
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN07%5D%20Names%20Should%20Describe%20Side-Effects.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN07%5D%20Names%20Should%20Describe%20Side-Effects.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN07%5D%20Names%20Should%20Describe%20Side-Effects.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN07%5D%20Names%20Should%20Describe%20Side-Effects.java)
 
 <br>
 <details> 
@@ -201,6 +211,8 @@ Names should describe everything that a function, variable, or class is or does.
 
 Имена должны описывать все, что делает функция, переменная или класс. Не скрывайте побочные эффекты за именами. Не используйте простые глаголы для
 описания функции, которая делает что-то помимо этой простой операции. 
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN07%5D%20Names%20Should%20Describe%20Side-Effects.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN07%5D%20Names%20Should%20Describe%20Side-Effects.java)
 
 </details> 
 
@@ -211,6 +223,8 @@ Names should describe everything that a function, variable, or class is or does.
 
 Імена повинні описувати все, що робить функція, змінна чи клас. Не приховуйте побічні ефекти за іменами. Не використовуйте прості дієслова для
 опис функції, яка робить щось крім цієї простої операції.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BN%5Dames/%5BN07%5D%20Names%20Should%20Describe%20Side-Effects.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BN%5Dames/%5BN07%5D%20Names%20Should%20Describe%20Side-Effects.java)
 
 </details>
 
