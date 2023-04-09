@@ -34,8 +34,8 @@ Today’s modern programming environments make it possible to put many different
 
 Following "The Principle of Least Surprise", any function or class should implement the behaviors that another programmer could reasonably expect.  When an obvious behavior is not implemented, readers and users of the code can no longer depend on their intuition about function names. They lose their trust in the original author and must fall back on reading the details of the code.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG02%5D%20Obvious%20Behavior%20Is%20Unimplemented.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG02%5D%20Obvious%20Behavior%20Is%20Unimplemented.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG02%5D%20Obvious%20Behavior%20Is%20Unimplemented.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG02%5D%20Obvious%20Behavior%20Is%20Unimplemented.java)
 
 <br>
 <details> 
@@ -44,6 +44,8 @@ Following "The Principle of Least Surprise", any function or class should implem
 
 Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. Если очевидное поведение не реализовано, читатели и пользователи кода перестают полагаться на свою интуицию в отношении имен функций. Они теряют доверие к автору кода и им приходится разбираться во всех подробностях реализации.
 
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG02%5D%20Obvious%20Behavior%20Is%20Unimplemented.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG02%5D%20Obvious%20Behavior%20Is%20Unimplemented.java)
 
 </details>
 
@@ -53,6 +55,9 @@ Following "The Principle of Least Surprise", any function or class should implem
 <hr>
 
 Згідно з "принципом найменшого подиву", будь-яка функція або клас повинні реалізувати ту поведінку, на яку від них вправі чекати програміст. Якщо очевидна поведінка не реалізована, читачі та користувачі коду перестають покладатися на свою інтуїцію щодо імен функцій. Вони втрачають довіру до автора коду і їм доводиться розумітися на всіх подробицях реалізації.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG02%5D%20Obvious%20Behavior%20Is%20Unimplemented.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG02%5D%20Obvious%20Behavior%20Is%20Unimplemented.java)
 
 </details>
 
@@ -174,8 +179,8 @@ Constants, variables, or utility functions that pertain only to the detailed imp
 
 This rule also pertains to source files, components, and modules. Good software design requires that we separate concepts at different levels and place them in different containers. Sometimes these containers are base classes or derivatives and sometimes they are source files, modules, or components. Whatever the case may be, the separation needs to be complete. We don’t want lower and higher level concepts mixed together. 
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG06%5D%20Code%20at%20Wrong%20Level%20of%20Abstraction.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG06%5D%20Code%20at%20Wrong%20Level%20of%20Abstraction.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG06%5D%20Code%20at%20Wrong%20Level%20of%20Abstraction.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG06%5D%20Code%20at%20Wrong%20Level%20of%20Abstraction.java)
 
 The point is that you cannot lie or fake your way out of a misplaced abstraction. Isolating abstractions is one of the hardest things that software evelopers do, and there is no quick fix when you get it wrong.
 
@@ -190,6 +195,11 @@ The point is that you cannot lie or fake your way out of a misplaced abstraction
 
 Правило также относится к исходным файлам, компонентам и модулям. Качественное проектирование требует, чтобы концепции разделялись на разных уровнях и размещались в разных контейнерах. Иногда такими контейнерами являются базовые и производные классы; в других случаях это могут быть исходные файлы, модули или компоненты. Но какое бы решение ни было выбрано в конкретном случае, разделение должно быть полным. Высокоуровневые и низкоуровневые концепции не должны смешиваться.
 
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG06%5D%20Code%20at%20Wrong%20Level%20of%20Abstraction.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG06%5D%20Code%20at%20Wrong%20Level%20of%20Abstraction.java)
+
+Суть в том, что ложь и фикции не способны компенсировать неверного размещения абстракций. Разделение абстракций — одна из самых сложных задач, решаемых разработчиками. Если выбор сделан неверно, не надейтесь, что вам удастся найти простое обходное решение.
+
 </details>
 
 <br>
@@ -202,6 +212,11 @@ The point is that you cannot lie or fake your way out of a misplaced abstraction
 Константи, змінні та допоміжні функції, що стосуються лише конкретної реалізації, виключаються з базового класу. Базовий клас не повинен нічого знати про них.
 
 Правило також відноситься до вихідних файлів, компонентів та модулів. Якісне проектування вимагає, щоб концепції поділялися на різних рівнях та розміщувалися у різних контейнерах. Іноді такими контейнерами є базові та похідні класи; в інших випадках це можуть бути вихідні файли, модулі чи компоненти. Але яке б рішення не було обрано у конкретному випадку, поділ має бути повним. Високорівневі та низькорівневі концепції не повинні змішуватись.
+
+Суть у тому, що брехня та фікції не здатні компенсувати невірного розміщення абстракцій. Поділ абстракцій — одне з найскладніших завдань, які розв'язують розробники. Якщо вибір зроблено неправильно, не сподівайтеся, що вам вдасться знайти просте обхідне рішення.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG06%5D%20Code%20at%20Wrong%20Level%20of%20Abstraction.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG06%5D%20Code%20at%20Wrong%20Level%20of%20Abstraction.java)
 
 </details>
 
@@ -361,16 +376,11 @@ Private functions should be defined just below their first usage. Private functi
 
 ## [G11]: Inconsistency
 
-If you do something a certain way, do all similar things in the same way. This goes back to the principle of least surprise. Be careful with the conventions you choose, and once chosen, be careful to continue to follow them.
+If you do something a certain way, do all similar things in the same way. This goes back to the principle of least surprise. Be careful with the conventions you choose, and once chosen, be careful to continue to follow them. 
 
-Simple consistency like this, when reliably applied, can make code much easier to read and modify. 
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG11%5D%20Inconsistency.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG11%5D%20Inconsistency.java)
 
-<details> 
-  <summary><b>Example<b></summary>
-
-If within a particular function you use a variable named **response** to hold an **HttpServletResponse**, then use the same variable name consistently in the other functions that use **HttpServletResponse** objects. If you name a method **processVerificationRequest**, then use a similar name, such as 
-**processDeletionRequest**, for the methods that process other kinds of requests.
-</details>
+Simple consistency like this, when reliably applied, can make code much easier to read and modify.
 
 <br>
 <details> 
@@ -379,13 +389,10 @@ If within a particular function you use a variable named **response** to hold an
 
    Если некая операция выполняется определенным образом, то и все похожие операции должны выполняться так же. Это правило возвращает нас к «принципу наименьшего удивления». Ответственно подходите к выбору новых схем и обозначений, а если уж выбрали — продолжайте следовать им.
 
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG11%5D%20Inconsistency.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG11%5D%20Inconsistency.java)
+
 Последовательное соблюдение подобных схем и правил существенно упрощает чтение и модификацию кода.
 
-<details> 
-  <summary><b>Пример<b></summary>
-
-Если в функцию включена переменная **response** для хранения данных **HttpServletResponse**, будьте последовательны и используйте такое же имя переменной в других функциях, работающих с объектами **HttpServletResponse**. Если метод называется **processVerificationRequest**, присваивайте похожие имена (например, **processDeletionRequest**) методам, обрабатывающим другие запросы. 
-</details>
 </details>
 
 <br>
@@ -394,6 +401,8 @@ If within a particular function you use a variable named **response** to hold an
 <hr>
 
    Якщо якась операція виконується певним чином, то всі схожі операції повинні виконуватися так само. Це правило повертає нас до «принципу найменшого подиву». Відповідально підходьте до вибору нових схем та позначень, а якщо вже вибрали - продовжуйте слідувати їм.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG11%5D%20Inconsistency.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG11%5D%20Inconsistency.java)
 
 Послідовне дотримання подібних схем та правил суттєво спрощує читання та модифікацію коду.
 
@@ -466,8 +475,7 @@ Take the time to figure out where functions, constants, and variables ought to b
 
 The methods of a class should be interested in the variables and functions of the class they belong to, and not the variables and functions of other classes. When a method uses accessors and mutators of some other object to manipulate the data within that object, then it _envies_ the scope of the class of that other object. It wishes that it were inside that other class so that it could have direct access to the variables it is manipulating. 
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG14%5D%20Feature%20Envy.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG14%5D%20Feature%20Envy.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG14%5D%20Feature%20Envy.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG14%5D%20Feature%20Envy.java)
 
 <br>
 <details> 
@@ -476,8 +484,9 @@ The methods of a class should be interested in the variables and functions of th
 
 Для методов класса должны быть важны переменные и функции того класса, которому они принадлежат, а не переменные и функции других классов. Когда метод использует методы доступа другого объекта для манипуляций с его данными, то он _завидует_ области видимости класса этого объекта. Он словно мечтает находиться в другом классе, чтобы иметь прямой доступ к переменным, с которыми он работает.
 
-</details>
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG14%5D%20Feature%20Envy.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG14%5D%20Feature%20Envy.java)
 
+</details>
 
 <br>
 <details> 
@@ -485,6 +494,8 @@ The methods of a class should be interested in the variables and functions of th
 <hr>
 
 Для методів класу мають бути важливі змінні та функції того класу, якому вони належать, а не змінні та функції інших класів. Коли метод використовує методи доступу іншого об'єкта для маніпуляцій з його даними, то він заздрить області видимості класу цього об'єкта. Він ніби мріє бути в іншому класі, щоб мати прямий доступ до змінних, з якими він працює.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG14%5D%20Feature%20Envy.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG14%5D%20Feature%20Envy.java)
 
 </details>
 
@@ -494,8 +505,7 @@ The methods of a class should be interested in the variables and functions of th
 
 There is hardly anything more abominable than a dangling **false** argument at the end of a function call. What does it mean? What would it change if it were **true**? Not only is the purpose of a selector argument difficult to remember, each selector argument combines many functions into one. Selector arguments are just a lazy way to avoid splitting a large function into several smaller functions. 
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG15%5D%20Selector%20Arguments.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG15%5D%20Selector%20Arguments.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG15%5D%20Selector%20Arguments.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG15%5D%20Selector%20Arguments.java)
 
 <br>
 <details> 
@@ -503,6 +513,8 @@ There is hardly anything more abominable than a dangling **false** argument at t
 <hr>
 
    Ничто так не раздражает, как висящий в конце вызова функции аргумент **false**. Зачем он здесь? Что изменится, если этот аргумент будет равен **true**? Смысл селектора трудно запомнить, но дело не только в этом — селектор указывает на объединение нескольких функций в одну. Аргументы-селекторы помогают ленивому программисту избежать разбиения большой функции на несколько меньших. 
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG15%5D%20Selector%20Arguments.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG15%5D%20Selector%20Arguments.java)
 
 </details>
 
@@ -512,6 +524,8 @@ There is hardly anything more abominable than a dangling **false** argument at t
 <hr>
 
    Ніщо так не дратує, як аргумент **false**, що висить в кінці виклику функції. Для чого він тут? Що зміниться, якщо цей аргумент дорівнюватиме **true**? Сенс селектора важко запам'ятати, але справа не лише в цьому — селектор вказує на об'єднання кількох функцій в одну. Аргументи-селектори допомагають лінивому програмісту уникнути розбиття великої функції на кілька менших. 
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG15%5D%20Selector%20Arguments.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG15%5D%20Selector%20Arguments.java)
 
 </details>
 
@@ -523,8 +537,7 @@ We want code to be as expressive as possible. Run-on expressions, Hungarian nota
 <br>
 It is worth taking the time to make the intent of our code visible to our readers.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG16%5D%20Obscured%20Intent.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG16%5D%20Obscured%20Intent.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG16%5D%20Obscured%20Intent.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG16%5D%20Obscured%20Intent.java)
 
 <br>
 <details> 
@@ -533,6 +546,9 @@ It is worth taking the time to make the intent of our code visible to our reader
 
    Код должен быть как можно более выразительным. Слишком длинные выражения, венгерская запись, «волшебные числа» — все это скрывает намерения автора. 
 Не жалейте времени на то, чтобы сделать намерения своего кода максимально прозрачными для читателей.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG16%5D%20Obscured%20Intent.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG16%5D%20Obscured%20Intent.java)
+
 </details>
 
 <br>
@@ -542,6 +558,9 @@ It is worth taking the time to make the intent of our code visible to our reader
 
    Код має бути якомога виразнішим. Занадто довгі висловлювання, угорський запис, «чарівні числа» — це приховує наміри автора. 
 Не шкодуйте часу, щоб зробити наміри свого коду максимально прозорими для читачів.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG16%5D%20Obscured%20Intent.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG16%5D%20Obscured%20Intent.java)
+
 </details>
 
 ---
@@ -634,8 +653,7 @@ Clearly, there are sometimes performance reasons why the total should be calcula
 
 Sometimes, however, we write static functions that should not be static. 
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG18%5D%20Inappropriate%20Static.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG18%5D%20Inappropriate%20Static.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG18%5D%20Inappropriate%20Static.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG18%5D%20Inappropriate%20Static.java)
 
 In general you should prefer nonstatic methods to static methods. When in doubt, make the function nonstatic. If you really want a function to be static, make sure that there is no chance that you’ll want it to behave polymorphically.
 
@@ -645,6 +663,10 @@ In general you should prefer nonstatic methods to static methods. When in doubt,
 <hr>
 
    **Math.max(double a, double b)** — хороший статический метод. Он работает не с одним экземпляром; в самом деле, запись вида **new Math().max(a,b)** или **даже a.max(b)** выглядела бы довольно глупо. Все данные, используемые **max**, берутся из двух аргументов, а не из некоего объекта-«владельца». А главное, что метод **Math.max** почти наверняка не потребуется делать полиморфным.
+
+Но иногда мы пишем статические функции, которые статическими быть не должны.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG18%5D%20Inappropriate%20Static.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG18%5D%20Inappropriate%20Static.java)
 
 В общем случае отдавайте предпочтение нестатическим методам перед статическими. Если сомневаетесь, сделайте функцию нестатической. Если вы твердо уверены, что функция должна быть статической, удостоверьтесь в том, что от нее не потребуется полиморфное поведение.
 
@@ -657,6 +679,10 @@ In general you should prefer nonstatic methods to static methods. When in doubt,
 
    **Math.max(double a, double b)** — добрий статичний метод. Він працює не з одним екземпляром; насправді, запис виду **new Math().max(a,b)** або **навіть a.max(b)** виглядав би досить безглуздо. Усі дані, що використовуються **max**, беруться з двох аргументів, а не з якогось об'єкта-власника. А головне, що метод **Math.max** майже напевно не потрібно робити поліморфним.
 
+Але іноді ми пишемо статичні функції, які статичними не повинні бути.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG18%5D%20Inappropriate%20Static.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG18%5D%20Inappropriate%20Static.java)
+
 Загалом віддавайте перевагу нестатичним методам перед статичними. Якщо ви сумніваєтеся, зробіть функцію нестатичною. Якщо ви впевнені, що функція повинна бути статичною, переконайтеся, що від неї не вимагатиметься поліморфна поведінка.
 
 </details>
@@ -667,8 +693,7 @@ In general you should prefer nonstatic methods to static methods. When in doubt,
 
 One of the more powerful ways to make a program readable is to break the calculations up into intermediate values that are held in variables with meaningful names. 
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG19%5D%20Use%20Explanatory%20Variables.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG19%5D%20Use%20Explanatory%20Variables.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG19%5D%20Use%20Explanatory%20Variables.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG19%5D%20Use%20Explanatory%20Variables.java)
 
 The simple use of explanatory variables makes it clear that the first matched group is the key, and the second matched group is the _value_.
 
@@ -680,6 +705,8 @@ It is hard to overdo this. More explanatory variables are generally better than 
 <hr>
 
 Один из самых эффективных способов улучшения удобочитаемости программы заключается в том, чтобы разбить обработку данных на промежуточные значения, хранящиеся в переменных с содержательными именами.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG19%5D%20Use%20Explanatory%20Variables.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG19%5D%20Use%20Explanatory%20Variables.java)
 
 Простое использование пояснительных переменных четко объясняет, что первое совпадение содержит ключ **key**, а второе — значение **value**.
 Перестараться в применении пояснительных переменных трудно. Как правило, чем больше пояснительных переменных, тем лучше. Поразительно, насколько очевидным иногда становится самый невразумительный модуль от простого разбиения обработки данных на промежуточные значения с удачно выбранными именами.
@@ -693,6 +720,8 @@ It is hard to overdo this. More explanatory variables are generally better than 
 
 Один з найефективніших способів поліпшення зручності читання програми полягає в тому, щоб розбити обробку даних на проміжні значення, що зберігаються в змінних з змістовними іменами.
 
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG19%5D%20Use%20Explanatory%20Variables.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG19%5D%20Use%20Explanatory%20Variables.java)
+
 Просте використання пояснювальних змінних чітко пояснює, що перший збіг містить ключ **key**, а друге значення **value**.
 Перестаратися у застосуванні пояснювальних змінних важко. Як правило, чим більше пояснювальних змінних, тим краще. На диво, наскільки очевидним іноді стає найнезрозуміліший модуль від простого розбиття обробки даних на проміжні значення з вдало обраними іменами.
 
@@ -704,8 +733,7 @@ It is hard to overdo this. More explanatory variables are generally better than 
 
 If you have to look at the implementation (or documentation) of the function to know what it does, then you should work to find a better name or rearrange the functionality so that it can be placed in functions with better names.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG20%5D%20Function%20Names%20Should%20Say%20What%20They%20Do.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG20%5D%20Function%20Names%20Should%20Say%20What%20They%20Do.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG20%5D%20Function%20Names%20Should%20Say%20What%20They%20Do.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG20%5D%20Function%20Names%20Should%20Say%20What%20They%20Do.java)
 
 <br>
 <details> 
@@ -713,6 +741,8 @@ If you have to look at the implementation (or documentation) of the function to 
 <hr>
 
 Если вам приходится обращаться к реализации (или документации), чтобы понять, что делает та или иная функция, постарайтесь найти более удачное имя или разбейте функциональность на меньшие функции с более понятными именами.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG20%5D%20Function%20Names%20Should%20Say%20What%20They%20Do.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG20%5D%20Function%20Names%20Should%20Say%20What%20They%20Do.java)
 
 </details>
 
@@ -722,6 +752,8 @@ If you have to look at the implementation (or documentation) of the function to 
 <hr>
 
 Якщо вам доводиться звертатися до реалізації (або документації), щоб зрозуміти, що робить та чи інша функція, постарайтеся знайти вдале ім'я або розбийте функціональність на менші функції з більш зрозумілими іменами.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG20%5D%20Function%20Names%20Should%20Say%20What%20They%20Do.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG20%5D%20Function%20Names%20Should%20Say%20What%20They%20Do.java)
 
 </details>
 
@@ -776,8 +808,7 @@ Before you consider yourself to be done with a function, make sure you understan
 ## [G22]: Make Logical Dependencies Physical
 If one module depends upon another, that dependency should be physical, not just logical. The dependent module should not make assumptions (in other words, logical dependencies) about the module it depends upon. Rather it should explicitly ask that module for all the information it depends upon.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG22%5D%20Make%20Logical%20Dependencies%20Physical.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG22%5D%20Make%20Logical%20Dependencies%20Physical.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG22%5D%20Make%20Logical%20Dependencies%20Physical.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG22%5D%20Make%20Logical%20Dependencies%20Physical.java)
 
 <br>
 <details> 
@@ -785,6 +816,9 @@ If one module depends upon another, that dependency should be physical, not just
 <hr>
 
    Если один модуль зависит от другого, зависимость должна быть не только логической, но и физической. Зависимый модуль не должен делать никаких предположений (иначе говоря, создавать логические зависимости) относительно того модуля, от которого он зависит. Вместо этого он должен явно запросить у этого модуля всю необходимую информацию.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG22%5D%20Make%20Logical%20Dependencies%20Physical.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG22%5D%20Make%20Logical%20Dependencies%20Physical.java)
 
 </details>
 
@@ -794,6 +828,9 @@ If one module depends upon another, that dependency should be physical, not just
 <hr>
 
    Якщо один модуль залежить від іншого, залежність має бути не лише логічною, а й фізичною. Залежний модуль не повинен робити жодних припущень (інакше кажучи, створювати логічні залежності) щодо модуля, від якого він залежить. Натомість він повинен явно запросити у цього модуля всю необхідну інформацію.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG22%5D%20Make%20Logical%20Dependencies%20Physical.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG22%5D%20Make%20Logical%20Dependencies%20Physical.java)
 
 </details>
 
@@ -873,13 +910,11 @@ The number 86,400 should be hidden behind the constant **SECONDS_PER_DAY**. If y
 
 Some constants are so easy to recognize that they don’t always need a named constant to hide behind so long as they are used in conjunction with very self-explanatory code.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%201.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%201.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%201.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%201.java)
 
 The term “Magic Number” does not apply only to numbers. It applies to any token that has a value that is not self-describing.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%202.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%202.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%202.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%202.java)
 
 <br>
 <details> 
@@ -896,7 +931,12 @@ The term “Magic Number” does not apply only to numbers. It applies to any to
 
 Некоторые числа так легко узнаются, что их не обязательно скрывать за именованными константами — при условии, что они используются в сочетании с предельно ясным кодом.
 
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%201.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%201.java)
+
 Термин «волшебное число» относится не только к числам. Он распространяется на все лексемы, значения которых не являются самодокументирующимися.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%202.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%202.java)
+
 </details>
 
 <br>
@@ -914,7 +954,11 @@ The term “Magic Number” does not apply only to numbers. It applies to any to
 
 Деякі числа так легко впізнаються, що їх не обов'язково приховувати за іменованими константами - за умови, що вони використовуються в поєднанні з ясним кодом.
 
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%201.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%201.java)
+
 Термін "чарівне число" відноситься не тільки до чисел. Він поширюється на всі лексеми, значення яких не є самодокументуючими.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%202.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%202.java)
 
 </details>
 
@@ -976,8 +1020,7 @@ Enforce design decisions with structure over convention. Naming conventions are 
 
 Boolean logic is hard enough to understand without having to see it in the context of an **if** or **while** statement. Extract functions that explain the intent of the conditional.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG28%5D%20Encapsulate%20Conditionals.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG28%5D%20Encapsulate%20Conditionals.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG28%5D%20Encapsulate%20Conditionals.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG28%5D%20Encapsulate%20Conditionals.java)
 
 <br>
 <details> 
@@ -985,6 +1028,8 @@ Boolean logic is hard enough to understand without having to see it in the conte
 <hr>
 
 В булевой логике достаточно трудно разобраться и вне контекста команд **if** или **while**. Выделите в программе функции, объясняющие намерения условной конструкции. 
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG28%5D%20Encapsulate%20Conditionals.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG28%5D%20Encapsulate%20Conditionals.java)
 
 </details>
 
@@ -995,6 +1040,8 @@ Boolean logic is hard enough to understand without having to see it in the conte
 
 У булевій логіці досить важко розібратися і поза контекстом команд **if** чи **while**. Виділіть у програмі функції, які пояснюють наміри умовної конструкції.
 
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG28%5D%20Encapsulate%20Conditionals.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG28%5D%20Encapsulate%20Conditionals.java)
+
 </details>
 
 ---
@@ -1003,8 +1050,7 @@ Boolean logic is hard enough to understand without having to see it in the conte
 
 Negatives are just a bit harder to understand than positives. So, when possible, conditionals should be expressed as positives. 
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG29%5D%20Avoid%20Negative%20Conditionals.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG29%5D%20Avoid%20Negative%20Conditionals.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG29%5D%20Avoid%20Negative%20Conditionals.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG29%5D%20Avoid%20Negative%20Conditionals.java)
 
 <br>
 <details> 
@@ -1012,6 +1058,8 @@ Negatives are just a bit harder to understand than positives. So, when possible,
 <hr>
 
    Отрицательные условия немного сложнее для понимания, чем положительные. Таким образом, по возможности старайтесь формулировать положительные условия.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG29%5D%20Avoid%20Negative%20Conditionals.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG29%5D%20Avoid%20Negative%20Conditionals.java)
 
 </details>
 
@@ -1022,6 +1070,8 @@ Negatives are just a bit harder to understand than positives. So, when possible,
 
    Негативні умови трохи складніші для розуміння, ніж позитивні. Таким чином, наскільки можна намагайтеся формулювати позитивні умови.
 
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG29%5D%20Avoid%20Negative%20Conditionals.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG29%5D%20Avoid%20Negative%20Conditionals.java)
+
 </details>
 
 ---
@@ -1030,8 +1080,7 @@ Negatives are just a bit harder to understand than positives. So, when possible,
 
 It is often tempting to create functions that have multiple sections that perform a series of operations. Functions of this kind do more than one _thing_, and should be converted into many smaller functions, each of which does one _thing_.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG30%5D%20Functions%20Should%20Do%20One%20Thing.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG30%5D%20Functions%20Should%20Do%20One%20Thing.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG30%5D%20Functions%20Should%20Do%20One%20Thing.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG30%5D%20Functions%20Should%20Do%20One%20Thing.java)
 
 <br>
 <details> 
@@ -1039,6 +1088,8 @@ It is often tempting to create functions that have multiple sections that perfor
 <hr>
 
    Часто возникает искушение разделить свою функцию на несколько секций для выполнения _разных операций_. Такие функции выполняют несколько операций; их следует преобразовать в группу меньших функций, каждая из которых выполняет только одну _операцию_.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG30%5D%20Functions%20Should%20Do%20One%20Thing.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG30%5D%20Functions%20Should%20Do%20One%20Thing.java)
 
 </details>
 
@@ -1049,6 +1100,8 @@ It is often tempting to create functions that have multiple sections that perfor
 
    Часто виникає спокуса розділити свою функцію на кілька секцій для виконання різних операцій. Такі функції виконують кілька операцій; їх слід перетворити на групу менших функцій, кожна з яких виконує лише одну _операцию_.
 
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG30%5D%20Functions%20Should%20Do%20One%20Thing.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG30%5D%20Functions%20Should%20Do%20One%20Thing.java)
+
 </details>
 
 ---
@@ -1057,8 +1110,7 @@ It is often tempting to create functions that have multiple sections that perfor
 
 Temporal couplings are often necessary, but you should not hide the coupling. Structure the arguments of your functions such that the order in which they should be called is obvious.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG31%5D%20Hidden%20Temporal%20Couplings.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG31%5D%20Hidden%20Temporal%20Couplings.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG31%5D%20Hidden%20Temporal%20Couplings.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG31%5D%20Hidden%20Temporal%20Couplings.java)
 
 <br>
 <details> 
@@ -1066,6 +1118,8 @@ Temporal couplings are often necessary, but you should not hide the coupling. St
 <hr>
 
    Временные привязки часто необходимы, но они не должны скрываться. Структура аргументов функций должна быть такой, чтобы последовательность вызова была абсолютно очевидной. 
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG31%5D%20Hidden%20Temporal%20Couplings.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG31%5D%20Hidden%20Temporal%20Couplings.java)
 
 </details>
 
@@ -1076,6 +1130,8 @@ Temporal couplings are often necessary, but you should not hide the coupling. St
 
    Тимчасові прив'язки часто потрібні, але вони не повинні ховатися. Структура аргументів функцій має бути такою, щоб послідовність виклику була абсолютно очевидною.
 
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG31%5D%20Hidden%20Temporal%20Couplings.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG31%5D%20Hidden%20Temporal%20Couplings.java)
+
 </details>
 
 ---
@@ -1084,8 +1140,7 @@ Temporal couplings are often necessary, but you should not hide the coupling. St
 
 Have a reason for the way you structure your code, and make sure that reason is communicated by the structure of the code. If a structure appears arbitrary, others will feel empowered to change it. If a structure appears consistently throughout the system, others will use it and preserve the convention.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG32%5D%20Don%60t%20Be%20Arbitrary.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG32%5D%20Don%60t%20Be%20Arbitrary.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG32%5D%20Don%60t%20Be%20Arbitrary.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG32%5D%20Don%60t%20Be%20Arbitrary.java)
 
 <br>
 <details> 
@@ -1094,8 +1149,9 @@ Have a reason for the way you structure your code, and make sure that reason is 
 
    Структура кода должна выбираться не произвольно, а по строго определенным причинам. Позаботьтесь о том, чтобы эти причины были выражены в структуре кода. Если при чтении кода создается впечатление, что его структура выбрана произвольно, другим пользователям может показаться, что ее можно изменить. Если во всей системе последовательно используется единая структура кода, другие пользователи примут ее и сохранят действующие правила.
 
-</details>
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG32%5D%20Don%60t%20Be%20Arbitrary.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG32%5D%20Don%60t%20Be%20Arbitrary.java)
 
+</details>
 
 <br>
 <details> 
@@ -1103,6 +1159,8 @@ Have a reason for the way you structure your code, and make sure that reason is 
 <hr>
 
    Структура коду повинна вибиратися не довільно, а з певних причин. Подбайте про те, щоб ці причини були виражені у структурі коду. Якщо при читанні коду створюється враження, що його структура обрана довільно, іншим користувачам може здатися, що її можна змінити. Якщо у всій системі послідовно використовується єдина структура коду, інші користувачі ухвалять її та збережуть чинні правила.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG32%5D%20Don%60t%20Be%20Arbitrary.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG32%5D%20Don%60t%20Be%20Arbitrary.java)
 
 </details>
 
@@ -1112,8 +1170,7 @@ Have a reason for the way you structure your code, and make sure that reason is 
 
 Boundary conditions are hard to keep track of. Put the processing for them in one place. Don’t let them leak all over the code. We don’t want swarms of **+1**s and **-1**s scattered hither and yon. 
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG33%5D%20Encapsulate%20Boundary%20Conditions.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG33%5D%20Encapsulate%20Boundary%20Conditions.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG33%5D%20Encapsulate%20Boundary%20Conditions.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG33%5D%20Encapsulate%20Boundary%20Conditions.java)
 
 <br>
 <details> 
@@ -1121,6 +1178,8 @@ Boundary conditions are hard to keep track of. Put the processing for them in on
 <hr>
 
    Отслеживать граничные условия нелегко. Разместите их обработку в одном месте. Не позволяйте им «растекаться» по всему коду. Не допускайте, чтобы в вашей программе кишели многочисленные **+1** и **–1**.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG33%5D%20Encapsulate%20Boundary%20Conditions.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG33%5D%20Encapsulate%20Boundary%20Conditions.java)
 
 </details>
 
@@ -1131,6 +1190,8 @@ Boundary conditions are hard to keep track of. Put the processing for them in on
 
    Відстежувати граничні умови нелегко. Розмістіть їхню обробку в одному місці. Не дозволяйте їм розтікатися по всьому коду. Не допускайте, щоб у вашій програмі кишели численні **+1** та **–1**.
 
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG33%5D%20Encapsulate%20Boundary%20Conditions.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG33%5D%20Encapsulate%20Boundary%20Conditions.java)
+
 </details>
 
 ---
@@ -1139,8 +1200,7 @@ Boundary conditions are hard to keep track of. Put the processing for them in on
 
 The statements within a function should all be written at the same level of abstraction, which should be one level below the operation described by the name of the function.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG34%5D%20Functions%20Should%20Descend%20Only%20One%20Level%20of%20Abstraction.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG34%5D%20Functions%20Should%20Descend%20Only%20One%20Level%20of%20Abstraction.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG34%5D%20Functions%20Should%20Descend%20Only%20One%20Level%20of%20Abstraction.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG34%5D%20Functions%20Should%20Descend%20Only%20One%20Level%20of%20Abstraction.java)
 
 <br>
 <details> 
@@ -1148,6 +1208,8 @@ The statements within a function should all be written at the same level of abst
 <hr>
 
 Все команды функции должны быть сформулированы на одном уровне абстракции, который расположен одним уровнем ниже операции, описываемой именем функции.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG34%5D%20Functions%20Should%20Descend%20Only%20One%20Level%20of%20Abstraction.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG34%5D%20Functions%20Should%20Descend%20Only%20One%20Level%20of%20Abstraction.java)
 
 </details>
 
@@ -1158,6 +1220,8 @@ The statements within a function should all be written at the same level of abst
 
 Усі команди функції повинні бути сформульовані на одному рівні абстракції, який розташований одним рівнем нижче операції, що описується ім'ям функції.
 
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG34%5D%20Functions%20Should%20Descend%20Only%20One%20Level%20of%20Abstraction.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG34%5D%20Functions%20Should%20Descend%20Only%20One%20Level%20of%20Abstraction.java)
+
 </details>
 
 ---
@@ -1166,8 +1230,7 @@ The statements within a function should all be written at the same level of abst
 
 If you have a constant such as a default or configuration value that is known and expected at a high level of abstraction, do not bury it in a low-level function. Expose it as an argument to that low-level function called from the high-level function.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG35%5D%20Keep%20Configurable%20Data%20at%20High%20Levels.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG35%5D%20Keep%20Configurable%20Data%20at%20High%20Levels.java)
+Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG35%5D%20Keep%20Configurable%20Data%20at%20High%20Levels.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG35%5D%20Keep%20Configurable%20Data%20at%20High%20Levels.java)
 
 <br>
 <details> 
@@ -1175,6 +1238,8 @@ If you have a constant such as a default or configuration value that is known an
 <hr>
 
 Если в программе имеется константа, определяющая значение по умолчанию или параметр конфигурации, и эта константа известна на высоких уровнях абстракции, — не прячьте ее в низкоуровневой функции. Передайте ее в аргументе низкоуровневой функции, вызываемой из функции высокого уровня.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG35%5D%20Keep%20Configurable%20Data%20at%20High%20Levels.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG35%5D%20Keep%20Configurable%20Data%20at%20High%20Levels.java)
 
 </details>
 
@@ -1184,6 +1249,8 @@ If you have a constant such as a default or configuration value that is known an
 <hr>
 
 Якщо у програмі є константа, яка визначає значення за промовчанням або параметр конфігурації, і ця константа відома на високих рівнях абстракції, не ховайте її в низькорівневій функції. Передайте її в аргументі низькорівневої функції, що викликається з високого рівня.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG35%5D%20Keep%20Configurable%20Data%20at%20High%20Levels.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG35%5D%20Keep%20Configurable%20Data%20at%20High%20Levels.java)
 
 </details>
 
