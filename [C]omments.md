@@ -8,8 +8,8 @@
 
 It is inappropriate for a comment to hold information better held in a different kind of system such as your source code control system, your issue tracking system, or any other record-keeping system. Change histories, for example, just clutter up source files with volumes of historical and uninteresting text. In general, meta-data such as authors, lastmodified-date, SPR number, and so on should not appear in comments. Comments should be reserved for technical notes about the code and design.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BC%5Domments/%5BC1%5D%20Inappropriate%20Information.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BC%5Domments/%5BC1%5D%20Inappropriate%20Information.java)
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BC%5Domments/%5BC01%5D%20Inappropriate%20Information.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BC%5Domments/%5BC01%5D%20Inappropriate%20Information.java)
 
 <br>
 <details> 
@@ -35,8 +35,8 @@ It is inappropriate for a comment to hold information better held in a different
 
 A comment that has gotten old, irrelevant, and incorrect is obsolete. Comments get old quickly. It is best not to write a comment that will become obsolete. If you find an obsolete comment, it is best to update it or get rid of it as quickly as possible. Obsolete comments tend to migrate away from the code they once described. They become floating islands of irrelevance and misdirection in the code.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BC%5Domments/%5BC2%5D%20Obsolete%20Comment.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BC%5Domments/%5BC2%5D%20Obsolete%20Comment.java)
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BC%5Domments/%5BC02%5D%20Obsolete%20Comment.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BC%5Domments/%5BC02%5D%20Obsolete%20Comment.java)
 
 <br>
 <details> 
@@ -62,8 +62,8 @@ A comment that has gotten old, irrelevant, and incorrect is obsolete. Comments g
 
 A comment is redundant if it describes something that adequately describes itself. Comments should say things that the code cannot say for itself.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BC%5Domments/%5BC3%5D%20Redundant%20Comment.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BC%5Domments/%5BC3%5D%20Redundant%20Comment.java)
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BC%5Domments/%5BC03%5D%20Redundant%20Comment.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BC%5Domments/%5BC03%5D%20Redundant%20Comment.java)
 
 <br>
 <details> 
@@ -89,8 +89,8 @@ A comment is redundant if it describes something that adequately describes itsel
 
 A comment worth writing is worth writing well. If you are going to write a comment, take the time to make sure it is the best comment you can write. Choose your words carefully. Use correct grammar and punctuation. Don’t ramble. Don’t state the obvious. Be brief.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BC%5Domments/%5BC4%5D%20Poorly%20Written%20Comment.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BC%5Domments/%5BC4%5D%20Poorly%20Written%20Comment.java)
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BC%5Domments/%5BC04%5D%20Poorly%20Written%20Comment.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BC%5Domments/%5BC04%5D%20Poorly%20Written%20Comment.java)
 
 <br>
 <details> 
@@ -120,8 +120,8 @@ That code sits there and rots, getting less and less relevant with every passing
 
 When you see commented-out code, _delete it_! Don’t worry, the source code control system still remembers it. If anyone really needs it, he or she can go back and check out a previous version. Don’t suffer commented-out code to survive.
 
-* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BC%5Domments/%5BC5%5D%20Commented-Out%20Code.cs)
-* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BC%5Domments/%5BC5%5D%20Commented-Out%20Code.java)
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BC%5Domments/%5BC05%5D%20Commented-Out%20Code.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BC%5Domments/%5BC05%5D%20Commented-Out%20Code.java)
 
 <br>
 <details> 
