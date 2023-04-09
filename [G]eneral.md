@@ -34,15 +34,8 @@ Today’s modern programming environments make it possible to put many different
 
 Following "The Principle of Least Surprise", any function or class should implement the behaviors that another programmer could reasonably expect.  When an obvious behavior is not implemented, readers and users of the code can no longer depend on their intuition about function names. They lose their trust in the original author and must fall back on reading the details of the code.
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-A function that translates the name of a day to an **enum** that represents the day. 
-```java
-Day day = DayDate.StringToDay(String dayName);
-```
-We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We would also expect the common abbreviations to be translated, and we would expect the function to ignore case.
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG02%5D%20Obvious%20Behavior%20Is%20Unimplemented.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG02%5D%20Obvious%20Behavior%20Is%20Unimplemented.java)
 
 <br>
 <details> 
@@ -51,16 +44,7 @@ We would expect the string **"Monday"** to be translated to **Day.MONDAY**. We w
 
 Согласно "принципу наименьшего удивления", любая функция или класс должны реализовать то поведение, которого от них вправе ожидать программист. Если очевидное поведение не реализовано, читатели и пользователи кода перестают полагаться на свою интуицию в отношении имен функций. Они теряют доверие к автору кода и им приходится разбираться во всех подробностях реализации.
 
-<details> 
-  <summary><b>Пример .java<b></summary>
 
-Имеется функция, которая преобразует название дня недели в элемент **перечисления**, представляющий этот день.
-
-```java
-Day day = DayDate.StringToDay(String dayName);
-```
-Логично ожидать, что строка **"Monday"** будет преобразована в **Day.MONDAY**. Также можно ожидать, что будут поддерживаться стандартные сокращения дней недели, а регистр символов будет игнорироваться.
-</details>
 </details>
 
 <br>
@@ -70,16 +54,6 @@ Day day = DayDate.StringToDay(String dayName);
 
 Згідно з "принципом найменшого подиву", будь-яка функція або клас повинні реалізувати ту поведінку, на яку від них вправі чекати програміст. Якщо очевидна поведінка не реалізована, читачі та користувачі коду перестають покладатися на свою інтуїцію щодо імен функцій. Вони втрачають довіру до автора коду і їм доводиться розумітися на всіх подробицях реалізації.
 
-<details> 
-  <summary><b>Приклад .java<b></summary>
-
-Є функція, яка перетворює назву дня тижня елемент **перерахування**, що представляє цей день.
-
-```java
-Day day = DayDate.StringToDay(String dayName);
-```
-Логічно очікувати, що рядок **"Monday"** буде перетворено на **Day.MONDAY**. Також очікується, що будуть підтримуватися стандартні скорочення днів тижня, а регістр символів ігноруватиметься.
-</details>
 </details>
 
 ---
@@ -200,27 +174,8 @@ Constants, variables, or utility functions that pertain only to the detailed imp
 
 This rule also pertains to source files, components, and modules. Good software design requires that we separate concepts at different levels and place them in different containers. Sometimes these containers are base classes or derivatives and sometimes they are source files, modules, or components. Whatever the case may be, the separation needs to be complete. We don’t want lower and higher level concepts mixed together. 
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-public interface Stack {
-    Object pop() throws EmptyException;
-    void push(Object o) throws FullException;
-    double percentFull();
-    class EmptyException extends Exception {}
-    class FullException extends Exception {}
-}
-```
-
-The **percentFull** function is at the wrong level of abstraction. Although there are many implementations of **Stack** where the concept of _fullness_ is reasonable, there are other implementations that simply _could not know_ how full they are. So the function would be better placed in a derivative interface such as **BoundedStack**.
-
-Perhaps you are thinking that the implementation could just return zero if the stack were boundless. The problem with that is that no stack is truly boundless. You cannot really prevent an **OutOfMemoryException** by checking for 
-```java
-stack.percentFull() < 50.0.
-```
-Implementing the function to return 0 would be telling a lie.
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG06%5D%20Code%20at%20Wrong%20Level%20of%20Abstraction.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG06%5D%20Code%20at%20Wrong%20Level%20of%20Abstraction.java)
 
 The point is that you cannot lie or fake your way out of a misplaced abstraction. Isolating abstractions is one of the hardest things that software evelopers do, and there is no quick fix when you get it wrong.
 
@@ -235,31 +190,6 @@ The point is that you cannot lie or fake your way out of a misplaced abstraction
 
 Правило также относится к исходным файлам, компонентам и модулям. Качественное проектирование требует, чтобы концепции разделялись на разных уровнях и размещались в разных контейнерах. Иногда такими контейнерами являются базовые и производные классы; в других случаях это могут быть исходные файлы, модули или компоненты. Но какое бы решение ни было выбрано в конкретном случае, разделение должно быть полным. Высокоуровневые и низкоуровневые концепции не должны смешиваться.
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-```java
-public interface Stack {
-    Object pop() throws EmptyException;
-    void push(Object o) throws FullException;
-    double percentFull();
-    class EmptyException extends Exception {}
-    class FullException extends Exception {}
-}
-```
-
-Функция **percentFull** находится на неверном уровне абстракции. Существует много реализаций стека, в которых концепция заполнения выглядит разумно, однако другие реализации могут _не знать_, до какой степени заполнен стек. Следовательно, эта функция должна располагаться в производном интерфейсе — например, **BoundedStack**.
-
-
-Возможно, вы думаете, что для неограниченного стека реализация может просто вернуть 0? Проблема в том, что абсолютно неограниченного стека не существует. Вам не удастся предотвратить исключение **OutOfMemoryException**, проверив условие
-```java
-stack.percentFull() < 50.0.
-```
-Если ваша реализация функции возвращает 0, то она попросту врет.
-</details>
-
-Суть в том, что ложь и фикции не способны компенсировать неверного размещения абстракций. Разделение абстракций — одна из самых сложных задач, решаемых разработчиками. Если выбор сделан неверно, не надейтесь, что вам удастся найти простое обходное решение.
-</details>
 </details>
 
 <br>
@@ -273,31 +203,6 @@ stack.percentFull() < 50.0.
 
 Правило також відноситься до вихідних файлів, компонентів та модулів. Якісне проектування вимагає, щоб концепції поділялися на різних рівнях та розміщувалися у різних контейнерах. Іноді такими контейнерами є базові та похідні класи; в інших випадках це можуть бути вихідні файли, модулі чи компоненти. Але яке б рішення не було обрано у конкретному випадку, поділ має бути повним. Високорівневі та низькорівневі концепції не повинні змішуватись.
 
-<details> 
-  <summary><b>Приклад .java<b></summary>
-
-```java
-public interface Stack {
-    Object pop() throws EmptyException;
-    void push(Object o) throws FullException;
-    double percentFull();
-    class EmptyException extends Exception {}
-    class FullException extends Exception {}
-}
-```
-
-Функція **percentFull** знаходиться на неправильному рівні абстракції. Існує багато реалізацій стека, в яких концепція заповнення виглядає розумно, проте інші реалізації можуть не знати, наскільки заповнений стек. Отже, ця функція повинна розташовуватися у похідному інтерфейсі, наприклад, **BoundedStack**.
-
-
-Можливо, ви вважаєте, що для необмеженого стека реалізація може просто повернути 0? Проблема в тому, що абсолютно необмеженого стеку немає. Вам не вдасться запобігти виключенню **OutOfMemoryException**, перевіривши умову
-```java
-stack.percentFull() < 50.0.
-```
-Якщо ваша реалізація функції повертає 0, вона просто бреше.
-</details>
-
-Суть у тому, що брехня та фікції не здатні компенсувати невірного розміщення абстракцій. Поділ абстракцій — одне з найскладніших завдань, які розв'язують розробники. Якщо вибір зроблено неправильно, не сподівайтеся, що вам вдасться знайти просте обхідне рішення.
-</details>
 </details>
 
 ---
@@ -561,44 +466,8 @@ Take the time to figure out where functions, constants, and variables ought to b
 
 The methods of a class should be interested in the variables and functions of the class they belong to, and not the variables and functions of other classes. When a method uses accessors and mutators of some other object to manipulate the data within that object, then it _envies_ the scope of the class of that other object. It wishes that it were inside that other class so that it could have direct access to the variables it is manipulating. 
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-public class HourlyPayCalculator {
-    public Money calculateWeeklyPay(HourlyEmployee e) {
-        int tenthRate = e.getTenthRate().getPennies();
-        int tenthsWorked = e.getTenthsWorked();
-        int straightTime = Math.min(400, tenthsWorked);
-        int overTime = Math.max(0, tenthsWorked - straightTime);
-        int straightPay = straightTime * tenthRate;
-        int overtimePay = (int)Math.round(overTime*tenthRate*1.5);
-        return new Money(straightPay + overtimePay);
-    }
-}
-```
-
-The **calculateWeeklyPay** method reaches into the **HourlyEmployee** object to get the data on which it operates. The **calculateWeeklyPay** method _envies_ the scope of **HourlyEmployee**. It “wishes” that it could be inside **HourlyEmployee**.
-
-All else being equal, we want to eliminate Feature Envy because it exposes the internals of one class to another. Sometimes, however, Feature Envy is a necessary evil.Consider the following:
-
-```java
-public class HourlyEmployeeReport {
-    private HourlyEmployee employee ;
-    public HourlyEmployeeReport(HourlyEmployee e) {
-        this.employee = e;
-    }
-    String reportHours() {
-        return String.format(
-                "Name: %s\tHours:%d.%1d\n",
-                employee.getName(),
-                employee.getTenthsWorked()/10,
-                employee.getTenthsWorked()%10);
-    }
-}
-```
-Clearly, the **reportHours** method envies the **HourlyEmployee** class. On the other hand, we don’t want **HourlyEmployee** to have to know about the format of the report. Moving that format string into the **HourlyEmployee** class would violate several principles of object oriented design. It would couple **HourlyEmployee** to the format of the report, exposing it to changes in that format.
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG14%5D%20Feature%20Envy.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG14%5D%20Feature%20Envy.java)
 
 <br>
 <details> 
@@ -607,43 +476,6 @@ Clearly, the **reportHours** method envies the **HourlyEmployee** class. On the 
 
 Для методов класса должны быть важны переменные и функции того класса, которому они принадлежат, а не переменные и функции других классов. Когда метод использует методы доступа другого объекта для манипуляций с его данными, то он _завидует_ области видимости класса этого объекта. Он словно мечтает находиться в другом классе, чтобы иметь прямой доступ к переменным, с которыми он работает.
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-```java
-public class HourlyPayCalculator {
-    public Money calculateWeeklyPay(HourlyEmployee e) {
-        int tenthRate = e.getTenthRate().getPennies();
-        int tenthsWorked = e.getTenthsWorked();
-        int straightTime = Math.min(400, tenthsWorked);
-        int overTime = Math.max(0, tenthsWorked - straightTime);
-        int straightPay = straightTime * tenthRate;
-        int overtimePay = (int)Math.round(overTime*tenthRate*1.5);
-        return new Money(straightPay + overtimePay);
-    }
-}
-```
-
-Метод **calculateWeeklyPay** обращается к объекту **HourlyEmployee** за данными для обработки. Метод **calculateWeeklyPay** _завидует_ области видимости **HourlyEmployee**. Он «желает» получить доступ к внутренней реализации **HourlyEmployee**. В общем случае от функциональной зависти следует избавиться, потому что она предоставляет доступ к «внутренностям» класса другому классу. Впрочем, иногда функциональная зависть оказывается неизбежным злом. Следующий пример: 
-
-```java
-public class HourlyEmployeeReport {
-    private HourlyEmployee employee ;
-    public HourlyEmployeeReport(HourlyEmployee e) {
-        this.employee = e;
-    }
-    String reportHours() {
-        return String.format(
-                "Name: %s\tHours:%d.%1d\n",
-                employee.getName(),
-                employee.getTenthsWorked()/10,
-                employee.getTenthsWorked()%10);
-    }
-}
-```
-
-Очевидно, метод **reportHours** _завидует_ классу **HourlyEmployee**. С другой стороны, мы не хотим, чтобы класс **HourlyEmployee** знал о формате отчета. Перемещение форматной строки в класс **HourlyEmployee** нарушает некоторые принципы объектно-ориентированного проектирования. Такое размещение привязывает **HourlyEmployee** к формату отчета и делает его уязвимым для изменений в этом формате.
-</details>
 </details>
 
 
@@ -654,43 +486,6 @@ public class HourlyEmployeeReport {
 
 Для методів класу мають бути важливі змінні та функції того класу, якому вони належать, а не змінні та функції інших класів. Коли метод використовує методи доступу іншого об'єкта для маніпуляцій з його даними, то він заздрить області видимості класу цього об'єкта. Він ніби мріє бути в іншому класі, щоб мати прямий доступ до змінних, з якими він працює.
 
-<details> 
-  <summary><b>Приклад .java<b></summary>
-
-```java
-public class HourlyPayCalculator {
-    public Money calculateWeeklyPay(HourlyEmployee e) {
-        int tenthRate = e.getTenthRate().getPennies();
-        int tenthsWorked = e.getTenthsWorked();
-        int straightTime = Math.min(400, tenthsWorked);
-        int overTime = Math.max(0, tenthsWorked - straightTime);
-        int straightPay = straightTime * tenthRate;
-        int overtimePay = (int)Math.round(overTime*tenthRate*1.5);
-        return new Money(straightPay + overtimePay);
-    }
-}
-```
-
-Метод **calculateWeeklyPay** звертається до об'єкта **HourlyEmployee** за даними для обробки. Метод **calculateWeeklyPay** _заздрить_ області видимості **HourlyEmployee**. Він "бажає" отримати доступ до внутрішньої реалізації **HourlyEmployee**. У загальному випадку від функціональної заздрості слід позбутися, тому що вона надає доступ до «нутрощів» класу іншого класу. Втім, іноді функціональна заздрість виявляється неминучим злом. Наступний приклад: 
-
-```java
-public class HourlyEmployeeReport {
-    private HourlyEmployee employee ;
-    public HourlyEmployeeReport(HourlyEmployee e) {
-        this.employee = e;
-    }
-    String reportHours() {
-        return String.format(
-                "Name: %s\tHours:%d.%1d\n",
-                employee.getName(),
-                employee.getTenthsWorked()/10,
-                employee.getTenthsWorked()%10);
-    }
-}
-```
-
-Очевидно, метод **reportHours** _заздрить_ класу **HourlyEmployee**. З іншого боку, ми не хочемо, щоб клас HourlyEmployee знав про формат звіту. Переміщення форматного рядка до класу **HourlyEmployee** порушує деякі принципи об'єктно-орієнтованого проектування. Таке розміщення прив'язує **HourlyEmployee** до формату звіту та робить його вразливим до змін у цьому форматі.
-</details>
 </details>
 
 ---
@@ -698,42 +493,9 @@ public class HourlyEmployeeReport {
 ## [G15]: Selector Arguments
 
 There is hardly anything more abominable than a dangling **false** argument at the end of a function call. What does it mean? What would it change if it were **true**? Not only is the purpose of a selector argument difficult to remember, each selector argument combines many functions into one. Selector arguments are just a lazy way to avoid splitting a large function into several smaller functions. 
-<details> 
-  <summary><b>Example .java<b></summary>
 
-```java
-public int calculateWeeklyPay(boolean overtime) {
-    int tenthRate = getTenthRate();
-    int tenthsWorked = getTenthsWorked();
-    int straightTime = Math.min(400, tenthsWorked);
-    int overTime = Math.max(0, tenthsWorked - straightTime);
-    int straightPay = straightTime * tenthRate;
-    double overtimeRate = overtime ? 1.5 : 1.0 * tenthRate;
-    int overtimePay = (int)Math.round(overTime*overtimeRate);
-    return straightPay + overtimePay;
-}
-```
-
-You call this function with a **true** if overtime is paid as time and a half, and with a **false** if overtime is paid as straight time. It’s bad enough that you must remember what **calculateWeeklyPay(false)** means whenever you happen to stumble across it. But the real shame of a function like this is that the author missed the opportunity to write the following:
-
-```java
-public int straightPay() {
-    return getTenthsWorked() * getTenthRate();
-}
-public int overTimePay() {
-    int overTimeTenths = Math.max(0, getTenthsWorked() - 400);
-    int overTimePay = overTimeBonus(overTimeTenths);
-    return straightPay() + overTimePay;
-}
-private int overTimeBonus(int overTimeTenths) {
-    double bonus = 0.5 * getTenthRate() * overTimeTenths;
-    return (int) Math.round(bonus);
-}
-```
-
-Of course, selectors need not be **boolean**. They can be enums, integers, or any other type of argument that is used to select the behavior of the function. In general it is better to have many functions than to pass some code into a function to select the behavior.
-
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG15%5D%20Selector%20Arguments.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG15%5D%20Selector%20Arguments.java)
 
 <br>
 <details> 
@@ -742,41 +504,6 @@ Of course, selectors need not be **boolean**. They can be enums, integers, or an
 
    Ничто так не раздражает, как висящий в конце вызова функции аргумент **false**. Зачем он здесь? Что изменится, если этот аргумент будет равен **true**? Смысл селектора трудно запомнить, но дело не только в этом — селектор указывает на объединение нескольких функций в одну. Аргументы-селекторы помогают ленивому программисту избежать разбиения большой функции на несколько меньших. 
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-```java
-public int calculateWeeklyPay(boolean overtime) {
-    int tenthRate = getTenthRate();
-    int tenthsWorked = getTenthsWorked();
-    int straightTime = Math.min(400, tenthsWorked);
-    int overTime = Math.max(0, tenthsWorked - straightTime);
-    int straightPay = straightTime * tenthRate;
-    double overtimeRate = overtime ? 1.5 : 1.0 * tenthRate;
-    int overtimePay = (int)Math.round(overTime*overtimeRate);
-    return straightPay + overtimePay;
-}
-```
-
-Функция вызывается с аргументом **true** при оплате сверхурочной работы по полуторному тарифу или с аргументом **false** при оплате по стандартному тарифу. Каждый раз, когда вы встречаете вызов **calculateWeeklyPay(false)**, вам приходится вспоминать, что он означает, и это само по себе неприятно. Но по-настоящему плохо то, что автор поленился использовать решение следующего вида:
-
-```java
-public int straightPay() {
-    return getTenthsWorked() * getTenthRate();
-}
-public int overTimePay() {
-    int overTimeTenths = Math.max(0, getTenthsWorked() - 400);
-    int overTimePay = overTimeBonus(overTimeTenths);
-    return straightPay() + overTimePay;
-}
-private int overTimeBonus(int overTimeTenths) {
-    double bonus = 0.5 * getTenthRate() * overTimeTenths;
-    return (int) Math.round(bonus);
-}
-```
-
-Конечно, селекторы не обязаны быть логическими величинами. Это могут быть элементы перечислений, целые числа или любые другие типы аргументов, в зависимости от которых выбирается поведение функции. В общем случае лучше иметь несколько функций, чем передавать функции признак для выбора поведения.
-</details>
 </details>
 
 <br>
@@ -786,68 +513,18 @@ private int overTimeBonus(int overTimeTenths) {
 
    Ніщо так не дратує, як аргумент **false**, що висить в кінці виклику функції. Для чого він тут? Що зміниться, якщо цей аргумент дорівнюватиме **true**? Сенс селектора важко запам'ятати, але справа не лише в цьому — селектор вказує на об'єднання кількох функцій в одну. Аргументи-селектори допомагають лінивому програмісту уникнути розбиття великої функції на кілька менших. 
 
-<details> 
-  <summary><b>Приклад.java<b></summary>
-
-```java
-public int calculateWeeklyPay(boolean overtime) {
-    int tenthRate = getTenthRate();
-    int tenthsWorked = getTenthsWorked();
-    int straightTime = Math.min(400, tenthsWorked);
-    int overTime = Math.max(0, tenthsWorked - straightTime);
-    int straightPay = straightTime * tenthRate;
-    double overtimeRate = overtime ? 1.5 : 1.0 * tenthRate;
-    int overtimePay = (int)Math.round(overTime*overtimeRate);
-    return straightPay + overtimePay;
-}
-```
-
-Функція викликається з аргументом **true** при оплаті понаднормової роботи за півторним тарифом або з аргументом **false** при оплаті за стандартним тарифом. Щоразу, коли ви зустрічаєте виклик **calculateWeeklyPay(false)**, вам доводиться згадувати, що він означає, і це неприємно. Але по-справжньому погано те, що автор полінувався використати рішення наступного виду:
-
-```java
-public int straightPay() {
-    return getTenthsWorked() * getTenthRate();
-}
-public int overTimePay() {
-    int overTimeTenths = Math.max(0, getTenthsWorked() - 400);
-    int overTimePay = overTimeBonus(overTimeTenths);
-    return straightPay() + overTimePay;
-}
-private int overTimeBonus(int overTimeTenths) {
-    double bonus = 0.5 * getTenthRate() * overTimeTenths;
-    return (int) Math.round(bonus);
-}
-```
-
-Звичайно, селектори не повинні бути логічними величинами. Це можуть бути елементи перерахувань, цілі числа чи інші типи аргументів, залежно від яких вибирається поведінка функції. У випадку краще мати кілька функцій, ніж передавати функції ознака вибору поведінки.
-</details>
 </details>
 
 ---
 
 ## [G16]: Obscured Intent
 
-We want code to be as expressive as possible. Run-on expressions, Hungarian notation, and magic numbers all obscure the author’s intent.
- 
+We want code to be as expressive as possible. Run-on expressions, Hungarian notation, and magic numbers all obscure the author’s intent. 
 <br>
-<details> 
-  <summary><b>Example.java<b></summary>
-<hr>
-
-Here is the **overTimePay** function as it might have appeared:
-
-```java
-public int m_otCalc() {
-    return iThsWkd * iThsRte +
-            (int) Math.round(0.5 * iThsRte *
-                    Math.max(0, iThsWkd - 400)
-            );
-}
-```
-Small and dense as this might appear, it’s also virtually impenetrable. 
-</details>
-
 It is worth taking the time to make the intent of our code visible to our readers.
+
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG16%5D%20Obscured%20Intent.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG16%5D%20Obscured%20Intent.java)
 
 <br>
 <details> 
@@ -855,23 +532,6 @@ It is worth taking the time to make the intent of our code visible to our reader
 <hr>
 
    Код должен быть как можно более выразительным. Слишком длинные выражения, венгерская запись, «волшебные числа» — все это скрывает намерения автора. 
-
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-Приводившаяся ранее функция **overTimePay** могла бы выглядеть и так:
-
-```java
-public int m_otCalc() {
-    return iThsWkd * iThsRte +
-            (int) Math.round(0.5 * iThsRte *
-                    Math.max(0, iThsWkd - 400)
-            );
-}
-```
-Такая запись выглядит компактной и плотной, но разбираться в ней — сущее мучение. 
-</details>
-
 Не жалейте времени на то, чтобы сделать намерения своего кода максимально прозрачными для читателей.
 </details>
 
@@ -881,23 +541,6 @@ public int m_otCalc() {
 <hr>
 
    Код має бути якомога виразнішим. Занадто довгі висловлювання, угорський запис, «чарівні числа» — це приховує наміри автора. 
-
-<details> 
-  <summary><b>Приклад .java<b></summary>
-
-Функція **overTimePay**, що наводилася раніше, могла б виглядати і так:
-
-```java
-public int m_otCalc() {
-    return iThsWkd * iThsRte +
-            (int) Math.round(0.5 * iThsRte *
-                    Math.max(0, iThsWkd - 400)
-            );
-}
-```
-Такий запис виглядає компактним і щільним, але розбиратися в ньому — мука.
-</details>
-
 Не шкодуйте часу, щоб зробити наміри свого коду максимально прозорими для читачів.
 </details>
 
@@ -991,16 +634,8 @@ Clearly, there are sometimes performance reasons why the total should be calcula
 
 Sometimes, however, we write static functions that should not be static. 
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-HourlyPayCalculator.calculatePay(employee, overtimeRate)
-```
-Again, this seems like a reasonable static function. It doesn’t operate on any particular object and gets all it’s data from it’s arguments. However, there is a reasonable chance that we’ll want this function to be polymorphic. We may wish to implement several different algorithms for calculating hourly pay, for example, **OvertimeHourlyPayCalculator** and **StraightTimeHourlyPayCalculator**. So in this case the function should not be static. It
-should be a nonstatic member function of **Employee**.
-
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG18%5D%20Inappropriate%20Static.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG18%5D%20Inappropriate%20Static.java)
 
 In general you should prefer nonstatic methods to static methods. When in doubt, make the function nonstatic. If you really want a function to be static, make sure that there is no chance that you’ll want it to behave polymorphically.
 
@@ -1011,19 +646,8 @@ In general you should prefer nonstatic methods to static methods. When in doubt,
 
    **Math.max(double a, double b)** — хороший статический метод. Он работает не с одним экземпляром; в самом деле, запись вида **new Math().max(a,b)** или **даже a.max(b)** выглядела бы довольно глупо. Все данные, используемые **max**, берутся из двух аргументов, а не из некоего объекта-«владельца». А главное, что метод **Math.max** почти наверняка не потребуется делать полиморфным.
 
-Но иногда мы пишем статические функции, которые статическими быть не должны. 
-
-<details>
-  <summary><b>Пример .java<b></summary>
-
-```java
-HourlyPayCalculator.calculatePay(employee, overtimeRate)
-```
-Эта статическая функция тоже выглядит вполне разумно. Она не работает ни с каким конкретным объектом и получает все данные из своих аргументов. Однако нельзя исключать, что эту функцию потребуется сделать полиморфной. Возможно, в будущем потребуется реализовать несколько разных алгоритмов для вычисления почасовой оплаты — скажем, **OvertimeHourlyPayCalculator** и **StraightTimeHourlyPayCalculator**. В этом случае данная функция не может быть статической. Ее следует оформить как нестатическую функцию **Employee**.
-
-</details>
-
 В общем случае отдавайте предпочтение нестатическим методам перед статическими. Если сомневаетесь, сделайте функцию нестатической. Если вы твердо уверены, что функция должна быть статической, удостоверьтесь в том, что от нее не потребуется полиморфное поведение.
+
 </details>
 
 <br>
@@ -1033,19 +657,8 @@ HourlyPayCalculator.calculatePay(employee, overtimeRate)
 
    **Math.max(double a, double b)** — добрий статичний метод. Він працює не з одним екземпляром; насправді, запис виду **new Math().max(a,b)** або **навіть a.max(b)** виглядав би досить безглуздо. Усі дані, що використовуються **max**, беруться з двох аргументів, а не з якогось об'єкта-власника. А головне, що метод **Math.max** майже напевно не потрібно робити поліморфним.
 
-Але іноді ми пишемо статичні функції, які статичними не повинні бути.
-
-<details>
-  <summary><b>Приклад.java<b></summary>
-
-```java
-HourlyPayCalculator.calculatePay(employee, overtimeRate)
-```
-Ця статична функція теж виглядає цілком розумно. Вона не працює з жодним конкретним об'єктом і отримує всі дані зі своїх аргументів. Однак не можна виключати, що цю функцію потрібно зробити поліморфною. Можливо, у майбутньому потрібно буде реалізувати кілька різних алгоритмів для обчислення погодинної оплати — скажімо, **OvertimeHourlyPayCalculator** та **StraightTimeHourlyPayCalculator**. У цьому випадку ця функція не може бути статичною. Її слід оформити як нестатичну функцію **Employee**.
-
-</details>
-
 Загалом віддавайте перевагу нестатичним методам перед статичними. Якщо ви сумніваєтеся, зробіть функцію нестатичною. Якщо ви впевнені, що функція повинна бути статичною, переконайтеся, що від неї не вимагатиметься поліморфна поведінка.
+
 </details>
 
 ---
@@ -1054,19 +667,8 @@ HourlyPayCalculator.calculatePay(employee, overtimeRate)
 
 One of the more powerful ways to make a program readable is to break the calculations up into intermediate values that are held in variables with meaningful names. 
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-Matcher match = headerPattern.matcher(line);
-if(match.find())
-{
-    String key = match.group(1);
-    String value = match.group(2);
-    headers.put(key.toLowerCase(), value);
-}
-```
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG19%5D%20Use%20Explanatory%20Variables.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG19%5D%20Use%20Explanatory%20Variables.java)
 
 The simple use of explanatory variables makes it clear that the first matched group is the key, and the second matched group is the _value_.
 
@@ -1079,22 +681,9 @@ It is hard to overdo this. More explanatory variables are generally better than 
 
 Один из самых эффективных способов улучшения удобочитаемости программы заключается в том, чтобы разбить обработку данных на промежуточные значения, хранящиеся в переменных с содержательными именами.
 
-<details> 
-  <summary><b>пример .java<b></summary>
-
-```java
-Matcher match = headerPattern.matcher(line);
-if(match.find())
-{
-    String key = match.group(1);
-    String value = match.group(2);
-    headers.put(key.toLowerCase(), value);
-}
-```
-</details>
-
 Простое использование пояснительных переменных четко объясняет, что первое совпадение содержит ключ **key**, а второе — значение **value**.
 Перестараться в применении пояснительных переменных трудно. Как правило, чем больше пояснительных переменных, тем лучше. Поразительно, насколько очевидным иногда становится самый невразумительный модуль от простого разбиения обработки данных на промежуточные значения с удачно выбранными именами.
+
 </details>
 
 <br>
@@ -1104,22 +693,9 @@ if(match.find())
 
 Один з найефективніших способів поліпшення зручності читання програми полягає в тому, щоб розбити обробку даних на проміжні значення, що зберігаються в змінних з змістовними іменами.
 
-<details> 
-  <summary><b>Приклад.java<b></summary>
-
-```java
-Matcher match = headerPattern.matcher(line);
-if(match.find())
-{
-    String key = match.group(1);
-    String value = match.group(2);
-    headers.put(key.toLowerCase(), value);
-}
-```
-</details>
-
 Просте використання пояснювальних змінних чітко пояснює, що перший збіг містить ключ **key**, а друге значення **value**.
 Перестаратися у застосуванні пояснювальних змінних важко. Як правило, чим більше пояснювальних змінних, тим краще. На диво, наскільки очевидним іноді стає найнезрозуміліший модуль від простого розбиття обробки даних на проміжні значення з вдало обраними іменами.
+
 </details>
 
 ---
@@ -1128,16 +704,8 @@ if(match.find())
 
 If you have to look at the implementation (or documentation) of the function to know what it does, then you should work to find a better name or rearrange the functionality so that it can be placed in functions with better names.
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-Date newDate = date.add(5);
-```
-Would you expect this to add five days to the date? Or is it weeks, or hours? Is the **date** instance changed or does the function just return a new **Date** without changing the old one? _You can’t tell from the call what the function does._
-
-If the function adds five days to the date and changes the date, then it should be called **addDaysTo** or **increaseByDays**. If, on the other hand, the function returns a new date that is five days later but does not change the date instance, it should be called **daysLater** or **daysSince**.
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG20%5D%20Function%20Names%20Should%20Say%20What%20They%20Do.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG20%5D%20Function%20Names%20Should%20Say%20What%20They%20Do.java)
 
 <br>
 <details> 
@@ -1146,16 +714,6 @@ If the function adds five days to the date and changes the date, then it should 
 
 Если вам приходится обращаться к реализации (или документации), чтобы понять, что делает та или иная функция, постарайтесь найти более удачное имя или разбейте функциональность на меньшие функции с более понятными именами.
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-```java
-Date newDate = date.add(5);
-```
-Как вы думаете, что он делает — прибавляет пять дней к **date**? А может, пять недель или часов? Изменяется ли экземпляр **Date**, или функция возвращает новое значение Date без изменения старого? _По вызову невозможно понять, что делает эта функция._
-
-Если функция прибавляет пять дней с изменением даты, то она должна называться **addDaysTo ** или **increaseByDays**. С другой стороны, если функция возвращает новую дату, смещенную на пять дней, но не изменяет исходного экземпляра **date**, то она должна называться **daysLater** или **daysSince**.
-</details>
 </details>
 
 <br>
@@ -1165,16 +723,6 @@ Date newDate = date.add(5);
 
 Якщо вам доводиться звертатися до реалізації (або документації), щоб зрозуміти, що робить та чи інша функція, постарайтеся знайти вдале ім'я або розбийте функціональність на менші функції з більш зрозумілими іменами.
 
-<details> 
-  <summary><b>Приклад .java<b></summary>
-
-```java
-Date newDate = date.add(5);
-```
-Як ви думаєте, що він робить – додає п'ять днів до **date**? А може, п'ять тижнів чи годин? Чи змінюється екземпляр **Date**, чи функція повертає нове значення Date без зміни старого? _За викликом неможливо зрозуміти, що робить ця функція._
-
-Якщо функція додає п'ять днів зі зміною дати, то вона повинна називатися **addDaysTo** або **increaseByDays**. З іншого боку, якщо функція повертає нову дату, зміщену на п'ять днів, але не змінює вихідного екземпляра **date**, то вона має називатися **daysLater** чи **daysSince**.
-</details>
 </details>
 
 ---
@@ -1228,58 +776,8 @@ Before you consider yourself to be done with a function, make sure you understan
 ## [G22]: Make Logical Dependencies Physical
 If one module depends upon another, that dependency should be physical, not just logical. The dependent module should not make assumptions (in other words, logical dependencies) about the module it depends upon. Rather it should explicitly ask that module for all the information it depends upon.
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-Imagine that you are writing a function that prints a plain text report of hours worked by employees. One class named **HourlyReporter** gathers all the data into a convenient form and then passes it to **HourlyReportFormatter** to print it.
-
-<details> 
-  <summary><b>HourlyReporter.java<b></summary>
-
-```java
-public class HourlyReporter {
-    private HourlyReportFormatter formatter;
-    private List<LineItem> page;
-    private final int PAGE_SIZE = 55;
-    public HourlyReporter(HourlyReportFormatter formatter) {
-        this.formatter = formatter;
-        page = new ArrayList<LineItem>();
-    }
-    public void generateReport(List<HourlyEmployee> employees) {
-        for (HourlyEmployee e : employees) {
-            addLineItemToPage(e);
-            if (page.size() == PAGE_SIZE)
-                printAndClearItemList();
-        }
-        if (page.size() > 0)
-            printAndClearItemList();
-    }
-    private void printAndClearItemList() {
-        formatter.format(page);
-        page.clear();
-    }
-    private void addLineItemToPage(HourlyEmployee e) {
-        LineItem item = new LineItem();
-        item.name = e.getName();
-        item.hours = e.getTenthsWorked() / 10;
-        item.tenths = e.getTenthsWorked() % 10;
-        page.add(item);
-    }
-    public class LineItem {
-        public String name;
-        public int hours;
-        public int tenths;
-    }
-}
-```
-</details>
-
-This code has a logical dependency that has not been physicalized. It is the constant **PAGE_SIZE**. Why should the **HourlyReporter** know the size of the page? Page size should be the responsibility of the **HourlyReportFormatter**.
-
-The fact that PAGE_SIZE is declared in **HourlyReporter** represents a misplaced responsibility [G17] that causes HourlyReporter to assume that it knows what the page size ought to be. Such an assumption is a logical dependency. **HourlyReporter** depends on the fact that **HourlyReportFormatter** can deal with page sizes of 55. If some implementation of **HourlyReportFormatter** could not deal with such sizes, then there would be an error.
-
-We can physicalize this dependency by creating a new method in **HourlyReportFormatter** named **getMaxPageSize()**. **HourlyReporter** will then call that function rather than using the **PAGE_SIZE** constant.
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG22%5D%20Make%20Logical%20Dependencies%20Physical.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG22%5D%20Make%20Logical%20Dependencies%20Physical.java)
 
 <br>
 <details> 
@@ -1288,58 +786,6 @@ We can physicalize this dependency by creating a new method in **HourlyReportFor
 
    Если один модуль зависит от другого, зависимость должна быть не только логической, но и физической. Зависимый модуль не должен делать никаких предположений (иначе говоря, создавать логические зависимости) относительно того модуля, от которого он зависит. Вместо этого он должен явно запросить у этого модуля всю необходимую информацию.
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-Допустим, вы пишете функцию, которая выводит текстовый отчет об отработанном времени. Класс с именем **HourlyReporter** собирает все данные в удобной форме и передает их классу **HourlyReportFormatter** для вывода.
-
-<details> 
-  <summary><b>HourlyReporter.java<b></summary>
-
-```java
-public class HourlyReporter {
-    private HourlyReportFormatter formatter;
-    private List<LineItem> page;
-    private final int PAGE_SIZE = 55;
-    public HourlyReporter(HourlyReportFormatter formatter) {
-        this.formatter = formatter;
-        page = new ArrayList<LineItem>();
-    }
-    public void generateReport(List<HourlyEmployee> employees) {
-        for (HourlyEmployee e : employees) {
-            addLineItemToPage(e);
-            if (page.size() == PAGE_SIZE)
-                printAndClearItemList();
-        }
-        if (page.size() > 0)
-            printAndClearItemList();
-    }
-    private void printAndClearItemList() {
-        formatter.format(page);
-        page.clear();
-    }
-    private void addLineItemToPage(HourlyEmployee e) {
-        LineItem item = new LineItem();
-        item.name = e.getName();
-        item.hours = e.getTenthsWorked() / 10;
-        item.tenths = e.getTenthsWorked() % 10;
-        page.add(item);
-    }
-    public class LineItem {
-        public String name;
-        public int hours;
-        public int tenths;
-    }
-}
-```
-</details>
-
-У этого кода имеется логическая зависимость, лишенная физического воплощения. Речь идет о константе **PAGE_SIZE**. Почему класс **HourlyReporter** должен знать размер страницы? За размер страницы должен отвечать класс **HourlyReportFormatter**.
-
-Факт объявления **PAGE_SIZE** в **HourlyReporter** указывает на неверное размещение [G17]. Разработчик полагает, что классу **HourlyReporter** необходимо знать размер страницы. Такое предположение является логической зависимостью. Работа **HourlyReporter** зависит от того факта, что **HourlyReportFormatter** поддерживает размер страницы до 55. Если какая-то реализация **HourlyReportFormatter** не сможет работать с такими страницами, произойдет ошибка.
-
-Чтобы создать физическое представление этой зависимости, мы можем включить в **HourlyReportFormatter** новый метод с именем **getMaxPageSize()**. В дальнейшем **HourlyReporter** вызывает эту функцию вместо того, чтобы использовать константу **PAGE_SIZE**.
-</details>
 </details>
 
 <br>
@@ -1349,58 +795,6 @@ public class HourlyReporter {
 
    Якщо один модуль залежить від іншого, залежність має бути не лише логічною, а й фізичною. Залежний модуль не повинен робити жодних припущень (інакше кажучи, створювати логічні залежності) щодо модуля, від якого він залежить. Натомість він повинен явно запросити у цього модуля всю необхідну інформацію.
 
-<details> 
-  <summary><b>Приклад .java<b></summary>
-
-Допустимо, ви пишете функцію, яка виводить текстовий звіт про відпрацьований час. Клас з ім'ям **HourlyReporter** збирає всі дані у зручній формі та передає їх класу **HourlyReportFormatter** для виведення.
-
-<details> 
-  <summary><b>HourlyReporter.java<b></summary>
-
-```java
-public class HourlyReporter {
-    private HourlyReportFormatter formatter;
-    private List<LineItem> page;
-    private final int PAGE_SIZE = 55;
-    public HourlyReporter(HourlyReportFormatter formatter) {
-        this.formatter = formatter;
-        page = new ArrayList<LineItem>();
-    }
-    public void generateReport(List<HourlyEmployee> employees) {
-        for (HourlyEmployee e : employees) {
-            addLineItemToPage(e);
-            if (page.size() == PAGE_SIZE)
-                printAndClearItemList();
-        }
-        if (page.size() > 0)
-            printAndClearItemList();
-    }
-    private void printAndClearItemList() {
-        formatter.format(page);
-        page.clear();
-    }
-    private void addLineItemToPage(HourlyEmployee e) {
-        LineItem item = new LineItem();
-        item.name = e.getName();
-        item.hours = e.getTenthsWorked() / 10;
-        item.tenths = e.getTenthsWorked() % 10;
-        page.add(item);
-    }
-    public class LineItem {
-        public String name;
-        public int hours;
-        public int tenths;
-    }
-}
-```
-</details>
-
-Цей код має логічна залежність, позбавлена фізичного втілення. Йдеться про константу **PAGE_SIZE**. Чому клас **HourlyReporter** повинен знати розмір сторінки? За розмір сторінки має відповідати клас **HourlyReportFormatter**.
-
-Факт оголошення **PAGE_SIZE** у **HourlyReporter** вказує на неправильне розміщення [G17]. Розробник вважає, що класу **HourlyReporter** необхідно знати розмір сторінки. Таке припущення є логічною залежністю. Робота **HourlyReporter** залежить від того факту, що **HourlyReportFormatter** підтримує розмір сторінки до 55. Якщо якась реалізація **HourlyReportFormatter** не зможе працювати з такими сторінками, буде помилка.
-
-Щоб створити фізичне подання цієї залежності, ми можемо включити до **HourlyReportFormatter** новий метод з ім'ям **getMaxPageSize()**. Надалі **HourlyReporter** викликає цю функцію замість використання константу **PAGE_SIZE**.
-</details>
 </details>
 
 ---
@@ -1479,37 +873,13 @@ The number 86,400 should be hidden behind the constant **SECONDS_PER_DAY**. If y
 
 Some constants are so easy to recognize that they don’t always need a named constant to hide behind so long as they are used in conjunction with very self-explanatory code.
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-double milesWalked = feetWalked/5280.0;
-int dailyPay = hourlyRate * 8;
-double circumference = radius * Math.PI * 2;
-```
-Do we really need the constants **FEET_PER_MILE**, **WORK_HOURS_PER_DAY**, and **TWO** in the above examples? Clearly, the last case is absurd. There are some formulae in which constants are simply better written as raw numbers. You might quibble about the WORK_HOURS_PER_DAY case because the laws or conventions might change. On the other hand, that formula reads so nicely with the 8 in it that I would be reluctant to add 17 extra characters to the readers’ burden. And in the **FEET_PER_MILE** case, the number 5280 is so very well known and so unique a constant that readers would recognize it even if it stood
-alone on a page with no context surrounding it. 
-
-Constants like 3.141592653589793 are also very well known and easily recognizable. However, the chance for error is too great to leave them raw. Every time someone sees 3.1415927535890793, they know that it is ***p***, and so they fail to scrutinize it. We also don’t want people using 3.14, 3.14159, 3.142, and so forth. Therefore, it is a good thing that **Math.PI** has already been defined for us.
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%201.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%201.java)
 
 The term “Magic Number” does not apply only to numbers. It applies to any token that has a value that is not self-describing.
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-assertEquals(7777, Employee.find(“John Doe”).employeeNumber());
-```
-There are two magic numbers in this assertion. The first is obviously 7777, though what it might mean is not obvious. The second magic number is "**John Doe**" and again the intent is not clear.
-
-It turns out that "**John Doe**" is the name of employee #7777 in a well-known test database created by our team. Everyone in the team knows that when you connect to this database, it will have several employees already cooked into it with well-known values and attributes. It also turns out that "**John Doe**" represents the sole hourly employee in that test database. So this test should really read:
-```java
-assertEquals(
-  HOURLY_EMPLOYEE_ID,
-  Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
-```
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%202.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG25%5D%20Replace%20Magic%20Numbers%20with%20Named%20Constants%202.java)
 
 <br>
 <details> 
@@ -1526,38 +896,7 @@ assertEquals(
 
 Некоторые числа так легко узнаются, что их не обязательно скрывать за именованными константами — при условии, что они используются в сочетании с предельно ясным кодом.
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-```java
-double milesWalked = feetWalked/5280.0;
-int dailyPay = hourlyRate * 8;
-double circumference = radius * Math.PI * 2;
-```
-Нужны ли константы **FEET_PER_MILE**, **WORK_HOURS_PER_DAY** и **TWO** в этих примерах? Разумеется, последний случай выглядит особенно абсурдно. В некоторых формулах константы попросту лучше воспринимаются в числовой записи. По поводу WORK_HOURS_PER_DAY можно спорить, потому что законы и нормативы могут изменяться. С другой стороны, формула с числом 8 читается настолько удобно, что мне просто не хочется нагружать читателя кода лишними 17 символами. А число 5280 — количество футов в миле — настолько хорошо известно и уникально, что читатель сразу узнает его, даже если оно будет располагаться вне какого-либо контекста.
-
-Такие константы, как 3.141592653589793, тоже хорошо известны и легко узнаваемы. Однако вероятность ошибки слишком велика, чтобы оставлять их в числовой форме. Встречая значение 3.1415927535890793, вы сразу догадываетесь, что перед вами число ***π***, и не проверяете его. Также мы не хотим, чтобы в программах использовались сокращения 3.14, 3.14159, 3.142 и т. д. К счастью, значение **Math.PI** уже определено за нас.
-</details>
-
-
 Термин «волшебное число» относится не только к числам. Он распространяется на все лексемы, значения которых не являются самодокументирующимися.
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-Пример:
-```java
-assertEquals(7777, Employee.find("John Doe").employeeNumber());
-```
-В этом проверочном условии задействованы два «волшебных числа». Очевидно, первое — 7777, хотя его смысл далеко не так очевиден. Второе «волшебное число» — строка "**John Doe**". Ее смысл тоже выглядит весьма загадочно.
-
-Оказывается, "**John Doe**" — имя работника с табельным номером 7777 в тестовой базе данных, созданной нашей группой. Все участники группы знают, как подключаться к этой базе данных. В базе уже хранятся тестовые записи с заранее известными значениями и атрибутами. Также выясняется, что "**John Doe**" — единственный работник с почасовой оплатой в тестовой базе данных. Следовательно, эта проверка должна выглядеть так:
-```java
-assertEquals(
- HOURLY_EMPLOYEE_ID,
- Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
-```
-</details>
-
 </details>
 
 <br>
@@ -1575,37 +914,8 @@ assertEquals(
 
 Деякі числа так легко впізнаються, що їх не обов'язково приховувати за іменованими константами - за умови, що вони використовуються в поєднанні з ясним кодом.
 
-<details> 
-  <summary><b>Приклад.java<b></summary>
-
-```java
-double milesWalked = feetWalked/5280.0;
-int dailyPay = hourlyRate * 8;
-double circumference = radius * Math.PI * 2;
-```
-Чи потрібні константи **FEET_PER_MILE**, **WORK_HOURS_PER_DAY** та **TWO** у цих прикладах? Зрозуміло, останній випадок має особливо абсурдний вигляд. У деяких формулах константи просто краще сприймаються в числовому записі. Щодо WORK_HOURS_PER_DAY можна сперечатися, тому що закони та нормативи можуть змінюватися. З іншого боку, формула з числом 8 читається настільки зручно, що просто не хочеться навантажувати читача коду зайвими 17 символами. А число 5280 — кількість футів у милі — настільки добре відоме й унікальне, що читач одразу впізнає його, навіть якщо воно розташовуватиметься поза будь-яким контекстом.
-
-Такі константи, як 3.141592653589793, теж добре відомі і легко впізнавані. Однак ймовірність помилки занадто велика, щоб залишати їх у числовій формі. Зустрічаючи значення 3.1415927535890793, ви відразу здогадуєтеся, що перед вами число ***π***, і не перевіряєте його. Також ми не хочемо, щоб у програмах використовувалися скорочення 3.14, 3.14159, 3.142 тощо. На щастя, значення **Math.PI** вже визначено за нас.
-</details>
-
-
 Термін "чарівне число" відноситься не тільки до чисел. Він поширюється на всі лексеми, значення яких не є самодокументуючими.
-<details> 
-  <summary><b>Приклад .java<b></summary>
 
-Пример:
-```java
-assertEquals(7777, Employee.find("John Doe").employeeNumber());
-```
-У цій перевірочній умові задіяно два «чарівні числа». Очевидно, перше — 7777, хоча його сенс далеко не такий очевидний. Друге "чарівне число" - рядок "John Doe". Її зміст теж виглядає дуже загадково.
-
-Виявляється, "** John Doe**" - ім'я працівника з табельним номером 7777 у тестовій базі даних, створеній нашою групою. Усі учасники групи знають, як підключатися до цієї бази даних. В базі вже зберігаються тестові записи із заздалегідь відомими значеннями та атрибутами. Також з'ясовується, що "John Doe" - єдиний працівник з погодинною оплатою в тестовій базі даних. Отже, ця перевірка має виглядати так:
-```java
-assertEquals(
- HOURLY_EMPLOYEE_ID,
- Employee.find(HOURLY_EMPLOYEE_NAME).employeeNumber());
-```
-</details>
 </details>
 
 ---
@@ -1666,17 +976,8 @@ Enforce design decisions with structure over convention. Naming conventions are 
 
 Boolean logic is hard enough to understand without having to see it in the context of an **if** or **while** statement. Extract functions that explain the intent of the conditional.
 
-<details> 
-  <summary><b>Example .java</summary>
-
-```java
-if (shouldBeDeleted(timer))
-```
-is preferable to
-```java
-if (timer.hasExpired() && !timer.isRecurrent())
-```
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG28%5D%20Encapsulate%20Conditionals.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG28%5D%20Encapsulate%20Conditionals.java)
 
 <br>
 <details> 
@@ -1685,17 +986,6 @@ if (timer.hasExpired() && !timer.isRecurrent())
 
 В булевой логике достаточно трудно разобраться и вне контекста команд **if** или **while**. Выделите в программе функции, объясняющие намерения условной конструкции. 
 
-<details> 
-  <summary><b>Пример .java</summary>
-
-```java
-if (shouldBeDeleted(timer))
-```
-выразительнее команды
-```java
-if (timer.hasExpired() && !timer.isRecurrent())
-```
-</details>
 </details>
 
 <br>
@@ -1705,17 +995,6 @@ if (timer.hasExpired() && !timer.isRecurrent())
 
 У булевій логіці досить важко розібратися і поза контекстом команд **if** чи **while**. Виділіть у програмі функції, які пояснюють наміри умовної конструкції.
 
-<details> 
-  <summary><b>Приклад .java</summary>
-
-```java
-if (shouldBeDeleted(timer))
-```
-виразніше команди
-```java
-if (timer.hasExpired() && !timer.isRecurrent())
-```
-</details>
 </details>
 
 ---
@@ -1724,17 +1003,8 @@ if (timer.hasExpired() && !timer.isRecurrent())
 
 Negatives are just a bit harder to understand than positives. So, when possible, conditionals should be expressed as positives. 
 
- <details> 
-  <summary><b>Example .java</summary>
-
-```java
-if (buffer.shouldCompact())
-```
-is preferable to
-```java
-if (!buffer.shouldNotCompact())
-```
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG29%5D%20Avoid%20Negative%20Conditionals.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG29%5D%20Avoid%20Negative%20Conditionals.java)
 
 <br>
 <details> 
@@ -1742,17 +1012,7 @@ if (!buffer.shouldNotCompact())
 <hr>
 
    Отрицательные условия немного сложнее для понимания, чем положительные. Таким образом, по возможности старайтесь формулировать положительные условия.
- <details> 
-  <summary><b>Пример .java</summary>
 
-```java
-if (buffer.shouldCompact())
-```
-предпочтительнее записи
-```java
-if (!buffer.shouldNotCompact())
-```
-</details>
 </details>
 
 <br>
@@ -1761,17 +1021,7 @@ if (!buffer.shouldNotCompact())
 <hr>
 
    Негативні умови трохи складніші для розуміння, ніж позитивні. Таким чином, наскільки можна намагайтеся формулювати позитивні умови.
- <details> 
-  <summary><b>Приклад.java</summary>
 
-```java
-if (buffer.shouldCompact())
-```
-краще запису
-```java
-if (!buffer.shouldNotCompact())
-```
-</details>
 </details>
 
 ---
@@ -1780,36 +1030,8 @@ if (!buffer.shouldNotCompact())
 
 It is often tempting to create functions that have multiple sections that perform a series of operations. Functions of this kind do more than one _thing_, and should be converted into many smaller functions, each of which does one _thing_.
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-public void pay() {
-    for (Employee e : employees) {
-        if (e.isPayday()) {
-            Money pay = e.calculatePay();
-            e.deliverPay(pay);
-        }
-    }
-}
-```
-This bit of code does three things. It loops over all the employees, checks to see whether each employee ought to be paid, and then pays the employee. This code would be better written as:
-```java
-public void pay() {
-    for (Employee e : employees)
-        payIfNecessary(e);
-}
-private void payIfNecessary(Employee e) {
-    if (e.isPayday())
-        calculateAndDeliverPay(e);
-}
-private void calculateAndDeliverPay(Employee e) {
-    Money pay = e.calculatePay();
-    e.deliverPay(pay);
-}
-```
-Each of these functions does one thing.
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG30%5D%20Functions%20Should%20Do%20One%20Thing.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG30%5D%20Functions%20Should%20Do%20One%20Thing.java)
 
 <br>
 <details> 
@@ -1817,38 +1039,6 @@ Each of these functions does one thing.
 <hr>
 
    Часто возникает искушение разделить свою функцию на несколько секций для выполнения _разных операций_. Такие функции выполняют несколько операций; их следует преобразовать в группу меньших функций, каждая из которых выполняет только одну _операцию_.
-
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-```java
-public void pay() {
-    for (Employee e : employees) {
-        if (e.isPayday()) {
-            Money pay = e.calculatePay();
-            e.deliverPay(pay);
-        }
-    }
-}
-```
-Эта функция выполняет сразу три операции: она перебирает всех работников; проверяет, начислены ли работнику какие-то выплаты; и наконец, производит оплату. Код лучше записать в следующем виде:
-
-```java
-public void pay() {
-    for (Employee e : employees)
-        payIfNecessary(e);
-}
-private void payIfNecessary(Employee e) {
-    if (e.isPayday())
-        calculateAndDeliverPay(e);
-}
-private void calculateAndDeliverPay(Employee e) {
-    Money pay = e.calculatePay();
-    e.deliverPay(pay);
-}
-```
-Каждая из этих функций выполняет только одну операцию.
-</details>
 
 </details>
 
@@ -1859,37 +1049,6 @@ private void calculateAndDeliverPay(Employee e) {
 
    Часто виникає спокуса розділити свою функцію на кілька секцій для виконання різних операцій. Такі функції виконують кілька операцій; їх слід перетворити на групу менших функцій, кожна з яких виконує лише одну _операцию_.
 
-<details> 
-  <summary><b>Приклад .java<b></summary>
-
-```java
-public void pay() {
-    for (Employee e : employees) {
-        if (e.isPayday()) {
-            Money pay = e.calculatePay();
-            e.deliverPay(pay);
-        }
-    }
-}
-```
-Ця функція виконує відразу три операції: вона перебирає всіх працівників; перевіряє, чи нараховано працівникові якісь виплати; і, нарешті, здійснює оплату. Код краще записати у такому вигляді:
-
-```java
-public void pay() {
-    for (Employee e : employees)
-        payIfNecessary(e);
-}
-private void payIfNecessary(Employee e) {
-    if (e.isPayday())
-        calculateAndDeliverPay(e);
-}
-private void calculateAndDeliverPay(Employee e) {
-    Money pay = e.calculatePay();
-    e.deliverPay(pay);
-}
-```
-Кожна з цих функцій виконує лише одну операцію.
-</details>
 </details>
 
 ---
@@ -1898,42 +1057,8 @@ private void calculateAndDeliverPay(Employee e) {
 
 Temporal couplings are often necessary, but you should not hide the coupling. Structure the arguments of your functions such that the order in which they should be called is obvious.
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-public class MoogDiver {
-    Gradient gradient;
-    List<Spline> splines;
-    public void dive(String reason) {
-        saturateGradient();
-        reticulateSplines();
-        diveForMoog(reason);
-    }
- ...
-}
-```
-The order of the three functions is important. You must saturate the gradient before you can reticulate the splines, and only then can you dive for the moog. Unfortunately, the code does not enforce this temporal coupling. Another programmer could call **reticulateSplines** before **saturateGradient** was called, leading to an **UnsaturatedGradientException**.
-
-A better solution is:
-```java
-public class MoogDiver {
-    Gradient gradient;
-    List<Spline> splines;
-    public void dive(String reason) {
-        Gradient gradient = saturateGradient();
-        List<Spline> splines = reticulateSplines(gradient);
-        diveForMoog(splines, reason);
-    }
- ...
-}
-```
-This exposes the temporal coupling by creating a bucket brigade. Each function produces a result that the next function needs, so there is no reasonable way to call them out of order.
-
-You might complain that this increases the complexity of the functions, and you’d be right. But that extra syntactic complexity exposes the true temporal complexity of the situation.
-
-Note that I left the instance variables in place. I presume that they are needed by private methods in the class. Even so, I want the arguments in place to make the temporal coupling explicit.
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG31%5D%20Hidden%20Temporal%20Couplings.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG31%5D%20Hidden%20Temporal%20Couplings.java)
 
 <br>
 <details> 
@@ -1942,43 +1067,6 @@ Note that I left the instance variables in place. I presume that they are needed
 
    Временные привязки часто необходимы, но они не должны скрываться. Структура аргументов функций должна быть такой, чтобы последовательность вызова была абсолютно очевидной. 
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-```java
-public class MoogDiver {
-    Gradient gradient;
-    List<Spline> splines;
-    public void dive(String reason) {
-        saturateGradient();
-        reticulateSplines();
-        diveForMoog(reason);
-    }
- ...
-}
-```
-Порядок вызова трех функций важен. Сначала вызывается saturateGradient(), затем reticulateSplines() и только после этого diveForMoog(). К сожалению, код не обеспечивает принудительного соблюдения временной привязки. Ничто не мешает другому программисту вызвать reticulateSplines до saturateGradient, и все кончится исключением UnsaturatedGradientException.
-
-Более правильное решение выглядит так:
-```java
-public class MoogDiver {
-    Gradient gradient;
-    List<Spline> splines;
-    public void dive(String reason) {
-        Gradient gradient = saturateGradient();
-        List<Spline> splines = reticulateSplines(gradient);
-        diveForMoog(splines, reason);
-    }
- ...
-}
-```
-Временная привязка реализуется посредством создания «эстафеты». Каждая функция выдает результат, необходимый для работы следующей функции, и вызвать эти функции с нарушением порядка сколько-нибудь разумным способом уже не удастся.
-
-Пожалуй, кто-то сочтет, что это увеличивает сложность функций, и это действительно так. Однако дополнительные синтаксические сложности лишь выявляют реальную сложность ситуации, обусловленную необходимостью согласования по времени.
-
-Обратите внимание: переменные экземпляров остались на своих местах. Предполагается, что они используются приватными методами класса. Использование
-их в аргументах лишь явно выражает факт существования временной привязки.
-</details>
 </details>
 
 <br>
@@ -1988,43 +1076,6 @@ public class MoogDiver {
 
    Тимчасові прив'язки часто потрібні, але вони не повинні ховатися. Структура аргументів функцій має бути такою, щоб послідовність виклику була абсолютно очевидною.
 
-<details> 
-  <summary><b>Приклад .java<b></summary>
-
-```java
-public class MoogDiver {
-    Gradient gradient;
-    List<Spline> splines;
-    public void dive(String reason) {
-        saturateGradient();
-        reticulateSplines();
-        diveForMoog(reason);
-    }
- ...
-}
-```
-Порядок виклику трьох функцій є важливим. Спочатку викликається saturateGradient(), потім reticulateSplines() і тільки після цього diveForMoog(). На жаль, код не забезпечує примусового дотримання тимчасової прив'язки. Ніщо не заважає іншому програмісту викликати reticulateSplines до saturateGradient, і все закінчиться винятком UnsaturatedGradientException.
-
-Більш правильне рішення виглядає так:
-```java
-public class MoogDiver {
-    Gradient gradient;
-    List<Spline> splines;
-    public void dive(String reason) {
-        Gradient gradient = saturateGradient();
-        List<Spline> splines = reticulateSplines(gradient);
-        diveForMoog(splines, reason);
-    }
- ...
-}
-```
-Тимчасова прив'язка реалізується у вигляді створення «естафети». Кожна функція видає результат, необхідний роботи наступної функції, і викликати ці функції з порушенням порядку скільки-небудь розумним способом не вдасться.
-
-Мабуть, хтось визнає, що це збільшує складність функцій, і це справді так. Однак додаткові синтаксичні складності лише виявляють реальну складність ситуації, зумовлену необхідністю узгодження часу.
-
-Зверніть увагу: змінні екземплярів залишились на своїх місцях. Передбачається, що вони використовуються приватними методами класу. Використання
-їх у аргументах лише явно висловлює факт існування тимчасової прив'язки.
-</details>
 </details>
 
 ---
@@ -2033,20 +1084,8 @@ public class MoogDiver {
 
 Have a reason for the way you structure your code, and make sure that reason is communicated by the structure of the code. If a structure appears arbitrary, others will feel empowered to change it. If a structure appears consistently throughout the system, others will use it and preserve the convention.
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-public class AliasLinkWidget extends ParentWidget
-{
-    public static class VariableExpandingWidgetRoot {
- ...
-}
-```
-The problem with this was that **VariableExpandingWidgetRoot** had no need to be inside the scope of **AliasLinkWidget**. Moreover, other unrelated classes made use of **AliasLinkWidget.VariableExpandingWidgetRoot**. These classes had no need to know about **AliasLinkWidget**.
-
-Perhaps the programmer had plopped the **VariableExpandingWidgetRoot** into **AliasWidget** as a matter of convenience, or perhaps he thought it really needed to be scoped inside **AliasWidget**. Whatever the reason, the result wound up being arbitrary. Public classes that are not utilities of some other class should not be scoped inside another class. The convention is to make them public at the top level of their package. 
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG32%5D%20Don%60t%20Be%20Arbitrary.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG32%5D%20Don%60t%20Be%20Arbitrary.java)
 
 <br>
 <details> 
@@ -2055,20 +1094,6 @@ Perhaps the programmer had plopped the **VariableExpandingWidgetRoot** into **Al
 
    Структура кода должна выбираться не произвольно, а по строго определенным причинам. Позаботьтесь о том, чтобы эти причины были выражены в структуре кода. Если при чтении кода создается впечатление, что его структура выбрана произвольно, другим пользователям может показаться, что ее можно изменить. Если во всей системе последовательно используется единая структура кода, другие пользователи примут ее и сохранят действующие правила.
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-```java
-public class AliasLinkWidget extends ParentWidget
-{
-    public static class VariableExpandingWidgetRoot {
- ...
-}
-```
-Проблема в том, что **VariableExpandingWidgetRoot** незачем находиться в области видимости **AliasLinkWidget**. Более того, класс **AliasLinkWidget.VariableExpandingWidgetRoot** использовался посторонними классами, которые не имели никакого отношения к **AliasLinkWidget**.
-
-Возможно, программист разместил **VariableExpandingWidgetRoot** в **AliasWidget** по соображениям удобства, а может, он действительно полагал, что область видимости этого класса должна находиться внутри области видимости **AliasWidget**. Какими бы причинами он ни руководствовался, результат выглядит необоснованным. Открытые классы, не являющиеся вспомогательными по отношению к другому классу (то есть используемыми только в его внутренних операциях), не должны размещаться внутри других классов. По стандартным правилам такие классы объявляются на верхнем уровне своих пакетов.
-</details>
 </details>
 
 
@@ -2079,22 +1104,7 @@ public class AliasLinkWidget extends ParentWidget
 
    Структура коду повинна вибиратися не довільно, а з певних причин. Подбайте про те, щоб ці причини були виражені у структурі коду. Якщо при читанні коду створюється враження, що його структура обрана довільно, іншим користувачам може здатися, що її можна змінити. Якщо у всій системі послідовно використовується єдина структура коду, інші користувачі ухвалять її та збережуть чинні правила.
 
-<details> 
-  <summary><b>Приклад .java<b></summary>
-
-```java
-public class AliasLinkWidget extends ParentWidget
-{
-    public static class VariableExpandingWidgetRoot {
- ...
-}
-```
-Проблема в тому, що **VariableExpandingWidgetRoot** нема чого знаходитися в області видимості **AliasLinkWidget**. Більш того, клас **AliasLinkWidget.VariableExpandingWidgetRoot** використовувався сторонніми класами, які не мали жодного відношення до **AliasLinkWidget**.
-
-Можливо, програміст розмістив **VariableExpandingWidgetRoot** в **AliasWidget** з міркувань зручності, а може, він дійсно вважав, що область видимості цього класу повинна знаходитися всередині області видимості **AliasWidget**. Хоч би якими причинами він керувався, результат виглядає необґрунтованим. Відкриті класи, які не є допоміжними по відношенню до іншого класу (тобто використовуються тільки в його внутрішніх операціях), не повинні розміщуватись усередині інших класів. За стандартними правилами такі класи оголошуються верхньому рівні своїх пакетів.
 </details>
-</details>
-
 
 ---
 
@@ -2102,26 +1112,8 @@ public class AliasLinkWidget extends ParentWidget
 
 Boundary conditions are hard to keep track of. Put the processing for them in one place. Don’t let them leak all over the code. We don’t want swarms of **+1**s and **-1**s scattered hither and yon. 
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-if(level + 1 < tags.length)
-{
-    parts = new Parse(body, tags, level + 1, offset + endTag);
-    body = null;
-}
-```
-Notice that **level+1** appears twice. This is a boundary condition that should be encapsulated within a variable named something like **nextLevel**.
-```java
-int nextLevel = level + 1;
-if(nextLevel < tags.length)
-{
-    parts = new Parse(body, tags, nextLevel, offset + endTag);
-    body = null;
-}
-```
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG33%5D%20Encapsulate%20Boundary%20Conditions.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG33%5D%20Encapsulate%20Boundary%20Conditions.java)
 
 <br>
 <details> 
@@ -2130,26 +1122,6 @@ if(nextLevel < tags.length)
 
    Отслеживать граничные условия нелегко. Разместите их обработку в одном месте. Не позволяйте им «растекаться» по всему коду. Не допускайте, чтобы в вашей программе кишели многочисленные **+1** и **–1**.
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-```java
-if(level + 1 < tags.length)
-{
-    parts = new Parse(body, tags, level + 1, offset + endTag);
-    body = null;
-}
-```
-Обратите внимание: **level+1** здесь встречается дважды. Это граничное условие, которое следует инкапсулировать в переменной — например, с именем **nextLevel**:
-```java
-int nextLevel = level + 1;
-if(nextLevel < tags.length)
-{
-    parts = new Parse(body, tags, nextLevel, offset + endTag);
-    body = null;
-}
-```
-</details>
 </details>
 
 <br>
@@ -2159,26 +1131,6 @@ if(nextLevel < tags.length)
 
    Відстежувати граничні умови нелегко. Розмістіть їхню обробку в одному місці. Не дозволяйте їм розтікатися по всьому коду. Не допускайте, щоб у вашій програмі кишели численні **+1** та **–1**.
 
-<details> 
-  <summary><b>Приклад.java<b></summary>
-
-```java
-if(level + 1 < tags.length)
-{
-    parts = new Parse(body, tags, level + 1, offset + endTag);
-    body = null;
-}
-```
-Зверніть увагу: **level+1** тут зустрічається двічі. Це гранична умова, яку слід інкапсулювати у змінній - наприклад, з ім'ям **nextLevel**:
-```java
-int nextLevel = level + 1;
-if(nextLevel < tags.length)
-{
-    parts = new Parse(body, tags, nextLevel, offset + endTag);
-    body = null;
-}
-```
-</details>
 </details>
 
 ---
@@ -2187,58 +1139,8 @@ if(nextLevel < tags.length)
 
 The statements within a function should all be written at the same level of abstraction, which should be one level below the operation described by the name of the function.
 
-<details> 
-  <summary><b>Example .java<b></summary>
-
-```java
-public String render() throws Exception
-{
-    StringBuffer html = new StringBuffer("<hr");
-    if(size > 0)
-        html.append(" size=\"").append(size + 1).append("\"");
-    html.append(">");
-    return html.toString();
-}
-
-```
-A moment’s study and you can see what’s going on. This function constructs the HTML tag that draws a horizontal rule across the page. The height of that rule is specified in the **size** variable. 
-
-Now look again. This method is mixing at least two levels of abstraction. The first is the notion that a horizontal rule has a size. The second is the syntax of the **HR** tag itself. This code comes from the **HruleWidget** module in FitNesse. This module detects a row of four or more dashes and converts it into the appropriate HR tag. The more dashes, the larger the size.
-
-I refactored this bit of code as follows. Note that I changed the name of the size field to reflect its true purpose. It held the number of extra dashes.
-
-```java
-public String render() throws Exception
-{
-    HtmlTag hr = new HtmlTag("hr");
-    if (extraDashes > 0)
-        hr.addAttribute("size", hrSize(extraDashes));
-    return hr.html();
-}
-private String hrSize(int height)
-{
-    int hrSize = height + 1;
-    return String.format("%d", hrSize);
-}
-```
-This change separates the two levels of abstraction nicely. The **render** function simply constructs an HR tag, without having to know anything about the HTML syntax of that tag. The **HtmlTag** module takes care of all the nasty syntax issues. 
-
-Indeed, by making this change I caught a subtle error. The original code did not put the closing slash on the HR tag, as the XHTML standard would have it. The **HtmlTag** module had been changed to conform to XHTML long ago.
-
-Separating levels of abstraction is one of the most important functions of refactoring, and it’s one of the hardest to do well. As an example, look at the code below. This was my first attempt at separating the abstraction levels in the **HruleWidget.render method**.
-```java
-public String render() throws Exception
-{
-    HtmlTag hr = new HtmlTag("hr");
-    if (size > 0) {
-        hr.addAttribute("size", ""+(size+1));
-    }
-    return hr.html();
-}
-```
-My goal, at this point, was to create the necessary separation and get the tests to pass. I accomplished that goal easily, but the result was a function that _still_ had mixed levels of abstraction. In this case the mixed levels were the construction of the HR tag and the interpretation and formatting of the **size** variable. This points out that when you break a function along lines of abstraction, you often uncover new lines of abstraction that were
-obscured by the previous structure. 
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG34%5D%20Functions%20Should%20Descend%20Only%20One%20Level%20of%20Abstraction.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG34%5D%20Functions%20Should%20Descend%20Only%20One%20Level%20of%20Abstraction.java)
 
 <br>
 <details> 
@@ -2247,56 +1149,6 @@ obscured by the previous structure.
 
 Все команды функции должны быть сформулированы на одном уровне абстракции, который расположен одним уровнем ниже операции, описываемой именем функции.
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-```java
-public String render() throws Exception
-{
-    StringBuffer html = new StringBuffer("<hr");
-    if(size > 0)
-        html.append(" size=\"").append(size + 1).append("\"");
-    html.append(">");
-    return html.toString();
-}
-```
-Разобраться в происходящем несложно. Функция конструирует тег **HTML**, который рисует на странице горизонтальную линию. Толщина линии задается переменной **size**.
-
-А теперь взгляните еще раз. В этом методе смешиваются минимум два уровня абстракции. Первый уровень — наличие толщины у горизонтальной линии. Второй уровень — синтаксис тега **HR**. Модуль распознает строку из четырех и более дефисов и преобразует ее в соответствующий тег **HR**. Чем больше дефисов, тем больше толщина.
-
-Обратите внимание: имя поля **size** изменено в соответствии с его истинным назначением (в нем хранится количество дополнительных дефисов).
-```java
-public String render() throws Exception
-{
-    HtmlTag hr = new HtmlTag("hr");
-    if (extraDashes > 0)
-        hr.addAttribute("size", hrSize(extraDashes));
-    return hr.html();
-}
-private String hrSize(int height)
-{
-    int hrSize = height + 1;
-    return String.format("%d", hrSize);
-}
-```
-Изменение разделяет два уровня абстракции. Функция **render** просто конструирует тег **HR**, ничего не зная о синтаксисе **HTML** этого тега. Модуль **HtmlTag** берет на себя все хлопоты с синтаксисом.
-
-Исходный код не закрывал тег HR косой чертой, как того требует стандарт XHTML, хотя модуль **HtmlTag** был давно приведен в соответствие со стандартом XHTML.
-
-Разделение уровней абстракции — одна из самых важных и одновременно самых сложных в реализации функций рефакторинга. В качестве примера возьмем следующий код — мою первую попытку разделения уровней абстракции в методе **HruleWidget.render**.
-
-```java
-public String render() throws Exception
-{
-    HtmlTag hr = new HtmlTag("hr");
-    if (size > 0) {
-        hr.addAttribute("size", ""+(size+1));
-    }
-    return hr.html();
-}
-```
-На этой стадии я стремился к тому, чтобы создать необходимое разделение, и обеспечить прохождение тестов. Мне удалось легко добиться этой цели, но в созданной функции по-прежнему смешивались разные уровни абстракции — на этот раз конструирование тега HR и интерпретация/форматирование переменной **size**. Таким образом, при разбиении функции по уровням абстракции иногда обнаруживаются новые уровни, скрытые прежней структурой.
-</details>
 </details>
 
 <br>
@@ -2306,56 +1158,6 @@ public String render() throws Exception
 
 Усі команди функції повинні бути сформульовані на одному рівні абстракції, який розташований одним рівнем нижче операції, що описується ім'ям функції.
 
-<details> 
-  <summary><b>Приклад .java<b></summary>
-
-```java
-public String render() throws Exception
-{
-    StringBuffer html = new StringBuffer("<hr");
-    if(size > 0)
-        html.append(" size=\"").append(size + 1).append("\"");
-    html.append(">");
-    return html.toString();
-}
-```
-Розібратися в тому, що відбувається, нескладно. Функція конструює тег "HTML", який малює на сторінці горизонтальну лінію. Товщина лінії визначається змінною **size**.
-
-А тепер погляньте ще раз. У цьому методі поєднуються мінімум два рівні абстракції. Перший рівень – наявність товщини у горизонтальній лінії. Другий рівень – синтаксис тегу **HR**. Модуль розпізнає рядок з чотирьох і більше дефісів і перетворює його на відповідний тег **HR**. Чим більше дефісів, тим більша товщина.
-
-Зверніть увагу: ім'я поля **size** змінено відповідно до його справжнього призначення (у ньому зберігається кількість додаткових дефісів).
-```java
-public String render() throws Exception
-{
-    HtmlTag hr = new HtmlTag("hr");
-    if (extraDashes > 0)
-        hr.addAttribute("size", hrSize(extraDashes));
-    return hr.html();
-}
-private String hrSize(int height)
-{
-    int hrSize = height + 1;
-    return String.format("%d", hrSize);
-}
-```
-Зміна розділяє два рівні абстракції. Функція **render** просто конструює тег **HR**, нічого не знаючи про синтаксис HTML цього тега. Модуль **HtmlTag** бере на себе весь клопіт із синтаксисом.
-
-Вихідний код не закривав тег HR косою рисою, як того вимагає стандарт XHTML, хоча модуль **HtmlTag** був давно приведений у відповідність до стандарту XHTML.
-
-Поділ рівнів абстракції - одна з найважливіших і одночасно найскладніших у реалізації функцій рефакторингу. Як приклад візьмемо наступний код - мою першу спробу поділу рівнів абстракції у методі **HruleWidget.render**.
-
-```java
-public String render() throws Exception
-{
-    HtmlTag hr = new HtmlTag("hr");
-    if (size > 0) {
-        hr.addAttribute("size", ""+(size+1));
-    }
-    return hr.html();
-}
-```
-На цій стадії я прагнув створити необхідний поділ і забезпечити проходження тестів. Мені вдалося легко досягти цієї мети, але у створеній функції, як і раніше, змішувалися різні рівні абстракції — цього разу конструювання тега HR та інтерпретація/форматування змінної **size**. Таким чином, при розбитті функції за рівнем абстракції іноді виявляються нові рівні, приховані колишньою структурою.
-</details>
 </details>
 
 ---
@@ -2364,33 +1166,8 @@ public String render() throws Exception
 
 If you have a constant such as a default or configuration value that is known and expected at a high level of abstraction, do not bury it in a low-level function. Expose it as an argument to that low-level function called from the high-level function.
 
-<details> 
-  <summary><b>Example .java<b></summary> 
-
-```java
-public static void main(String[] args) throws Exception
-{
-    Arguments arguments = parseCommandLine(args);
-...
-}
-public class Arguments
-{
-    public static final String DEFAULT_PATH = ".";
-    public static final String DEFAULT_ROOT = "FitNesseRoot";
-    public static final int DEFAULT_PORT = 80;
-    public static final int DEFAULT_VERSION_DAYS = 14;
-...
-}
-```
-
-The command-line arguments are parsed in the very first executable line. The default values of those arguments are specified at the top of the Argument class. You don’t have to go looking in low levels of the system for statements like this one:
-
-```java
-if (arguments.port == 0) // use 80 by default
-```
-
-The configuration constants reside at a very high level and are easy to change. They get passed down to the rest of the application. The lower levels of the application do not own the values of these constants.
-</details>
+* [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BG%5Deneral/%5BG35%5D%20Keep%20Configurable%20Data%20at%20High%20Levels.cs)
+* [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BG%5Deneral/%5BG35%5D%20Keep%20Configurable%20Data%20at%20High%20Levels.java)
 
 <br>
 <details> 
@@ -2399,34 +1176,6 @@ The configuration constants reside at a very high level and are easy to change. 
 
 Если в программе имеется константа, определяющая значение по умолчанию или параметр конфигурации, и эта константа известна на высоких уровнях абстракции, — не прячьте ее в низкоуровневой функции. Передайте ее в аргументе низкоуровневой функции, вызываемой из функции высокого уровня.
 
-<details> 
-  <summary><b>Пример .java<b></summary>
-
-```java
-public static void main(String[] args) throws Exception
-{
-    Arguments arguments = parseCommandLine(args);
-...
-}
-public class Arguments
-{
-    public static final String DEFAULT_PATH = ".";
-    public static final String DEFAULT_ROOT = "FitNesseRoot";
-    public static final int DEFAULT_PORT = 80;
-    public static final int DEFAULT_VERSION_DAYS = 14;
-...
-}
-```
-
-</details>
-
-Аргументы командной строки разбираются в самой первой исполняемой строке. Значения аргументов по умолчанию задаются в начале класса Argument. Читателю не приходится спускаться на нижние уровни системы за командами следующего вида: 
-  
-```java
-if (arguments.port == 0) // 80 по умолчанию
-
-```
-Конфигурационные константы находятся на очень высоком уровне. Если потребуется, их можно легко изменить. Их значения передаются на более низкие уровни иерархии другим компонентам приложения. Значения этих констант не принадлежат нижним уровням приложения.
 </details>
 
 <br>
@@ -2436,34 +1185,6 @@ if (arguments.port == 0) // 80 по умолчанию
 
 Якщо у програмі є константа, яка визначає значення за промовчанням або параметр конфігурації, і ця константа відома на високих рівнях абстракції, не ховайте її в низькорівневій функції. Передайте її в аргументі низькорівневої функції, що викликається з високого рівня.
 
-<details> 
-  <summary><b>Приклад .java<b></summary>
-
-```java
-public static void main(String[] args) throws Exception
-{
-    Arguments arguments = parseCommandLine(args);
-...
-}
-public class Arguments
-{
-    public static final String DEFAULT_PATH = ".";
-    public static final String DEFAULT_ROOT = "FitNesseRoot";
-    public static final int DEFAULT_PORT = 80;
-    public static final int DEFAULT_VERSION_DAYS = 14;
-...
-}
-```
-
-</details>
-
-Аргументи командного рядка розбираються в першому виконуваному рядку. Значення аргументів за замовчуванням задаються на початку класу Argument. Читачеві не доводиться спускатися на нижні рівні системи за командами такого виду:
-  
-```java
-if (arguments.port == 0) // 80 за замовчуванням
-
-```
-Конфігураційні константи перебувають у дуже рівні. Якщо потрібно, їх можна легко змінити. Їхні значення передаються на нижчі рівні ієрархії іншим компонентам програми. Значення цих констант не належать нижнім рівням програми.
 </details>
 
 ---
