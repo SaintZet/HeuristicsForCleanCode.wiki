@@ -15,7 +15,7 @@ Please choose your topic from the sidebar on the right! :arrow_right:
 
 <br>
 <details>
-  <summary><h3>Добро пожаловать в Heuristics For Clear Code!</h3></summary>
+  <summary><h3>Добро пожаловать!</h3></summary>
 <hr>
 
 >В компьютерном программировании запах кода — это любая характеристика исходного кода программы, которая может указывать на более глубокую проблему.
@@ -34,7 +34,7 @@ Please choose your topic from the sidebar on the right! :arrow_right:
 </details>
 
 <details>
-  <summary><h3>Ласкаво просимо до Heuristics For Clear Code!</h3></summary>
+  <summary><h3>Ласкаво просимо!</h3></summary>
 <hr>
 
 >У комп'ютерному програмуванні запах коду — це будь-яка характеристика вихідного коду програми, яка може вказувати на глибшу проблему.
