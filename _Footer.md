@@ -12,4 +12,4 @@ please go to one of the following places:
 
 * [Telegram](https://t.me/SaintZet)
 * [LinkedIn](https://www.linkedin.com/in/serhii-chepets/)
-* Mail serhii.chepets@gmail.com
+* serhii.chepets@gmail.com
