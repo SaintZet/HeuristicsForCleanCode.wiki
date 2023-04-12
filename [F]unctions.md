@@ -55,7 +55,8 @@ Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%2
 <details> 
   <summary><b>[F02]: Вихідні аргументи<b></summary>
 <hr>
-    Вихідні аргументи є протиприродними. Читач коду очікує, що аргументи використовуються передачі вхідний, а чи не вихідний інформації. Якщо ваша функція повинна змінювати стан, нехай вона змінює стан об'єкта, для якого вона викликалася.
+
+   Вихідні аргументи є протиприродними. Читач коду очікує, що аргументи використовуються передачі вхідний, а чи не вихідний інформації. Якщо ваша функція повинна змінювати стан, нехай вона змінює стан об'єкта, для якого вона викликалася.
 
 Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BF%5Dunctions/%5BF02%5D%20Output%20Arguments.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BF%5Dunctions/%5BF02%5D%20Output%20Arguments.java)
 
@@ -73,6 +74,7 @@ Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%2
 <details> 
   <summary><b>[F03]: Флаги в аргументах<b></summary>
 <hr>
+
    Логические аргументы явно указывают на то, что функция выполняет более одной операции. Они сильно запутывают код. Исключите их из своих программ.
 
 Пример: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BF%5Dunctions/%5BF03%5D%20Flag%20Arguments.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BF%5Dunctions/%5BF03%5D%20Flag%20Arguments.java)
@@ -83,6 +85,7 @@ Example: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%2
 <details> 
   <summary><b>[F03]: Прапори в аргументах<b></summary>
 <hr>
+
    Логічні аргументи явно вказують на те, що функція виконує більше однієї операції. Вони сильно заплутують код. Виключіть їх зі своїх програм.
 
 Приклад: [C#](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/C%23/%5BF%5Dunctions/%5BF03%5D%20Flag%20Arguments.cs) | [Java](https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Java/%5BF%5Dunctions/%5BF03%5D%20Flag%20Arguments.java)
