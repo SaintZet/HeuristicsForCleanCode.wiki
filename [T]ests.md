@@ -32,6 +32,8 @@ How many tests should be in a test suite? Unfortunately, the metric many program
 
 Coverage tools reports gaps in your testing strategy. They make it easy to find modules, classes, and functions that are insufficiently tested. Most IDEs give you a visual indication, marking lines that are covered in green and those that are uncovered in red. This makes it quick and easy to find if or catch statements whose bodies haven’t been checked.
 
+<img src="https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Media/test-covering.png">
+
 <br>
 <details> 
   <summary><b>[T02]: Используйте средства анализа покрытия кода<b></summary>
