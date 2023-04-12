@@ -9,7 +9,14 @@ Usage of the term increased after it was featured in the 1999 book Refactoring: 
 
 Please choose your topic from the sidebar on the right! :arrow_right:
 
-### Добро пожаловать в **Heuristics For Clear Code**!
+⚠️ Don't forget about the ability to copy a link to a specific rule!
+
+<img src="https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Media/hand-1.png">
+
+<br>
+<details>
+  <summary><h3>Добро пожаловать в Heuristics For Clear Code!</h3></summary>
+<hr>
 
 >В компьютерном программировании запах кода — это любая характеристика исходного кода программы, которая может указывать на более глубокую проблему.
 
@@ -20,7 +27,15 @@ Please choose your topic from the sidebar on the right! :arrow_right:
 
 Пожалуйста, выберите тему на боковой панели справа! :arrow_right:
 
-### Ласкаво просимо до **Heuristics For Clear Code**!
+⚠️ Не забудьте про возможность скопировать ссылку на конкретное правило!
+
+<img src="https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Media/hand-1.png">
+
+</details>
+
+<details>
+  <summary><h3>Ласкаво просимо до Heuristics For Clear Code!</h3></summary>
+<hr>
 
 >У комп'ютерному програмуванні запах коду — це будь-яка характеристика вихідного коду програми, яка може вказувати на глибшу проблему.
 
@@ -30,3 +45,9 @@ Please choose your topic from the sidebar on the right! :arrow_right:
 Використання цього терміну збільшилося після того, як він був показаний у книзі "Мартина Фаулера" "Рефакторинг": покращення дизайну існуючого коду» 1999 року.
 
 Будь ласка, оберіть тему на панелі праворуч! :arrow_right:
+
+⚠️ Не забудьте про можливість скопіювати посилання на конкретне правило!
+
+<img src="https://github.com/SaintZet/HeuristicsForClearCode/blob/master/Media/hand-1.png">
+
+</details>
