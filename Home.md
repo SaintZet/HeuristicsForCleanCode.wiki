@@ -1,4 +1,4 @@
-### Welcome to **Heuristics For Clear Code**!
+### Welcome to **Heuristics For Clean Code**!
 
 >In computer programming, a code smell is any characteristic in the source code of a program that possibly indicates a deeper problem.
 
