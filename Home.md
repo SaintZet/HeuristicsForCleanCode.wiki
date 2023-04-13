@@ -7,7 +7,8 @@ Determining what is and is not a code smell is **subjective**, and varies by lan
 The term was popularised by *Kent Beck* on **WardsWiki** in the late 1990s.\
 Usage of the term increased after it was featured in the 1999 book Refactoring: Improving the Design of Existing Code by Martin Fowler.
 
-Please choose your topic from the sidebar on the right! :arrow_right:
+**Please choose your topic from the sidebar on the right!** ➡️\
+*Or down if you from phone* ⬇️
 
 ⚠️ Don't forget about the ability to copy a link to a specific rule!
 
@@ -25,7 +26,8 @@ Please choose your topic from the sidebar on the right! :arrow_right:
 Термин был популяризирован *Кентом Беком* на **WardsWiki** в конце 1990-х.\
 Использование этого термина увеличилось после того, как он был показан в книге *Мартина Фаулера* "Рефакторинг": улучшение дизайна существующего кода» 1999 года.
 
-Пожалуйста, выберите тему на боковой панели справа! :arrow_right:
+**Пожалуйста, выберите тему на боковой панели справа!** ➡️\
+*Или снизу если вы с телефона* ⬇️
 
 ⚠️ Не забудьте про возможность скопировать ссылку на конкретное правило!
 
@@ -44,7 +46,8 @@ Please choose your topic from the sidebar on the right! :arrow_right:
 Термін був популяризований *Кентом Беком* на **WardsWiki** наприкінці 1990-х.\
 Використання цього терміну збільшилося після того, як він був показаний у книзі *Мартина Фаулера* "Рефакторинг": покращення дизайну існуючого коду» 1999 року.
 
-Будь ласка, оберіть тему на панелі праворуч! :arrow_right:
+**Будь ласка, оберіть тему на панелі праворуч!** ➡️\
+*Або знизу якщо ви зі смартфону* ⬇️ 
 
 ⚠️ Не забудьте про можливість скопіювати посилання на конкретне правило!
 
