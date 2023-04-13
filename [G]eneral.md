@@ -93,15 +93,22 @@ There is no replacement for due diligence. Every boundary condition, every corne
 
 ## [G04]: Overridden Safeties
 
-It is risky to override safeties. Exerting manual control over **serialVersionUID** may be necessary, but it is always risky. Turning off certain compiler warnings (or all warnings!) may help you get the build to succeed, but at the risk of endless debugging sessions. Turning off failing tests and telling yourself you’ll get them to pass later is as bad as pretending your credit cards are free money.
+It is risky to override safeties. This may be necessary, but it is always risky. Turning off certain compiler warnings (or all warnings!) may help you get the build to succeed, but at the risk of endless debugging sessions. Turning off failing tests and telling yourself you’ll get them to pass later is as bad as pretending your credit cards are free money.
+
+Example: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG04%5D%20Overridden%20Safeties.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG04%5D%20Overridden%20Safeties.java)
 
 <br>
 <details> 
   <summary><b>[G04]: Отключенные средства безопасности<b></summary>
 <hr>
 
-Отключать средства безопасности рискованно. Ручное управление **serialVersionUID** бывает необходимо, но оно всегда сопряжено с риском. Иногда отключение
+Отключать средства безопасности рискованно. Это бывает необходимо, но оно всегда сопряжено с риском. Иногда отключение
 некоторых (или всех!) предупреждений компилятора позволяет успешно построить программу, но при этом вы рискуете бесконечными отладочными сеансами. Не отключайте сбойные тесты, обещая себе, что вы заставите их проходить позднее, — это так же неразумно, как считать кредитную карту источником бесплатных денег.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG04%5D%20Overridden%20Safeties.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG04%5D%20Overridden%20Safeties.java)
+
 </details>
 
 <br>
@@ -109,8 +116,12 @@ It is risky to override safeties. Exerting manual control over **serialVersionUI
   <summary><b>[G04]: Відключені засоби безпеки<b></summary>
 <hr>
 
-Вимикати засоби безпеки ризиковано. Ручне керування **serialVersionUID** буває необхідним, але воно завжди пов'язане з ризиком. Іноді вимкнення
+Вимикати засоби безпеки ризиковано. Це буває необхідним, але воно завжди пов'язане з ризиком. Іноді вимкнення
 деяких (або всіх!) попереджень компілятора дозволяє успішно побудувати програму, але при цьому ви ризикуєте нескінченними сеансами налагодження. Не відключайте збійні тести, обіцяючи собі, що ви змусите їх проходити пізніше, це так само нерозумно, як вважати кредитну картку джерелом безкоштовних грошей.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG04%5D%20Overridden%20Safeties.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG04%5D%20Overridden%20Safeties.java)
+
 </details>
 
 ---
@@ -128,6 +139,9 @@ Still more subtle are the modules that have similar algorithms, but that don’t
 Indeed, most of the design patterns that have appeared in the last fifteen years are simply well-known ways to eliminate duplication. So too the Codd Normal Forms are a strategy for eliminating duplication in database schemae. OO itself is a strategy for organizing modules and eliminating duplication. Not surprisingly, so is structured programming. 
 
 Find and eliminate duplication wherever you can.
+
+Example: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG05%5D%20Duplication.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG05%5D%20Duplication.java)
 
 <br>
 <details> 
@@ -147,6 +161,10 @@ Find and eliminate duplication wherever you can.
 В сущности, большинство паттернов проектирования, появившихся за последние 15 лет, представляет собой хорошо известные способы борьбы с дублированием. Нормальные формы Кодда устраняют дублирование в схемах баз данных. Само объектно-ориентированное программирование может рассматриваться как стратегия модульной организации кода и устранения дубликатов. Естественно, это относится и к структурному программированию.
 
 Ищите и устраняйте дубликаты повсюду, где это возможно.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG05%5D%20Duplication.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG05%5D%20Duplication.java)
+
 </details>
 
 <br>
@@ -167,6 +185,10 @@ Find and eliminate duplication wherever you can.
 По суті, більшість патернів проектування, що з'явилися за останні 15 років, є добре відомими способами боротьби з дублюванням. Нормальні форми Кодда усувають дублювання у схемах баз даних. Саме об'єктно-орієнтоване програмування може розглядатися як стратегія модульної організації коду та усунення дублікатів. Звичайно, це стосується і структурного програмування.
 
 Шукайте та усувайте дублікати всюди, де це можливо.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG05%5D%20Duplication.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG05%5D%20Duplication.java)
+
 </details>
 
 ---
@@ -227,6 +249,9 @@ The point is that you cannot lie or fake your way out of a misplaced abstraction
 
 The most common reason for partitioning concepts into base and derivative classes is so that the higher level base class concepts can be independent of the lower level derivative class concepts. Therefore, when we see base classes mentioning the names of their derivatives, we suspect a problem. In general, base classes should know nothing about their derivatives.
 
+Example: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG07%5D%20Base%20Classes%20Depending%20on%20Their%20Derivatives.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG07%5D%20Base%20Classes%20Depending%20on%20Their%20Derivatives.java)
+
 <details> 
   <summary><b>Exceptions</summary>
 
@@ -242,6 +267,9 @@ Deploying derivatives and bases in different _jar_ files and making sure the bas
 
    Самая распространенная причина для разбиения концепций на базовые и производные классы состоит в том, чтобы концепции базового класса, относящиеся
 к более высокому уровню, были независимы от низкоуровневых концепций производных классов. Следовательно, когда в базовом классе встречаются упоминания имен производных классов, значит, в проектировании что-то сделано не так. В общем случае базовые классы не должны ничего знать о своих производных классах.
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG07%5D%20Base%20Classes%20Depending%20on%20Their%20Derivatives.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG07%5D%20Base%20Classes%20Depending%20on%20Their%20Derivatives.java)
 
 <details> 
   <summary><b>Исключения</summary>
@@ -262,6 +290,9 @@ Deploying derivatives and bases in different _jar_ files and making sure the bas
 
    Найпоширеніша причина для розбиття концепцій на базові та похідні класи полягає в тому, щоб концепції базового класу, що стосуються
 до вищого рівня були незалежні від низькорівневих концепцій похідних класів. Отже, як у базовому класі зустрічаються згадки імен похідних класів, отже, у проектуванні щось зроблено негаразд. У загальному випадку базові класи не повинні нічого знати про свої похідні класи.
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG07%5D%20Base%20Classes%20Depending%20on%20Their%20Derivatives.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG07%5D%20Base%20Classes%20Depending%20on%20Their%20Derivatives.java)
 
 <details> 
   <summary><b>Винятки</summary>
@@ -614,7 +645,7 @@ Clearly, there are sometimes performance reasons why the total should be calcula
 
 Чтобы принять решение, можно посмотреть на имена функций. Допустим, в модуле отчетов присутствует функция с именем **getTotalHours**, а в модуле обработки учетных карточек присутствует функция **saveTimeCard**. Какая из этих двух функций, если судить по имени, наводит на мысль о вычислении суммы? Ответ очевиден.
 
-Очевидно, по соображениям производительности сумму правильнее вычислять при обработке карточек, а не при печати отчета. Все верно, но этот факт должен быть отражен в именах функций. Например, в модуле обработки учетных карточек должна присутствовать функция **computeRunningTotalOfHours**..
+Очевидно, по соображениям производительности сумму правильнее вычислять при обработке карточек, а не при печати отчета. Все верно, но этот факт должен быть отражен в именах функций. Например, в модуле обработки учетных карточек должна присутствовать функция **computeRunningTotalOfHours**.
 </details>
 </details>
 
@@ -845,6 +876,9 @@ Second, the cases where functions are more volatile than types are relatively ra
 
 I use the following “ONE SWITCH” rule: _There may be no more than one switch statement for a given type of selection. The cases in that switch statement must create polymorphic objects that take the place of other such switch statements in the rest of the system._
 
+Example: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG23%5D%20Prefer%20Polymorphism%20to%20IfElse%20or%20SwitchCase.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG23%5D%20Prefer%20Polymorphism%20to%20IfElse%20or%20SwitchCase.java)
+
 <br>
 <details> 
   <summary><b>[G23]: Используйте полиморфизм вместо if/Else или switch/Case<b></summary>
@@ -855,6 +889,10 @@ I use the following “ONE SWITCH” rule: _There may be no more than one switch
 Во-вторых, ситуации, в которых состав функций менее стабилен, чем состав типов, встречаются относительно редко. Следовательно, к каждой конструкции switch следует относиться с подозрением.
 
 Я использую правило «ОДНОЙ КОМАНДЫ SWITCH»: _для каждого типа выбора программа не должна содержать более одной команды switch. Множественные конструкции switch следует заменять полиморфными объектами._
+
+Пример: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG23%5D%20Prefer%20Polymorphism%20to%20IfElse%20or%20SwitchCase.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG23%5D%20Prefer%20Polymorphism%20to%20IfElse%20or%20SwitchCase.java)
+
 </details>
 
 <br>
@@ -866,7 +904,11 @@ I use the following “ONE SWITCH” rule: _There may be no more than one switch
 
 По-друге, ситуації, у яких склад функцій менш стабільний, ніж склад типів, трапляються щодо рідко. Отже, до кожної конструкції switch слід ставитись з підозрою.
 
-Я використовую правило "ОДНІЙ КОМАНДИ SWITCH": _для кожного типу вибору програма не повинна містити більше однієї команди switch. Множинні конструкції switch слід замінювати поліморфними об'єктами.
+Я використовую правило "ОДНІЙ КОМАНДИ SWITCH": _для кожного типу вибору програма не повинна містити більше однієї команди switch. Множинні конструкції switch слід замінювати поліморфними об'єктами._
+
+Приклад: [C#](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/C%23/%5BG%5Deneral/%5BG23%5D%20Prefer%20Polymorphism%20to%20IfElse%20or%20SwitchCase.cs)
+| [Java](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/Java/%5BG%5Deneral/%5BG23%5D%20Prefer%20Polymorphism%20to%20IfElse%20or%20SwitchCase.java)
+
 </details>
 
 ---
