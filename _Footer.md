@@ -4,8 +4,8 @@ If you run into any trouble, you may start by [understanding how this works](htt
 
 <!-- We provide [detailed changes for each Guard release](https://github.com/guard/guard/releases). -->
 
-<!-- Be sure to read the [CONTRIBUTING](https://github.com/guard/guard/blob/master/CONTRIBUTING.md)
-guidelines before reporting a new Guard issue or open a pull request. -->
+ Be sure to read the [CONTRIBUTING](https://github.com/SaintZet/HeuristicsForCleanCode/blob/master/CONTRIBUTING.md)
+guidelines before reporting a new issue or open a pull request.
 
 If you have any questions about the Heuristics for "Clear Code" usage or want to share some information with the our community, 
 please go to one of the following places:
