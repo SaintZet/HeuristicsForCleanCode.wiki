@@ -8,9 +8,9 @@
 
 Building a project should be a single trivial operation. You should not have to check many little pieces out from source code control. You should not need a sequence of arcane commands or context dependent scripts in order to build the individual elements. You should not have to search near and far for all the various little extra JARs, XML files, and other artifacts that the system requires. You should be able to check out the system with one simple command and then issue one other simple command to build it.
 ```
-svn get mySystem
-cd mySystem
-ant all
+cd D:\Projects
+git clone https://github.com/SaintZet/FiscalDeviceStatusDecoder
+dotnet publish -p:PublishSingleFile=true -r win-x64 -c Release --self-contained false
 ```
 
 <br>
