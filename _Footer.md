@@ -10,6 +10,6 @@ guidelines before reporting a new issue or open a pull request.
 If you have any questions about the Heuristics for "Clear Code" usage or want to share some information with the our community, 
 please go to one of the following places:
 
-* [Telegram](https://t.me/SaintZet)
+* [Telegram](https://t.me/saint_zett)
 * [LinkedIn](https://www.linkedin.com/in/serhii-chepets/)
 * serhii.chepets@gmail.com
